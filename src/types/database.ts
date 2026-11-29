@@ -148,6 +148,10 @@ export type Database = {
           web_closed: boolean;
           /** true=午後から営業（宿泊のみ）。お客様の日帰り・14時前のお預け・前夜からの宿泊を止める（判定は lib/booking-rules.ts） */
           afternoon_only: boolean;
+          /** true=種類ごとのWeb受付停止（宿泊・1日・半日）。お客様のWeb/LINE予約だけ止める（判定は lib/booking-rules.ts・2026-11-29） */
+          web_stop_stay: boolean;
+          web_stop_8h: boolean;
+          web_stop_4h: boolean;
           note: string | null;
           updated_at: string;
         };
@@ -160,6 +164,9 @@ export type Database = {
           closed?: boolean;
           web_closed?: boolean;
           afternoon_only?: boolean;
+          web_stop_stay?: boolean;
+          web_stop_8h?: boolean;
+          web_stop_4h?: boolean;
           note?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["daily_capacity"]["Insert"]>;

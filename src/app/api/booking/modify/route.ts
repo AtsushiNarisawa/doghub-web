@@ -12,6 +12,8 @@ import {
   diffFootprint,
   increasedDates,
   checkoutAddonBlockReason,
+  isWebStopped,
+  webStopCustomerMessage,
   checkoutAddonCustomerMessage,
   formatDateJaWithWeekday,
   resolveAddonChange,
@@ -188,6 +190,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, message: "変更なし" });
     }
 
+    // 種類ごとのWeb受付停止（2026-11-29）: チェックアウト後の半日・1日を「新しい種類に」付け替えるときも止める
+    // （付け替えは部屋数が変わらないので下の事前チェックを通らない）。読めなければ止めない。
+    if (coAddonChanged && nextCoAddon && nextCoAddon !== reservation.checkout_addon_plan && reservation.checkout_date) {
+      const { data: wsRow } = await supabase
+        .from("daily_capacity")
+        .select("web_stop_8h, web_stop_4h")
+        .eq("date", reservation.checkout_date)
+        .maybeSingle();
+      if (isWebStopped(wsRow, nextCoAddon)) {
+        return NextResponse.json(
+          { error: webStopCustomerMessage({ kind: "checkout_addon", plan: nextCoAddon, date: reservation.checkout_date }) },
+          { status: 400 },
+        );
+      }
+    }
+
     // 半日・1日の付け外しの枠の差分（lib/booking-rules.ts の footprint が正本）。
     // 日付・チェックアウト日の変更は上の handleReschedule に分けた（ここでは日程は動かない）。
     const nextCheckoutDate: string | null = reservation.checkout_date;
@@ -202,12 +220,12 @@ export async function POST(req: Request) {
     for (const date of increasedDates(capDelta)) {
       const { data: cap } = await supabase
         .from("daily_capacity")
-        .select("day_booked, stay_booked, closed, web_closed")
+        .select("day_booked, stay_booked, closed, web_closed, web_stop_8h, web_stop_4h")
         .eq("date", date)
         .maybeSingle();
       // チェックアウト日（半日・1日の分）: 定休日・臨時休業・Web受付停止・満席なら止める
       if (nextCoAddon && date === nextCheckoutDate) {
-        const reason = checkoutAddonBlockReason(date, cap, { isStaff: false, addDogs: dogCount, limit: WEB_ROOM_LIMIT });
+        const reason = checkoutAddonBlockReason(date, cap, { isStaff: false, addDogs: dogCount, limit: WEB_ROOM_LIMIT, plan: nextCoAddon });
         if (reason) {
           // CO日はそのままで付けるだけ＝予約フォームと同じ文言（lib/booking-rules.ts）
           return NextResponse.json({ error: checkoutAddonCustomerMessage(reason, date) }, { status: 400 });
@@ -477,7 +495,7 @@ async function handleReschedule(reservation: any, body: any) {
     const to = addDaysJst(candidates.reduce((a, b) => (a > b ? a : b)), 1);
     const { data: capRows, error: capErr } = await supabase
       .from("daily_capacity")
-      .select("date, closed, web_closed, day_booked, stay_booked")
+      .select("date, closed, web_closed, day_booked, stay_booked, web_stop_stay, web_stop_8h, web_stop_4h")
       .gte("date", from)
       .lte("date", to);
     if (capErr) {

@@ -18,6 +18,9 @@ import {
   capacityFootprint,
   diffFootprint,
   checkoutAddonBlockReason,
+  findWebStopViolation,
+  webStopDatesToCheck,
+  webStopCustomerMessage,
   checkoutAddonCustomerMessage,
   checkoutAddonStaffMessage,
   checkoutExtensionBlockReason,
@@ -251,6 +254,23 @@ export async function POST(req: NextRequest) {
       const aoViolation = findAfternoonOnlyViolation(aoInput, (d) => aoDates.has(d));
       if (aoViolation) {
         return NextResponse.json({ error: afternoonOnlyCustomerMessage(aoViolation) }, { status: 400 });
+      }
+
+      // 種類ごとのWeb受付停止（宿泊だけ・1日だけ・半日だけ・2026-11-29）。判定式は lib/booking-rules.ts が正本。
+      // 読めなければ止めない（web_closed・afternoon_only と同じフェイルセーフ）。
+      const wsInput = {
+        plan: body.plan,
+        date: body.date,
+        checkoutDate: body.checkout_date,
+        checkoutAddon: checkoutAddon?.plan ?? null,
+      };
+      const { data: wsRows } = await supabase
+        .from("daily_capacity")
+        .select("date, web_stop_stay, web_stop_8h, web_stop_4h")
+        .in("date", webStopDatesToCheck(wsInput));
+      const wsViolation = findWebStopViolation(wsInput, (d) => wsRows?.find((r) => r.date === d) ?? null);
+      if (wsViolation) {
+        return NextResponse.json({ error: webStopCustomerMessage(wsViolation) }, { status: 400 });
       }
     }
 

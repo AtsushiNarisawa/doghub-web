@@ -16,6 +16,8 @@ import {
 import { supabase } from "@/lib/supabase";
 import {
   checkoutAddonBlockReason,
+  isWebStopped,
+  webStopCustomerMessage,
   checkoutAddonCustomerMessage,
   isLateBooking,
   type CheckoutDayRow,
@@ -100,7 +102,7 @@ export default function ModifyPage() {
     let cancelled = false;
     supabase
       .from("daily_capacity")
-      .select("closed, web_closed, day_booked, stay_booked")
+      .select("closed, web_closed, day_booked, stay_booked, web_stop_8h, web_stop_4h")
       .eq("date", coDate)
       .maybeSingle()
       .then(({ data, error }) => {
@@ -131,7 +133,7 @@ export default function ModifyPage() {
     const today = getJstToday();
     Promise.all([
       fetchSiteSettings().catch(() => null),
-      supabase.from("daily_capacity").select("date, closed, web_closed, day_booked, stay_booked").gte("date", today),
+      supabase.from("daily_capacity").select("date, closed, web_closed, day_booked, stay_booked, web_stop_stay, web_stop_8h, web_stop_4h").gte("date", today),
       // afternoon_only は別の問い合わせ（読めなくても空き表示は巻き込まない・予約フォームと同じ）
       supabase.from("daily_capacity").select("date").eq("afternoon_only", true).gte("date", today),
     ]).then(([settings, caps, ao]) => {
@@ -362,6 +364,10 @@ export default function ModifyPage() {
       !reservation.checkout_addon_plan && coLoaded
         ? checkoutAddonBlockReason(coDate, coCap!.row, { isStaff: false, addDogs: dogCount, limit: WEB_ROOM_LIMIT })
         : null;
+    // 種類ごとのWeb受付停止（2026-11-29）: いま付いている種類以外で、その日に止めている種類は選ばせない
+    const coStopped = (plan: string) =>
+      coLoaded && plan !== reservation.checkout_addon_plan && isWebStopped(coCap!.row, plan);
+    const coStoppedPlan = CHECKOUT_ADDON_OPTIONS.find((o) => coStopped(o.plan))?.plan ?? null;
     const choiceClass = (on: boolean, disabled = false) =>
       `py-3 rounded-lg text-sm font-medium transition-all ${
         disabled
@@ -452,7 +458,7 @@ export default function ModifyPage() {
                   なし
                 </button>
                 {CHECKOUT_ADDON_OPTIONS.map((o) => {
-                  const disabled = !!coBlock || (!reservation.checkout_addon_plan && !coLoaded);
+                  const disabled = !!coBlock || coStopped(o.plan) || (!reservation.checkout_addon_plan && !coLoaded);
                   return (
                     <button
                       key={o.plan}
@@ -468,6 +474,10 @@ export default function ModifyPage() {
               </div>
               {coBlock ? (
                 <p className="text-xs text-red-500 mt-2 leading-relaxed">{checkoutAddonCustomerMessage(coBlock, coDate)}</p>
+              ) : coStoppedPlan && !coAddon ? (
+                <p className="text-xs text-red-500 mt-2 leading-relaxed">
+                  {webStopCustomerMessage({ kind: "checkout_addon", plan: coStoppedPlan, date: coDate })}
+                </p>
               ) : (
                 coAddon && (
                   <p className="text-xs text-[#888] mt-2">
@@ -505,6 +515,8 @@ export default function ModifyPage() {
     return WEB_ROOM_LIMIT - ((row?.day_booked || 0) + (row?.stay_booked || 0)) + (selfUse[d] || 0);
   };
   const rsMax = addDaysJst(rsToday, bookingWindowDays);
+  /** その日がこの予約の種類で Web 受付停止か（いまの予約がすでに使っている日は除く） */
+  const rsStopped = (d: string) => !selfUse[d] && isWebStopped(rsRow(d), reservation.plan);
   const getRsCheckinState = (d: string): CalendarDayState => {
     const closed = rsClosed(d);
     if (closed || isPastSelfServiceDeadline(d, rsToday, rsHour) || d > rsMax) {
@@ -513,6 +525,8 @@ export default function ModifyPage() {
     // 午後から営業の日: 日帰りはその日・宿泊は前日のチェックインを選ばせない（予約フォームと同じ）
     if (!isStay && rsAo.has(d)) return { disabled: true, mark: null, closed: false };
     if (isStay && rsAo.has(addDaysJst(d, 1))) return { disabled: true, mark: null, closed: false };
+    // 種類ごとのWeb受付停止（2026-11-29）: いまの予約がすでに使っている日は止めない（API の checkReschedule と同じ）
+    if (rsStopped(d)) return { disabled: true, mark: "full", closed: false };
     const rem = rsRemaining(d);
     if (rem < rsDogCount) return { disabled: true, mark: "full", closed: false };
     return { disabled: false, mark: rem <= LOW_STOCK_REMAINING ? "low" : "ok", closed: false };
@@ -526,7 +540,7 @@ export default function ModifyPage() {
       : null;
   const timeInvalid = !!tcCheck && !tcCheck.ok;
   const rsNightUnavailable = (d: string) =>
-    rsClosed(d) || rsRemaining(d) < rsDogCount || rsAo.has(addDaysJst(d, 1));
+    rsClosed(d) || rsRemaining(d) < rsDogCount || rsAo.has(addDaysJst(d, 1)) || rsStopped(d);
   const getRsCheckoutState = (d: string): CalendarDayState => {
     if (!rsDate) return { disabled: true, mark: null, closed: false };
     const max = lastCheckoutDate(rsDate, rsNightUnavailable);

@@ -10,6 +10,7 @@ import { fetchVisitOrdinals } from "@/lib/visit-count";
 import { dogAgeDisplay, dogWeightDisplay } from "@/lib/dog-age";
 import { buildDayTimeline } from "@/lib/day-timeline";
 import DayTimelineChart from "@/components/admin/day-timeline-chart";
+import WebStopToggles, { type WebStopState } from "@/components/admin/web-stop-toggles";
 
 interface DogInfo {
   name: string;
@@ -92,6 +93,10 @@ export default function AdminDashboard() {
   const [closedMap, setClosedMap] = useState<Record<string, boolean>>({});
   // 午後から営業（宿泊のみ）の日（daily_capacity.afternoon_only）。カレンダーに「午」の目印を出す
   const [afternoonOnlySet, setAfternoonOnlySet] = useState<Set<string>>(new Set());
+  // Web受付を止めている日の目印（"宿" "1日" "半" "Web止"）。カレンダーに出す
+  const [stopLabels, setStopLabels] = useState<Record<string, string>>({});
+  // 選んだ日のWeb受付（種類ごと）。読めなければ null＝切り替えを出さない
+  const [dayStop, setDayStop] = useState<{ date: string; hasRow: boolean; state: WebStopState } | null>(null);
   // 既定は月表示（週より予定の見通しが立てやすい・2026-09-28 CEO要望）
   const [calView, setCalView] = useState<"week" | "month">("month");
   const [loading, setLoading] = useState(true);
@@ -236,6 +241,19 @@ export default function AdminDashboard() {
     for (const row of capRows || []) cmap[row.date] = row.closed;
     setClosedMap(cmap);
 
+    // Web受付を止めている日（全部・種類ごと）。カレンダーの目印に使う（読めなければ目印なし）
+    const { data: stopRows } = await supabase.from("daily_capacity")
+      .select("date, web_closed, web_stop_stay, web_stop_8h, web_stop_4h")
+      .gte("date", firstDate).lte("date", lastDate);
+    const smap: Record<string, string> = {};
+    for (const r of stopRows || []) {
+      const label = r.web_closed
+        ? "Web止"
+        : [r.web_stop_stay && "宿", r.web_stop_8h && "1日", r.web_stop_4h && "半"].filter(Boolean).join("");
+      if (label) smap[r.date] = label;
+    }
+    setStopLabels(smap);
+
     // 午後から営業の日（上と別の問い合わせ＝この列が読めなくても休業表示は巻き込まれない）
     const { data: aoRows } = await supabase.from("daily_capacity")
       .select("date")
@@ -257,8 +275,30 @@ export default function AdminDashboard() {
     setCalSummaries(summaries);
   };
 
+  const fetchDayStop = async (date: string) => {
+    const { data, error } = await supabase.from("daily_capacity")
+      .select("web_closed, web_stop_stay, web_stop_8h, web_stop_4h")
+      .eq("date", date)
+      .maybeSingle();
+    if (error) {
+      setDayStop(null);
+      return;
+    }
+    setDayStop({
+      date,
+      hasRow: !!data,
+      state: {
+        web_closed: !!data?.web_closed,
+        web_stop_stay: !!data?.web_stop_stay,
+        web_stop_8h: !!data?.web_stop_8h,
+        web_stop_4h: !!data?.web_stop_4h,
+      },
+    });
+  };
+
   const fetchDayData = async () => {
     setLoading(true);
+    fetchDayStop(selectedDate);
 
     const selectFields = `
       id, plan, date, checkin_time, checkout_date, status, source, walk_option, notes, admin_notes, dog_count,
@@ -400,6 +440,11 @@ export default function AdminDashboard() {
                         {summary.total}/{ROOM_LIMIT}
                       </span>
                     )}
+                    {stopLabels[dateStr] && !isClosed && (
+                      <span className={`text-[8px] leading-none px-0.5 rounded ${isSelected ? "bg-white/90 text-rose-700" : "bg-rose-100 text-rose-700"}`}>
+                        ⨯{stopLabels[dateStr]}
+                      </span>
+                    )}
                   </button>
                 );
               });
@@ -440,6 +485,11 @@ export default function AdminDashboard() {
                       {s.total}/{ROOM_LIMIT}
                     </span>
                   )}
+                  {stopLabels[s.date] && !isClosed && (
+                    <span className={`text-[9px] leading-none mt-0.5 px-0.5 rounded ${isSelected ? "bg-white/90 text-rose-700" : "bg-rose-100 text-rose-700"}`}>
+                      ⨯{stopLabels[s.date]}
+                    </span>
+                  )}
                 </button>
               );
             })
@@ -451,6 +501,7 @@ export default function AdminDashboard() {
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-amber-100" />やや混雑</span>
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-red-100" />混雑</span>
           <span className="text-gray-300">｜数字=予約数/19室</span>
+          <span className="flex items-center gap-1"><span className="px-0.5 rounded bg-rose-100 text-rose-700">⨯宿</span>Web受付停止</span>
         </div>
       </div>
 
@@ -481,6 +532,25 @@ export default function AdminDashboard() {
       </div>
 
       {!loading && <DayTimelineChart timeline={timeline} />}
+
+      {/* この日のWeb受付（宿泊・1日・半日をそれぞれ止める）。休業日には出さない */}
+      {!loading && dayStop?.date === selectedDate && (() => {
+        const d = new Date(selectedDate + "T00:00:00");
+        if (dayClosedState(selectedDate, d.getDay()).isClosed) return null;
+        return (
+          <WebStopToggles
+            date={selectedDate}
+            dateLabel={formatDisplayDate(selectedDate)}
+            state={dayStop.state}
+            hasRow={dayStop.hasRow}
+            editable={selectedDate >= realToday}
+            onSaved={(next) => {
+              setDayStop({ date: selectedDate, hasRow: true, state: next });
+              fetchCalSummaries();
+            }}
+          />
+        );
+      })()}
 
       {loading ? (
         <div className="py-12 text-center">

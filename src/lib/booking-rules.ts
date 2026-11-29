@@ -246,6 +246,105 @@ export function afternoonOnlyStaffWarning(v: AfternoonOnlyViolation): string {
   }
 }
 
+// ── 種類ごとのWeb受付停止（宿泊だけ・1日だけ・半日だけ） ─────────────────
+// 2026-11-29 CEO「時間帯ごとの混み具合の図を見ながら、宿泊だけ・日中だけ・半日だけ止められるようにしたい」。
+// daily_capacity の web_stop_stay / web_stop_8h / web_stop_4h（日ごと・それぞれ別に）。
+//   - 止めるのはお客様の Web・LINE 予約だけ。スタッフ（source=phone）は管理画面で警告を見て入れられる
+//     （web_closed と同じ考え方）。もう入っている予約には影響しない。
+//   - 宿泊＝その日の「晩」に泊まる新しい予約を止める（チェックインがその日・連泊でその晩をまたぐ）。
+//     その日のチェックアウト（お帰り）は止めない。チェックイン前の半日・1日も宿泊に従う（CEO 推奨どおり）。
+//   - 1日／半日＝その日の日帰りの1日／半日。チェックアウト後の1日／半日も同じ列に従う（お部屋を使う時間が同じ）。
+//   - スポット（1時間）は Web で選べない（電話のみ）ので対象外。
+//   - 3つとも止めた日は web_closed と同じ結果になる。web_closed は別の列のまま残す（LINE の自動返信などが見ている）。
+// 🔴 店を閉める closed／Web予約を全部止める web_closed／午後から営業 afternoon_only とは別の列。
+
+export type WebStopPlan = "stay" | "8h" | "4h";
+
+export interface WebStopRow {
+  web_stop_stay?: boolean | null;
+  web_stop_8h?: boolean | null;
+  web_stop_4h?: boolean | null;
+}
+
+/** その日・その種類が Web 受付停止か */
+export function isWebStopped(row: WebStopRow | null | undefined, plan: string | null | undefined): boolean {
+  if (!row) return false;
+  if (plan === "stay") return row.web_stop_stay === true;
+  if (plan === "8h") return row.web_stop_8h === true;
+  if (plan === "4h") return row.web_stop_4h === true;
+  return false;
+}
+
+export const WEB_STOP_PLAN_LABELS: Record<WebStopPlan, string> = { stay: "宿泊", "8h": "1日", "4h": "半日" };
+
+export interface WebStopViolation {
+  /** 止まった種類。checkout_addon＝チェックアウト後の半日・1日 */
+  kind: WebStopPlan | "checkout_addon";
+  /** 止まった種類のプラン（checkout_addon のときは "4h"/"8h"） */
+  plan: WebStopPlan;
+  date: string;
+}
+
+export interface WebStopBookingInput {
+  plan: string;
+  date: string;
+  checkoutDate?: string | null;
+  /** チェックアウト後の半日・1日（"4h"/"8h"）。無ければ null */
+  checkoutAddon?: string | null;
+}
+
+/** 判定に必要な日付（宿泊＝チェックイン日〜チェックアウト日・日帰り＝その日） */
+export function webStopDatesToCheck(b: WebStopBookingInput): string[] {
+  return afternoonOnlyDatesToCheck({ plan: b.plan, date: b.date, checkoutDate: b.checkoutDate });
+}
+
+/**
+ * 予約内容が種類ごとの Web 受付停止に触れるか（お客様の経路だけで呼ぶ）。触れなければ null。
+ * @param rowOf その日の daily_capacity 行（無ければ null）
+ */
+export function findWebStopViolation(
+  b: WebStopBookingInput,
+  rowOf: (date: string) => WebStopRow | null | undefined
+): WebStopViolation | null {
+  if (!b.plan || !b.date) return null;
+  if (b.plan === "4h" || b.plan === "8h") {
+    return isWebStopped(rowOf(b.date), b.plan) ? { kind: b.plan, plan: b.plan, date: b.date } : null;
+  }
+  if (b.plan !== "stay") return null;
+  const co = b.checkoutDate || "";
+  if (!co || co <= b.date) return null;
+  let night = b.date;
+  for (let i = 0; i < MAX_STAY_NIGHTS && night < co; i++) {
+    if (isWebStopped(rowOf(night), "stay")) return { kind: "stay", plan: "stay", date: night };
+    night = addDaysJst(night, 1);
+  }
+  const addon = b.checkoutAddon === "4h" || b.checkoutAddon === "8h" ? b.checkoutAddon : null;
+  if (addon && isWebStopped(rowOf(co), addon)) return { kind: "checkout_addon", plan: addon, date: co };
+  return null;
+}
+
+/** お客様向けの案内（予約API・予約フォーム・変更画面で同じ文言を出す）。営業の状況（組数など）は書かない */
+export function webStopCustomerMessage(v: WebStopViolation): string {
+  const label = formatDateJaWithWeekday(v.date);
+  const tel = `お電話（${STORE_TEL}）でご相談ください`;
+  switch (v.kind) {
+    case "stay":
+      return `${label}の晩のご宿泊は、Webでのご予約を締め切りました。${tel}`;
+    case "8h":
+    case "4h":
+      return `${label}の${WEB_STOP_PLAN_LABELS[v.plan]}お預かりは、Webでのご予約を締め切りました。${tel}`;
+    case "checkout_addon":
+      return `チェックアウト日の${label}は、チェックアウト後の${WEB_STOP_PLAN_LABELS[v.plan]}お預かりをWebでは締め切りました。${tel}`;
+  }
+}
+
+/** スタッフ向けの警告（管理画面の新規予約） */
+export function webStopStaffWarning(v: WebStopViolation): string {
+  const label = formatDateJaWithWeekday(v.date);
+  const what = v.kind === "checkout_addon" ? `チェックアウト後の${WEB_STOP_PLAN_LABELS[v.plan]}` : v.kind === "stay" ? "晩の宿泊" : WEB_STOP_PLAN_LABELS[v.plan];
+  return `${label}は${what}のWeb受付を止めている日です。混み具合を確認したうえで入れてください。`;
+}
+
 // ── 部屋数（daily_capacity）の増減：全経路の唯一の正本 ─────────────────
 // 2026-11-22 改修（docs/specs/stay_addon_capacity_plan_2026-11-22.md）。
 // 以前は予約・キャンセル・お客様の変更・スタッフの日程変更・状態変更の5か所が、
@@ -356,7 +455,7 @@ export function increasedDates(items: CapacityItem[]): string[] {
 
 export type CheckoutAddonBlockReason = "regular_closed" | "closed" | "web_closed" | "full";
 
-export interface CheckoutDayRow {
+export interface CheckoutDayRow extends WebStopRow {
   closed?: boolean | null;
   web_closed?: boolean | null;
   day_booked?: number | null;
@@ -372,11 +471,12 @@ export interface CheckoutDayRow {
  * @param opts.closedWeekdays 定休曜日（省略時は DEFAULT_CLOSED_WEEKDAYS）
  * @param opts.addDogs        いまから足す頭数（満席判定をするときだけ渡す）
  * @param opts.limit          満席判定の上限（お客様=15・スタッフ=19）
+ * @param opts.plan           付けたい半日・1日（"4h"/"8h"）。渡すと種類ごとのWeb受付停止も見る（お客様のみ）
  */
 export function checkoutAddonBlockReason(
   coDate: string,
   row: CheckoutDayRow | null | undefined,
-  opts: { isStaff: boolean; closedWeekdays?: number[]; addDogs?: number; limit?: number }
+  opts: { isStaff: boolean; closedWeekdays?: number[]; addDogs?: number; limit?: number; plan?: string | null }
 ): CheckoutAddonBlockReason | null {
   if (!coDate) return null;
   const weekdays = opts.closedWeekdays ?? DEFAULT_CLOSED_WEEKDAYS;
@@ -386,6 +486,8 @@ export function checkoutAddonBlockReason(
     return "regular_closed";
   }
   if (!opts.isStaff && row?.web_closed === true) return "web_closed";
+  // 種類ごとのWeb受付停止（2026-11-29）。お客様には Web受付停止と同じ案内（お電話でご相談）
+  if (!opts.isStaff && opts.plan && isWebStopped(row, opts.plan)) return "web_closed";
   if (opts.addDogs && opts.limit) {
     const used = (row?.day_booked || 0) + (row?.stay_booked || 0);
     if (used + opts.addDogs > opts.limit) return "full";
@@ -694,7 +796,7 @@ export interface RescheduleRequest {
   checkinTime: string;
 }
 
-export interface RescheduleDayRow {
+export interface RescheduleDayRow extends WebStopRow {
   closed?: boolean | null;
   web_closed?: boolean | null;
   day_booked?: number | null;
@@ -807,6 +909,14 @@ export function checkReschedule(
   );
   const incByDate = new Map<string, number>();
   capDelta.forEach((it) => incByDate.set(it.date, (incByDate.get(it.date) || 0) + it.delta));
+  // 種類ごとのWeb受付停止（2026-11-29）: 新しく枠が増える日（＝新しく泊まる晩・新しい日帰りの日）だけ見る。
+  // 重なっていて元から入っていた晩は「もう入っている予約」なので止めない。
+  const increased = new Set(increasedDates(capDelta));
+  const wsv = findWebStopViolation(
+    { plan: r.plan, date, checkoutDate: isStay ? co : null },
+    (d) => (increased.has(d) ? ctx.rowOf(d) : null)
+  );
+  if (wsv) return ng(webStopCustomerMessage(wsv));
   for (const d of increasedDates(capDelta)) {
     const row = ctx.rowOf(d);
     const used = (row?.day_booked || 0) + (row?.stay_booked || 0);

@@ -21,6 +21,10 @@ import {
   afternoonOnlyDatesToCheck,
   findAfternoonOnlyViolation,
   afternoonOnlyStaffWarning,
+  findWebStopViolation,
+  webStopDatesToCheck,
+  webStopStaffWarning,
+  type WebStopRow,
   checkoutAddonBlockReason,
   checkoutAddonStaffMessage,
   type CheckoutDayRow,
@@ -195,6 +199,31 @@ function NewBookingForm() {
       cancelled = true;
     };
   }, [plan, date, checkoutDate]);
+  // 種類ごとのWeb受付停止（宿泊だけ・1日だけ・半日だけ・2026-11-29）。お客様のWeb予約では止めている日を、
+  // スタッフ入力では止めずに警告として出す（判定式は lib/booking-rules.ts が正本）。
+  const [webStopRows, setWebStopRows] = useState<Record<string, WebStopRow>>({});
+  useEffect(() => {
+    // 日付ごとの値なので、日付を選び直しても古い日の値は判定に使われない（空にし直さない）
+    const dates = webStopDatesToCheck({ plan, date, checkoutDate });
+    if (dates.length === 0) return;
+    let cancelled = false;
+    supabase
+      .from("daily_capacity")
+      .select("date, web_stop_stay, web_stop_8h, web_stop_4h")
+      .in("date", dates)
+      .then(({ data }) => {
+        if (cancelled) return;
+        // 行のない日は「止めていない」と明示して上書きする（前に読んだ値が残らないように）
+        const m: Record<string, WebStopRow> = {};
+        dates.forEach((d) => { m[d] = {}; });
+        (data || []).forEach((r) => { m[r.date] = r; });
+        setWebStopRows((prev) => ({ ...prev, ...m }));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [plan, date, checkoutDate]);
+
   // チェックイン日の営業状態（daily_capacity の臨時休業／臨時営業を反映する）。
   // 以前は曜日だけで判定しており、臨時営業日（例: 2026-09-23 秋分の日）でも
   // 「⚠ この日は定休日です」と出て、電話を受けたスタッフが休みの日だと誤解しかねなかった。
@@ -250,6 +279,10 @@ function NewBookingForm() {
     // チェックイン前の半日・1日も「14時より前のお預け」なので早預かりと同じに扱う（予約APIと同じ）
     { plan, date, checkoutDate, checkinTime, checkinExtensionFrom: ciAddonFromNorm },
     (d) => afternoonOnlyDates.has(d)
+  );
+  const webStopViolation = findWebStopViolation(
+    { plan, date, checkoutDate, checkoutAddon: coAddon || null },
+    (d) => webStopRows[d] ?? null
   );
 
   // 既存顧客IDで直接開いた場合
@@ -412,6 +445,10 @@ function NewBookingForm() {
       afternoonOnlyViolation &&
       !confirm(`${afternoonOnlyStaffWarning(afternoonOnlyViolation)}\n\nこのまま予約を登録しますか？`)
     ) {
+      return;
+    }
+    // Web受付を種類ごとに止めている日も、確認のうえで登録できる（電話で受ける前提の設定）
+    if (webStopViolation && !confirm(`${webStopStaffWarning(webStopViolation)}\n\nこのまま予約を登録しますか？`)) {
       return;
     }
 
@@ -1140,6 +1177,12 @@ function NewBookingForm() {
               )}
             </div>
           </div>
+        )}
+        {webStopViolation && (
+          <p className="text-xs text-orange-700 bg-orange-50 rounded-lg px-3 py-2 whitespace-pre-line leading-relaxed">
+            ⚠ {webStopStaffWarning(webStopViolation)}
+            {"\n"}登録ボタンを押すと確認が出ます（登録はできます）。
+          </p>
         )}
         {afternoonOnlyViolation && (
           <p className="text-xs text-orange-700 bg-orange-50 rounded-lg px-3 py-2 whitespace-pre-line leading-relaxed">

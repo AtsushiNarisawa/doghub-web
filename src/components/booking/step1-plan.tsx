@@ -23,6 +23,7 @@ import {
   formatDateJaWithWeekday,
   AFTERNOON_OPEN_TIME,
   checkoutAddonBlockReason,
+  isWebStopped,
   checkoutAddonCustomerMessage,
   checkoutExtensionBlockReason,
   checkoutExtensionCustomerMessage,
@@ -107,7 +108,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
     // 臨時休業/臨時営業 + 各日の空き室数をまとめて取得（カレンダーの空き表示に使う）
     supabase
       .from("daily_capacity")
-      .select("date, closed, web_closed, day_booked, stay_booked")
+      .select("date, closed, web_closed, day_booked, stay_booked, web_stop_stay, web_stop_8h, web_stop_4h")
       .gte("date", new Date().toISOString().split("T")[0])
       .then(({ data, error }) => {
         if (error) {
@@ -205,6 +206,10 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
     if (form.plan === "stay" && isAfternoonOnly(addDaysJst(dateStr, 1))) {
       return { disabled: true, mark: null, closed: false };
     }
+    // 種類ごとのWeb受付停止（2026-11-29）: 選んだプランを止めている日は × 満席（お問い合わせ）
+    if (form.plan && isWebStopped(capRows[dateStr], form.plan)) {
+      return { disabled: true, mark: "full", closed: false };
+    }
     const remaining = getDayRemaining(dateStr);
     if (remaining <= 0) return { disabled: true, mark: "full", closed: false };
     return {
@@ -216,7 +221,10 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
 
   /** その晩が泊まれない（定休日 or 満室 or 翌朝が午後から営業）か */
   const isNightUnavailable = (dateStr: string) =>
-    isClosedDay(dateStr) || getDayRemaining(dateStr) <= 0 || isAfternoonOnly(addDaysJst(dateStr, 1));
+    isClosedDay(dateStr) ||
+    getDayRemaining(dateStr) <= 0 ||
+    isAfternoonOnly(addDaysJst(dateStr, 1)) ||
+    isWebStopped(capRows[dateStr], "stay");
 
   /**
    * チェックアウト日として選べる最終日。判定式は lib/booking-rules.ts に置いてある
@@ -441,6 +449,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
 
   // チェックアウト日に半日・1日を付けられない理由（予約APIと同じ関数・同じ文言）。
   // この画面では頭数がまだ決まっていないので1頭で判定し、最終の判定はサーバーが頭数で行う。
+  // 選んでいる半日・1日の種類も渡す＝その種類を止めている日なら「Web受付停止」と同じ扱い（2026-11-29）
   const coAddonBlock = (coDate: string) =>
     coDate
       ? checkoutAddonBlockReason(coDate, capRows[coDate] ?? null, {
@@ -448,9 +457,14 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           closedWeekdays,
           addDogs: Math.max(1, form.dogs.length),
           limit: WEB_ROOM_LIMIT,
+          plan: form.checkout_addon || null,
         })
       : null;
   const coAddonBlockReason = form.plan === "stay" ? coAddonBlock(form.checkout_date) : null;
+  // 種類ごとのWeb受付停止（2026-11-29）: チェックアウト日に止めている半日・1日は選ばせない（理由は「Web受付停止」と同じ案内）
+  const coAddonStopped = (plan: string) =>
+    form.plan === "stay" && !!form.checkout_date && isWebStopped(capRows[form.checkout_date], plan);
+  const coAddonStoppedAny = CHECKOUT_ADDON_OPTIONS.some((o) => coAddonStopped(o.plan));
   // チェックアウト日が定休日・臨時休業なら、時間の延長は付けられない（お引き取りは9:00〜11:00だけ・
   // 2026-11-27 CEO）。予約APIと同じ関数・同じ文言。Web受付停止・満席は対象外（延長は枠を押さえない）。
   const coExtensionBlockReason =
@@ -987,11 +1001,11 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           {CHECKOUT_ADDON_OPTIONS.map((option) => (
             <label
               key={option.plan}
-              className={`flex items-start gap-3 p-4 rounded-xl bg-[#F8F5F0] ${coAddonBlockReason ? "opacity-60" : ""}`}
+              className={`flex items-start gap-3 p-4 rounded-xl bg-[#F8F5F0] ${coAddonBlockReason || coAddonStopped(option.plan) ? "opacity-60" : ""}`}
             >
               <input
                 type="checkbox"
-                disabled={!!coAddonBlockReason && form.checkout_addon !== option.plan}
+                disabled={(!!coAddonBlockReason || coAddonStopped(option.plan)) && form.checkout_addon !== option.plan}
                 checked={form.checkout_addon === option.plan}
                 onChange={(e) =>
                   onChange({
@@ -1011,6 +1025,10 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           {coAddonBlockReason ? (
             <p className="text-[12px] text-red-500 leading-relaxed">
               {checkoutAddonCustomerMessage(coAddonBlockReason, form.checkout_date)}
+            </p>
+          ) : coAddonStoppedAny ? (
+            <p className="text-[12px] text-red-500 leading-relaxed">
+              {checkoutAddonCustomerMessage("web_closed", form.checkout_date)}
             </p>
           ) : (
             <p className="text-[12px] text-[#888] leading-relaxed">
