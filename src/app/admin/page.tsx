@@ -8,6 +8,8 @@ import { ROOM_LIMIT } from "@/lib/capacity";
 import { DEFAULT_CLOSED_WEEKDAYS } from "@/lib/business-days";
 import { fetchVisitOrdinals } from "@/lib/visit-count";
 import { dogAgeDisplay, dogWeightDisplay } from "@/lib/dog-age";
+import { buildDayTimeline } from "@/lib/day-timeline";
+import DayTimelineChart from "@/components/admin/day-timeline-chart";
 
 interface DogInfo {
   name: string;
@@ -40,6 +42,12 @@ interface ReservationRow {
   notes: string | null;
   admin_notes: string | null;
   dog_count: number;
+  // 時間帯ごとの混み具合の図（lib/day-timeline.ts）で使う時刻
+  checkin_extension_from: string | null;
+  checkout_extension_until: string | null;
+  checkin_addon_plan: string | null;
+  checkin_addon_from: string | null;
+  checkout_addon_plan: string | null;
   customers: {
     id: string;
     last_name: string;
@@ -254,6 +262,7 @@ export default function AdminDashboard() {
 
     const selectFields = `
       id, plan, date, checkin_time, checkout_date, status, source, walk_option, notes, admin_notes, dog_count,
+      checkin_extension_from, checkout_extension_until, checkin_addon_plan, checkin_addon_from, checkout_addon_plan,
       customers!inner(id, last_name, first_name, phone, total_visits, first_visit_date, last_visit_date),
       reservation_dogs(dogs(name, breed, weight, age, age_months, birth_date, updated_at, sex, allergies, meal_notes, medication_notes))
     `;
@@ -297,6 +306,8 @@ export default function AdminDashboard() {
   const allReservations = [...stayingOver, ...todayRes];
   const totalDogs = allReservations.reduce((sum, r) => sum + (r.dog_count || r.reservation_dogs.length), 0);
   const isToday = selectedDate === realToday;
+  // 時間帯ごとのお部屋（出入りの合計＝totalDogs は同じ時間に埋まる数ではないので、見出しには出さない・11-29 CEO）
+  const timeline = buildDayTimeline(selectedDate, allReservations);
 
   return (
     <div className="space-y-4">
@@ -447,7 +458,6 @@ export default function AdminDashboard() {
       <div className="px-1">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-medium text-gray-800">{formatDisplayDate(selectedDate)}</h2>
-          <span className="text-lg font-medium font-dm">{totalDogs}頭</span>
         </div>
         {totalDogs > 0 && (() => {
           // 下のリスト部と同じ分類・同じ語彙で内訳を出す（日中 + IN + OUT + 連泊中 = totalDogs）
@@ -469,6 +479,8 @@ export default function AdminDashboard() {
           );
         })()}
       </div>
+
+      {!loading && <DayTimelineChart timeline={timeline} />}
 
       {loading ? (
         <div className="py-12 text-center">
