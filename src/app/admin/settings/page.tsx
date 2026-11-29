@@ -3,7 +3,12 @@
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
 import { DEFAULT_CLOSED_WEEKDAYS } from "@/lib/business-days";
-import { findAfternoonOnlyViolation, AFTERNOON_OPEN_TIME } from "@/lib/booking-rules";
+import {
+  findAfternoonOnlyViolation,
+  AFTERNOON_OPEN_TIME,
+  WEB_STOP_PLAN_LABELS,
+  type WebStopPlan,
+} from "@/lib/booking-rules";
 import { MemorialScenesSection } from "@/components/admin/memorial-scenes-section";
 
 const WEEKDAY_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
@@ -55,6 +60,20 @@ const DEFAULT_SETTINGS: Settings = {
   closed_weekdays: DEFAULT_CLOSED_WEEKDAYS,
 };
 
+// 種類ごとのWeb受付停止（宿泊・1日・半日・2026-11-29 CEO）。判定の正本は lib/booking-rules.ts
+const WEB_STOP_COLUMN: Record<WebStopPlan, "web_stop_stay" | "web_stop_8h" | "web_stop_4h"> = {
+  stay: "web_stop_stay",
+  "8h": "web_stop_8h",
+  "4h": "web_stop_4h",
+};
+const WEB_STOP_HINT: Record<WebStopPlan, string> = {
+  stay: "その日の晩に泊まる新しい予約（連泊でまたぐ分も）。その日のチェックアウトは止めません",
+  "8h": "日帰りの1日と、チェックアウト後の1日",
+  "4h": "日帰りの半日と、チェックアウト後の半日",
+};
+const WEB_STOP_SHORT: Record<WebStopPlan, string> = { stay: "宿", "8h": "1日", "4h": "半" };
+type WebStopKinds = Record<WebStopPlan, boolean>;
+
 function fmtDate(d: Date) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -76,6 +95,10 @@ export default function SettingsPage() {
   const [afternoonOnlyDates, setAfternoonOnlyDates] = useState<string[]>([]);
   // カレンダーをタップしたときに何を切り替えるか
   const [calMode, setCalMode] = useState<"closed" | "web" | "afternoon">("closed");
+  // 「Web受付の停止」タブで、全部止めるか・種類（宿泊・1日・半日）だけ止めるか
+  const [webKind, setWebKind] = useState<"all" | WebStopPlan>("all");
+  // 種類ごとに止めている日（日付 → 種類ごとの停止）
+  const [webStopKinds, setWebStopKinds] = useState<Record<string, WebStopKinds>>({});
   const [calMonth, setCalMonth] = useState(() => {
     const now = new Date();
     return { year: now.getFullYear(), month: now.getMonth() };
@@ -138,6 +161,19 @@ export default function SettingsPage() {
       .gte("date", fmtDate(rangeStart))
       .lte("date", fmtDate(rangeEnd));
     setAfternoonOnlyDates((aoData || []).map((r) => r.date));
+
+    // 種類ごとのWeb受付停止の日（これも別の問い合わせ）
+    const { data: wsData } = await supabase
+      .from("daily_capacity")
+      .select("date, web_stop_stay, web_stop_8h, web_stop_4h")
+      .or("web_stop_stay.eq.true,web_stop_8h.eq.true,web_stop_4h.eq.true")
+      .gte("date", fmtDate(rangeStart))
+      .lte("date", fmtDate(rangeEnd));
+    const wsMap: Record<string, WebStopKinds> = {};
+    for (const r of wsData || []) {
+      wsMap[r.date] = { stay: !!r.web_stop_stay, "8h": !!r.web_stop_8h, "4h": !!r.web_stop_4h };
+    }
+    setWebStopKinds(wsMap);
 
     if (capData && settingsData) {
       const cw = settingsData
@@ -211,6 +247,64 @@ export default function SettingsPage() {
     );
     setSavingDate(null);
     setCalendarSaved(next ? "Web受付を停止しました" : "Web受付を再開しました");
+  };
+
+  const webStopOf = (date: Date): WebStopKinds =>
+    webStopKinds[fmtDate(date)] || { stay: false, "8h": false, "4h": false };
+
+  /** 種類ごとに止めている日の目印（「宿・半」など）。止めていなければ空 */
+  const webStopLabel = (date: Date) => {
+    const k = webStopOf(date);
+    return (["stay", "8h", "4h"] as WebStopPlan[]).filter((p) => k[p]).map((p) => WEB_STOP_SHORT[p]).join("・");
+  };
+
+  /**
+   * 種類ごとのWeb受付停止の ON/OFF（宿泊・1日・半日のどれか）。
+   * 止めるのはお客様の Web・LINE 予約だけ＝スタッフは警告を見て入れられる。もう入っている予約は変わらない。
+   */
+  const toggleWebStopKind = async (date: Date, plan: WebStopPlan) => {
+    const dateStr = fmtDate(date);
+    const todayStr = fmtDate(new Date());
+    if (dateStr < todayStr) return;
+
+    const DAYS_JP = ["日", "月", "火", "水", "木", "金", "土"];
+    const dateLabel = `${date.getMonth() + 1}/${date.getDate()}（${DAYS_JP[date.getDay()]}）`;
+    // 休業日は止めるものがない。行のない定休日に行を作ると closed=false（臨時営業）になってしまうので、ここで止める
+    if (isDayClosed(date)) {
+      alert(`${dateLabel} はお休みの日なので、Web受付を止める必要はありません。`);
+      return;
+    }
+    if (isWebClosed(date)) {
+      alert(`${dateLabel} はWeb受付を「全部」止めています。種類ごとに切り替えるときは、先に「全部」で再開してください。`);
+      return;
+    }
+
+    const col = WEB_STOP_COLUMN[plan];
+    const name = WEB_STOP_PLAN_LABELS[plan];
+    const next = !webStopOf(date)[plan];
+    const message = next
+      ? `${dateLabel} の「${name}」のWeb受付を止めますか？\n\n・止まるもの：${WEB_STOP_HINT[plan]}\n・お客様には「Webでのご予約を締め切りました。お電話でご相談ください」と出ます\n・スタッフは管理画面から引き続き入れられます\n・もう入っている予約は変わりません`
+      : `${dateLabel} の「${name}」のWeb受付を再開しますか？`;
+    if (!confirm(message)) return;
+
+    setSavingDate(dateStr);
+    const { data: existing } = await supabase
+      .from("daily_capacity")
+      .select("date")
+      .eq("date", dateStr)
+      .maybeSingle();
+    const { error } = existing
+      ? await supabase.from("daily_capacity").update({ [col]: next }).eq("date", dateStr)
+      : await supabase.from("daily_capacity").insert({ date: dateStr, [col]: next });
+    setSavingDate(null);
+    if (error) {
+      console.error("[admin] web stop kind toggle error:", error);
+      setCalendarSaved(null);
+      alert("保存できませんでした。時間をおいてもう一度お試しください");
+      return;
+    }
+    setWebStopKinds((prev) => ({ ...prev, [dateStr]: { ...webStopOf(date), [plan]: next } }));
+    setCalendarSaved(next ? `${dateLabel} の「${name}」のWeb受付を止めました` : `${dateLabel} の「${name}」のWeb受付を再開しました`);
   };
 
   const isAfternoonOnly = (date: Date) => afternoonOnlyDates.includes(fmtDate(date));
@@ -458,8 +552,27 @@ export default function SettingsPage() {
               午後から営業
             </button>
           </div>
+          {calMode === "web" && (
+            <div className="flex gap-1">
+              {(["all", "stay", "8h", "4h"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setWebKind(k)}
+                  className={`flex-1 py-1.5 rounded-md text-xs font-medium border transition-colors ${
+                    webKind === k
+                      ? "bg-purple-50 text-purple-700 border-purple-300"
+                      : "bg-white text-gray-500 border-gray-200"
+                  }`}
+                >
+                  {k === "all" ? "全部" : `${WEB_STOP_PLAN_LABELS[k]}だけ`}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="text-xs text-gray-500 leading-relaxed">
-            {calMode === "closed" ? (
+            {calMode === "web" && webKind !== "all" ? (
+              <>日付をタップすると、その日の<strong>{WEB_STOP_PLAN_LABELS[webKind]}だけ</strong>お客様のWeb予約を止めます（止まるもの：{WEB_STOP_HINT[webKind]}）。お客様には「<strong>Webでのご予約を締め切りました。お電話でご相談ください</strong>」と出ます。もう一度タップで再開。<strong>スタッフは管理画面から警告を見て入れられます</strong>。止めるかどうかは、予約一覧の日ごとの画面の「時間帯ごとのお部屋」の図が目安になります。</>
+            ) : calMode === "closed" ? (
               <>日付をタップすると<strong>お店の営業日そのもの</strong>を切り替えます。臨時休業にすると、お客様も<strong>スタッフも</strong>その日の予約を入れられなくなります。</>
             ) : calMode === "afternoon" ? (
               <>日付をタップすると、その日を<strong>午後から営業（宿泊のみ）</strong>にします。午前は無人の日です。お客様は<strong>日帰り・{AFTERNOON_OPEN_TIME}前のお預け・前の晩からの宿泊</strong>を予約できず、{AFTERNOON_OPEN_TIME}からの宿泊だけ受け付けます。<strong>スタッフはこの管理画面から、警告を確認のうえ入力できます</strong>。</>
@@ -477,7 +590,11 @@ export default function SettingsPage() {
           </span>
           <span className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded bg-white border-2 border-purple-400 inline-block" />
-            Web受付停止
+            Web受付停止（全部）
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="w-2.5 h-2.5 rounded bg-white border border-dashed border-purple-400 inline-block" />
+            種類ごとに停止（宿・1日・半）
           </span>
           <span className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded bg-white border-2 border-sky-500 inline-block" />
@@ -526,6 +643,7 @@ export default function SettingsPage() {
             const holiday = HOLIDAYS[dateStr];
             const webClosed = isWebClosed(date);
             const afternoonOnly = isAfternoonOnly(date);
+            const stopLabel = webClosed || closed ? "" : webStopLabel(date);
 
             let bgClass = "bg-white border border-gray-100";
             if (!isThisMonth) {
@@ -546,6 +664,9 @@ export default function SettingsPage() {
             if (isThisMonth && !isPast && afternoonOnly && !closed) {
               bgClass = "bg-sky-50 border-2 border-sky-500";
             }
+            if (isThisMonth && !isPast && stopLabel && !afternoonOnly) {
+              bgClass = "bg-purple-50/40 border-2 border-dashed border-purple-300";
+            }
             if (isThisMonth && !isPast && webClosed && !closed) {
               bgClass = "bg-purple-50 border-2 border-purple-400";
             }
@@ -557,7 +678,9 @@ export default function SettingsPage() {
                   isThisMonth &&
                   !isPast &&
                   (calMode === "web"
-                    ? toggleWebClosed(date)
+                    ? webKind === "all"
+                      ? toggleWebClosed(date)
+                      : toggleWebStopKind(date, webKind)
                     : calMode === "afternoon"
                       ? toggleAfternoonOnly(date)
                       : toggleDay(date))
@@ -593,7 +716,10 @@ export default function SettingsPage() {
                 {afternoonOnly && !webClosed && !closed && isThisMonth && !isPast && (
                   <span className="text-xs text-sky-700 font-medium leading-none mt-0.5">午後〜</span>
                 )}
-                {holiday && isThisMonth && !isToday && !webClosed && !afternoonOnly && (
+                {stopLabel && isThisMonth && !isPast && (
+                  <span className="text-[10px] text-purple-600 font-medium leading-none mt-0.5">⨯{stopLabel}</span>
+                )}
+                {holiday && isThisMonth && !isToday && !webClosed && !afternoonOnly && !stopLabel && (
                   <span className="text-xs text-orange-500 leading-none mt-0.5 truncate w-full text-center px-0.5">
                     {holiday.length > 3 ? holiday.slice(0, 3) : holiday}
                   </span>

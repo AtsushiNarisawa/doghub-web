@@ -10,7 +10,7 @@ import { fetchVisitOrdinals } from "@/lib/visit-count";
 import { dogAgeDisplay, dogWeightDisplay } from "@/lib/dog-age";
 import { buildDayTimeline } from "@/lib/day-timeline";
 import DayTimelineChart from "@/components/admin/day-timeline-chart";
-import WebStopToggles, { type WebStopState } from "@/components/admin/web-stop-toggles";
+import WebStopNotice, { type WebStopState } from "@/components/admin/web-stop-notice";
 
 interface DogInfo {
   name: string;
@@ -96,7 +96,7 @@ export default function AdminDashboard() {
   // Web受付を止めている日の目印（"宿" "1日" "半" "Web止"）。カレンダーに出す
   const [stopLabels, setStopLabels] = useState<Record<string, string>>({});
   // 選んだ日のWeb受付（種類ごと）。読めなければ null＝切り替えを出さない
-  const [dayStop, setDayStop] = useState<{ date: string; hasRow: boolean; state: WebStopState } | null>(null);
+  const [dayStop, setDayStop] = useState<{ date: string; state: WebStopState } | null>(null);
   // 既定は月表示（週より予定の見通しが立てやすい・2026-09-28 CEO要望）
   const [calView, setCalView] = useState<"week" | "month">("month");
   const [loading, setLoading] = useState(true);
@@ -286,7 +286,6 @@ export default function AdminDashboard() {
     }
     setDayStop({
       date,
-      hasRow: !!data,
       state: {
         web_closed: !!data?.web_closed,
         web_stop_stay: !!data?.web_stop_stay,
@@ -533,23 +532,11 @@ export default function AdminDashboard() {
 
       {!loading && <DayTimelineChart timeline={timeline} />}
 
-      {/* この日のWeb受付（宿泊・1日・半日をそれぞれ止める）。休業日には出さない */}
+      {/* この日のWeb受付を止めているときだけ表示（切り替えは設定画面）。休業日には出さない */}
       {!loading && dayStop?.date === selectedDate && (() => {
         const d = new Date(selectedDate + "T00:00:00");
         if (dayClosedState(selectedDate, d.getDay()).isClosed) return null;
-        return (
-          <WebStopToggles
-            date={selectedDate}
-            dateLabel={formatDisplayDate(selectedDate)}
-            state={dayStop.state}
-            hasRow={dayStop.hasRow}
-            editable={selectedDate >= realToday}
-            onSaved={(next) => {
-              setDayStop({ date: selectedDate, hasRow: true, state: next });
-              fetchCalSummaries();
-            }}
-          />
-        );
+        return <WebStopNotice state={dayStop.state} />;
       })()}
 
       {loading ? (
