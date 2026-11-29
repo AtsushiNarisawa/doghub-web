@@ -29,7 +29,9 @@ export type Clip = {
 
 export const VIDEO_W = 720;
 export const VIDEO_H = 1280;
-const TEXT_TOP = Math.round(VIDEO_H * 0.17);
+// 文字は画面の下のほう（11-29 CEO「中央や上だとワンちゃんの顔が隠れる。下部なら被らない」）。
+// いちばん下（約83%より下）は Instagram の投稿文・ボタンが重なるので、その少し上に置く
+const TEXT_TOP = Math.round(VIDEO_H * 0.64);
 
 /**
  * 3場面目（犬3）の文の候補。どの子にも本当のことだけ。
@@ -190,7 +192,7 @@ export function buildTimeline(input: TimelineInput): Clip[] {
   ];
   const endText: TextBlock[] = [
     { lines: ["おかえり！", "また会おうね"], size: 46, bold: true, top: TEXT_TOP },
-    { lines: ["DogHub箱根仙石原"], size: 26, bold: false, top: Math.round(VIDEO_H * 0.72) },
+    { lines: ["DogHub箱根仙石原"], size: 26, bold: false, top: Math.round(VIDEO_H * 0.8) },
   ];
 
   type Slot = { shot: DogShot; texts: TextBlock[]; role: "title" | "mid" | "end" };

@@ -52,10 +52,10 @@ async function cinemaTextPng(clip: Clip, dateStamp: string, out: string) {
         <div
           style={{
             position: "absolute",
-            top: big ? Math.round(VIDEO_H * 0.26) : Math.round(VIDEO_H * 0.52),
+            top: big ? Math.round(VIDEO_H * 0.52) : Math.round(VIDEO_H * 0.6),
             left: 0,
             width: VIDEO_W,
-            height: big ? Math.round(VIDEO_H * 0.42) : Math.round(VIDEO_H * 0.28),
+            height: big ? Math.round(VIDEO_H * 0.36) : Math.round(VIDEO_H * 0.26),
             display: "flex",
             backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.42) 45%, rgba(0,0,0,0) 100%)",
           }}
@@ -64,15 +64,16 @@ async function cinemaTextPng(clip: Clip, dateStamp: string, out: string) {
         <div style={{ position: "absolute", top: 70, left: 44, display: "flex", fontFamily: "Serif", fontWeight: 400, fontSize: 20, letterSpacing: "0.35em", color: "rgba(255,255,255,0.92)", textShadow: SHADOW }}>
           HAKONE · SENGOKUHARA
         </div>
-        {/* 右下：オレンジの日付（フィルムカメラ風） */}
-        <div style={{ position: "absolute", bottom: 300, right: 44, display: "flex", fontFamily: "Sans", fontWeight: 700, fontSize: 30, letterSpacing: "0.08em", color: "#FF9A3C", textShadow: "0 0 8px rgba(255,120,30,0.7)" }}>
+        {/* 右上：オレンジの日付（フィルムカメラ風）＝下は字幕の場所なので上へ */}
+        <div style={{ position: "absolute", top: 62, right: 44, display: "flex", fontFamily: "Sans", fontWeight: 700, fontSize: 30, letterSpacing: "0.08em", color: "#FF9A3C", textShadow: "0 0 8px rgba(255,120,30,0.7)" }}>
           {dateStamp}
         </div>
         {/* 字幕：題名と締めは中央に大きく、途中は下のほうに */}
         <div
           style={{
             position: "absolute",
-            top: big ? Math.round(VIDEO_H * 0.36) : Math.round(VIDEO_H * 0.6),
+            // 文字は画面の下のほう＝ワンちゃんの顔に重ならない（11-29 CEO）。約83%より下は Instagram の部品が重なる
+            top: big ? Math.round(VIDEO_H * 0.58) : Math.round(VIDEO_H * 0.66),
             left: 0,
             width: VIDEO_W,
             display: "flex",
