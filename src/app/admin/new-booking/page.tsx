@@ -11,6 +11,7 @@ import {
   CHECKOUT_ADDON_OPTIONS,
   CHECKIN_ADDON_OPTIONS,
   CHECKIN_ADDON_8H_FROM_OPTIONS,
+  CHECKOUT_TIME_OPTIONS,
   normalizeCheckinAddonFrom,
   formatAddonTime,
   type CheckoutAddonPlan,
@@ -165,6 +166,8 @@ function NewBookingForm() {
   const [coAddon, setCoAddon] = useState<CheckoutAddonPlan | "">("");
   const [ciAddon, setCiAddon] = useState<CheckoutAddonPlan | "">("");
   const [ciAddonFrom, setCiAddonFrom] = useState("");
+  // お迎えの予定時刻（宿泊・任意・2026-12-01〜）。"" は未定
+  const [coTime, setCoTime] = useState("");
   const [walkOption, setWalkOption] = useState(false);
   const [destination, setDestination] = useState("");
   const [notes, setNotes] = useState("");
@@ -502,6 +505,7 @@ function NewBookingForm() {
         checkout_addon: plan === "stay" ? coAddon : "",
         checkin_addon: plan === "stay" ? ciAddon : "",
         checkin_addon_from: plan === "stay" && ciAddonFromNorm ? ciAddonFromNorm : "",
+        checkout_time: plan === "stay" && !coAddon ? coTime : "",
         walk_option: walkOption,
         notes,
         admin_notes: adminNotes,
@@ -1087,6 +1091,27 @@ function NewBookingForm() {
               min={date || new Date().toISOString().split("T")[0]}
               className="w-full mt-1 px-3 py-2.5 text-base border border-gray-200 rounded-xl focus:border-[#B87942] focus:outline-none"
             />
+          </div>
+        )}
+        {/* お迎えの予定時刻（2026-12-01〜・任意）。チェックアウト後の半日・1日を付けたらその終わりがお迎え＝出さない */}
+        {plan === "stay" && !coAddon && (
+          <div>
+            <label className="text-sm text-gray-500">お迎えの予定時刻（わかれば）</label>
+            <div className="grid grid-cols-4 gap-2 mt-1">
+              {["", ...CHECKOUT_TIME_OPTIONS].map((t) => (
+                <button
+                  key={t || "none"}
+                  type="button"
+                  onClick={() => setCoTime(t)}
+                  className={`py-2 rounded-xl text-sm border font-dm transition-colors ${
+                    coTime === t ? "border-[#B87942] bg-orange-50 text-[#B87942]" : "border-gray-200 text-gray-600"
+                  }`}
+                >
+                  {t ? formatAddonTime(t) : "未定"}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-gray-400 mt-1">9:00〜11:00の中で。あとから予約詳細でも入れられます。</p>
           </div>
         )}
         {plan === "stay" && (

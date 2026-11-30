@@ -59,6 +59,8 @@ export interface BookingFormData {
   checkin_extension_from: string;    // 早預かり開始時間
   checkout_extension: boolean;       // 宿泊チェックアウト後の延長預かり
   checkout_extension_until: string;  // 延長終了時間
+  // 宿泊のお迎え予定時刻（目安・9:00〜11:00・2026-12-01〜）。延長・半日/1日を付けたときは使わない
+  checkout_time?: string;
   // 宿泊に付ける半日・1日（2026-11-22 改修＝選んだ時点で空きを見て確定）。
   // チェックアウト後: CO日の部屋数（day_booked）に頭数分を足す。時間の延長とは同時に選べない。
   checkout_addon?: CheckoutAddonPlan | "";
@@ -170,6 +172,28 @@ export function normalizeCheckinAddonFrom(plan: string | null | undefined, from:
   if (opt.plan === "4h") return opt.from;
   const v = (from || "").slice(0, 5);
   return (CHECKIN_ADDON_8H_FROM_OPTIONS as readonly string[]).includes(v) ? v : null;
+}
+
+/**
+ * 宿泊のお迎え予定時刻の選択肢（2026-12-01 CEO「受付が混む時間を見たい」）。
+ * チェックアウトの受付 9:00〜11:00 の1時間刻み（12-01 CEO＝30分刻みはこれまでの選択肢に無い。到着・延長と同じ1時間刻み）。
+ * 目安で、この中なら前後しても料金は変わらない。図も1時間ごとなので細かくしても見え方は変わらない。
+ * 延長を付けた方は延長の時刻、半日・1日を付けた方はその終わりの時刻がお迎え＝この選択は出さない・保存しない。
+ */
+export const CHECKOUT_TIME_OPTIONS = ["09:00", "10:00", "11:00"] as const;
+
+/**
+ * お迎え予定時刻を正規化する。延長・半日/1日が付いている／宿泊でない／選択肢にない値は null。
+ * フォーム・予約API・管理画面で同じ判定を使う。
+ */
+export function normalizeCheckoutTime(
+  r: { plan?: string | null; checkout_extension_until?: string | null; checkout_addon_plan?: string | null },
+  t: string | null | undefined,
+): string | null {
+  if (r.plan !== "stay") return null;
+  if (r.checkout_extension_until || findCheckoutAddon(r.checkout_addon_plan)) return null;
+  const v = (t || "").slice(0, 5);
+  return (CHECKOUT_TIME_OPTIONS as readonly string[]).includes(v) ? v : null;
 }
 
 /** "07:00" → "7:00" */
@@ -382,6 +406,7 @@ export const INITIAL_FORM: BookingFormData = {
   checkin_extension_from: "",
   checkout_extension: false,
   checkout_extension_until: "",
+  checkout_time: "",
   checkout_addon: "",
   checkin_addon: "",
   checkin_addon_from: "",

@@ -214,7 +214,7 @@ function buildCustomerEmailHtml(
       ${form.plan === "stay" && form.checkout_date ? `
       <tr>
         <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;color:#888;font-size:13px;">チェックアウト</td>
-        <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;font-size:14px;">${formatDate(form.checkout_date)}（${stayNights}泊） / ${addon.co ? `お迎え ${addon.coText}` : "9:00〜11:00"}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;font-size:14px;">${formatDate(form.checkout_date)}（${stayNights}泊） / ${addon.co ? `お迎え ${addon.coText}` : !form.checkout_extension && form.checkout_time ? `9:00〜11:00（お迎え ${formatAddonTime(form.checkout_time)}ごろ）` : "9:00〜11:00"}</td>
       </tr>` : ""}
       ${priceRow("基本料金", price.baseFee)}
       ${price.ciAddonFee > 0 && addon.ci ? priceRow(`チェックイン前の${addon.ci.shortName}`, price.ciAddonFee) : ""}
@@ -336,6 +336,7 @@ function buildStaffEmailHtml(form: BookingFormData, reservationId: string, statu
     <tr><td style="padding:6px 0;color:#888;">プラン</td><td style="padding:6px 0;">${PLAN_NAMES[form.plan] || form.plan}</td></tr>
     <tr><td style="padding:6px 0;color:#888;">日付</td><td style="padding:6px 0;">${formatDate(form.date)} ${form.checkin_time}〜${form.plan === "stay" ? `（${stayNights}泊 / CO: ${formatDate(form.checkout_date || "")}）` : ""}</td></tr>
     ${staffAddon.ci ? `<tr><td style="padding:6px 0;color:#888;">CI前</td><td style="padding:6px 0;color:#B87942;font-weight:600;">${staffAddon.ci.shortName} ${staffAddon.ciText}</td></tr>` : ""}
+    ${form.plan === "stay" && !staffAddon.co && !form.checkout_extension && form.checkout_time ? `<tr><td style="padding:6px 0;color:#888;">お迎え予定</td><td style="padding:6px 0;">${formatAddonTime(form.checkout_time)}ごろ</td></tr>` : ""}
     ${staffAddon.co ? `<tr><td style="padding:6px 0;color:#888;">CO後</td><td style="padding:6px 0;color:#B87942;font-weight:600;">${staffAddon.co.shortName} ${staffAddon.coText}・CO日の部屋数に計上済み</td></tr>` : ""}
     <tr><td style="padding:6px 0;color:#888;">お客様</td><td style="padding:6px 0;">${escapeHtml(form.customer.last_name)} ${escapeHtml(form.customer.first_name)}（${escapeHtml(form.customer.last_name_kana)} ${escapeHtml(form.customer.first_name_kana)}）</td></tr>
     <tr><td style="padding:6px 0;color:#888;">電話</td><td style="padding:6px 0;"><a href="tel:${encodeURIComponent(form.customer.phone)}" style="color:#B87942;">${escapeHtml(form.customer.phone)}</a></td></tr>
@@ -624,6 +625,7 @@ export async function resendConfirmationEmail(
     checkin_addon_from?: string | null;
     checkin_extension_from?: string | null;
     checkout_extension_until?: string | null;
+    checkout_time?: string | null;
   },
   customer: {
     last_name: string;
@@ -647,6 +649,7 @@ export async function resendConfirmationEmail(
     checkin_extension_from: reservation.checkin_extension_from?.slice(0, 5) || "",
     checkout_extension: !!reservation.checkout_extension_until,
     checkout_extension_until: reservation.checkout_extension_until?.slice(0, 5) || "",
+    checkout_time: reservation.checkout_time?.slice(0, 5) || "",
     checkout_addon: (reservation.checkout_addon_plan as "4h" | "8h" | null) || "",
     checkin_addon: (reservation.checkin_addon_plan as "4h" | "8h" | null) || "",
     checkin_addon_from: reservation.checkin_addon_from?.slice(0, 5) || "",

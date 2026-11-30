@@ -5,6 +5,7 @@ import type { BookingFormData } from "@/types/booking";
 import {
   PLANS,
   CHECKOUT_ADDON_OPTIONS,
+  CHECKOUT_TIME_OPTIONS,
   CHECKIN_ADDON_OPTIONS,
   CHECKIN_ADDON_8H_FROM_OPTIONS,
   checkoutAddonPrice,
@@ -472,6 +473,9 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       ? checkoutExtensionBlockReason(form.checkout_date, capRows[form.checkout_date] ?? null, closedWeekdays)
       : null;
   const ciAddonSelected = findCheckinAddon(form.checkin_addon);
+  // お迎えの予定時刻を聞くのは、延長・半日/1日を付けていない宿泊だけ（付けた方はその時刻がお迎え）
+  const needsCheckoutTime =
+    form.plan === "stay" && !!form.checkout_date && !form.checkout_extension && !form.checkout_addon;
 
   // 受付期間内にある「午後から営業」の日（カレンダー下の案内に使う）。
   // 宿泊では「前日からのお泊まり」が実際に止まる日だけ出す（前日が休業なら元々泊まれないので案内不要）。
@@ -513,7 +517,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
         (!form.checkout_extension || form.checkout_extension_until) &&
         !(form.checkout_extension && coExtensionBlockReason) &&
         (!ciAddonSelected || form.checkin_addon_from) &&
-        !(form.checkout_addon && coAddonBlockReason)
+        !(form.checkout_addon && coAddonBlockReason) &&
+        (!needsCheckoutTime || !!form.checkout_time)
       : true);
 
   // 「次へ」が押せないとき、何をすれば進めるかを具体的に伝える。
@@ -537,6 +542,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       need.push("延長のお迎え時間");
     if (form.plan === "stay" && ciAddonSelected && !form.checkin_addon_from)
       need.push("チェックイン前の1日お預かりの開始時刻");
+    if (needsCheckoutTime && !form.checkout_time) need.push("お迎えの予定時刻");
     if (form.plan === "stay" && form.checkout_extension && coExtensionBlockReason)
       return checkoutExtensionCustomerMessage(coExtensionBlockReason, form.checkout_date);
     if (form.plan === "stay" && form.checkout_addon && coAddonBlockReason)
@@ -619,6 +625,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   checkin_extension_from: "",
                   checkout_extension: false,
                   checkout_extension_until: "",
+                  checkout_time: "",
                   checkout_addon: "",
                   checkin_addon: "",
                   checkin_addon_from: "",
@@ -1036,6 +1043,36 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
               半日・1日を付けると、その時間のお部屋の枠をご予約と同時に確保します。固定料金のため、早めにお迎えの場合も同じ金額です。
             </p>
           )}
+        </div>
+      )}
+
+      {/* お迎えの予定時刻（宿泊・2026-12-01〜）。延長・半日/1日を付けた方はその時刻がお迎えなので出さない。
+          スタッフの「時間帯ごとのお部屋」図で、朝のお迎えが何時に重なるかを見るためのもの（料金には関係しない） */}
+      {needsCheckoutTime && (
+        <div>
+          <h2 className="text-lg font-medium mb-2">お迎えの予定時刻（目安）</h2>
+          <p className="text-[13px] text-[#888] mb-2">
+            9:00〜11:00の間でお選びください。<span className="text-[#B87942]">この時間の中なら、前後しても料金は変わりません</span>
+          </p>
+          <div className="grid grid-cols-4 gap-2">
+            {CHECKOUT_TIME_OPTIONS.map((time) => (
+              <button
+                key={time}
+                type="button"
+                onClick={() => {
+                  onChange({ ...form, checkout_time: time });
+                  requestScroll("next");
+                }}
+                className={`py-3 rounded-lg text-sm font-medium transition-all ${
+                  form.checkout_time === time
+                    ? "bg-[#B87942] text-white"
+                    : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                }`}
+              >
+                {time}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

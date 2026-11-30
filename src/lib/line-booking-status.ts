@@ -129,6 +129,8 @@ export interface StatusReservation {
   walk_option: boolean | null;
   checkin_extension_from: string | null;
   checkout_extension_until: string | null;
+  /** 宿泊のお迎え予定時刻（2026-12-01〜・延長/半日/1日なしのときだけ入る） */
+  checkout_time?: string | null;
   /** 宿泊に付けた半日・1日（2026-11-22〜）。付いていれば自動で答えず人に回す */
   checkout_addon_plan?: string | null;
   checkin_addon_plan?: string | null;
@@ -206,7 +208,9 @@ function reservationBlock(r: StatusReservation): string {
       `📅 ${formatDateJaWithWeekday(r.date)}〜${formatDateJaWithWeekday(r.checkout_date)}　${PLAN_LABEL.stay}（${n}泊）`
     );
     if (r.checkin_time) lines.push(`🕐 チェックイン ${hhmm(r.checkin_time)}`);
-    lines.push(`🏠 チェックアウト ${formatDateJaWithWeekday(r.checkout_date)} 9:00〜11:00`);
+    lines.push(
+      `🏠 チェックアウト ${formatDateJaWithWeekday(r.checkout_date)} 9:00〜11:00${r.checkout_time ? `（お迎え ${hhmm(r.checkout_time)}ごろ）` : ""}`
+    );
   } else {
     lines.push(`📅 ${formatDateJaWithWeekday(r.date)}　${PLAN_LABEL[r.plan]}`);
     if (r.checkin_time) lines.push(`🕐 お預け ${hhmm(r.checkin_time)}`);

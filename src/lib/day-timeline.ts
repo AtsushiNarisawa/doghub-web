@@ -7,9 +7,9 @@
 // を出す。
 //
 // 数え方の決まり（判断に効くので変えるときは CEO に確認）:
-//   - お迎えの時刻は記録していない。宿泊のお帰りは 9〜11時のどこかなので、
-//     お部屋は「11時までいる」と見なす（多めに数える側に倒す）。
-//     受付は時刻を決めず「9〜11時のお迎え」として別に数える。
+//   - 宿泊のお帰りは、お迎えの予定時刻（checkout_time・2026-12-01〜）があればその時刻までいて、その時間に「迎」を数える。
+//     予定時刻が無い（以前の予約・電話で未定）お帰りは 9〜11時のどこかなので、
+//     お部屋は「11時までいる」と見なし（多めに数える側に倒す）、受付は「時刻未定のお迎え」として別に数える。
 //   - お帰りの延長（checkout_extension_until）・チェックアウト後の半日/1日は、その時刻までいる。
 //   - 今夜の宿泊は、早預かり（checkin_extension_from）・チェックイン前の半日/1日があればその時刻から。
 //   - 日帰りは checkin_time からプランの時間（半日4h・1日8h・スポット1h）。延長があればその時刻まで。
@@ -38,6 +38,8 @@ export interface TimelineReservation {
   checkin_addon_plan?: string | null;
   checkin_addon_from?: string | null;
   checkout_addon_plan?: string | null;
+  /** 宿泊のお迎え予定時刻（2026-12-01〜）。延長・半日/1日が無いときだけ使う */
+  checkout_time?: string | null;
 }
 
 /** お部屋の使用の種類（図の色分け） */
@@ -138,7 +140,8 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
       // 今日お帰り
       const coAddon = findCheckoutAddon(r.checkout_addon_plan);
       const ext = toMin(r.checkout_extension_until);
-      const known = ext ?? (coAddon ? toMin(coAddon.until) : null);
+      // お迎えの時刻: 延長 → 半日/1日の終わり → お迎えの予定時刻（9〜11時・2026-12-01〜）の順
+      const known = ext ?? (coAddon ? toMin(coAddon.until) : null) ?? toMin(r.checkout_time);
       if (known !== null) {
         presences.push({ kind: "checkout", dogs, from: null, until: known });
         bump(pickUps, known);

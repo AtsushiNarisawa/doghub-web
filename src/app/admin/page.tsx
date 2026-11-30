@@ -10,6 +10,7 @@ import { fetchVisitOrdinals } from "@/lib/visit-count";
 import { dogAgeDisplay, dogWeightDisplay } from "@/lib/dog-age";
 import { buildDayTimeline } from "@/lib/day-timeline";
 import DayTimelineChart from "@/components/admin/day-timeline-chart";
+import { findCheckoutAddon, formatAddonTime } from "@/types/booking";
 import WebStopNotice, { type WebStopState } from "@/components/admin/web-stop-notice";
 
 interface DogInfo {
@@ -49,6 +50,7 @@ interface ReservationRow {
   checkin_addon_plan: string | null;
   checkin_addon_from: string | null;
   checkout_addon_plan: string | null;
+  checkout_time: string | null;
   customers: {
     id: string;
     last_name: string;
@@ -301,7 +303,7 @@ export default function AdminDashboard() {
 
     const selectFields = `
       id, plan, date, checkin_time, checkout_date, status, source, walk_option, notes, admin_notes, dog_count,
-      checkin_extension_from, checkout_extension_until, checkin_addon_plan, checkin_addon_from, checkout_addon_plan,
+      checkin_extension_from, checkout_extension_until, checkin_addon_plan, checkin_addon_from, checkout_addon_plan, checkout_time,
       customers!inner(id, last_name, first_name, phone, total_visits, first_visit_date, last_visit_date),
       reservation_dogs(dogs(name, breed, weight, age, age_months, birth_date, updated_at, sex, allergies, meal_notes, medication_notes))
     `;
@@ -756,6 +758,17 @@ function ReservationCards({ r, isStayOver, visitOrdinal }: { r: ReservationRow; 
           {isStayOver ? (
             <span className="text-sm text-purple-600 font-medium">
               CO {r.checkout_date ? `${new Date(r.checkout_date + "T00:00:00").getMonth() + 1}/${new Date(r.checkout_date + "T00:00:00").getDate()}` : ""}
+              {/* お迎えの時刻（延長 → 半日/1日の終わり → お迎え予定・2026-12-01〜）。未定は出さない */}
+              {(() => {
+                const t = r.checkout_extension_until
+                  ? `〜${formatAddonTime(r.checkout_extension_until)}`
+                  : findCheckoutAddon(r.checkout_addon_plan)
+                    ? `〜${findCheckoutAddon(r.checkout_addon_plan)!.until}`
+                    : r.checkout_time
+                      ? `${formatAddonTime(r.checkout_time)}ごろ`
+                      : "";
+                return t ? <span className="ml-1 text-xs text-purple-500">迎 {t}</span> : null;
+              })()}
             </span>
           ) : (
             <span className={`text-sm px-1.5 py-0.5 rounded font-medium ${planColor}`}>

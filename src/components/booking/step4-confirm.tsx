@@ -81,7 +81,13 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
           <>
             <p className="text-sm">
               チェックアウト: {formatDate(form.checkout_date)}（{stayNights}泊）/{" "}
-              {checkoutAddon ? `お迎え 〜${checkoutAddon.until}（チェックアウト後の${checkoutAddon.name}）` : "9:00〜11:00"}
+              {checkoutAddon
+                ? `お迎え 〜${checkoutAddon.until}（チェックアウト後の${checkoutAddon.name}）`
+                : form.checkout_extension && form.checkout_extension_until
+                  ? "9:00〜11:00"
+                  : form.checkout_time
+                    ? `お迎え ${formatAddonTime(form.checkout_time)}ごろ（9:00〜11:00）`
+                    : "9:00〜11:00"}
             </p>
             {form.checkin_extension && form.checkin_extension_from && (
               <p className="text-[12px] text-[#B87942]">

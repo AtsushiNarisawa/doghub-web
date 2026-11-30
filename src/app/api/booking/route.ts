@@ -3,7 +3,7 @@ import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "crypto";
 import type { BookingFormData } from "@/types/booking";
-import { findCheckoutAddon, findCheckinAddon, normalizeCheckinAddonFrom } from "@/types/booking";
+import { findCheckoutAddon, findCheckinAddon, normalizeCheckinAddonFrom, normalizeCheckoutTime } from "@/types/booking";
 import { sendBookingEmails, sendBookingNotifyFailureAlert } from "@/lib/email";
 import { buildBookingConfirmMessage } from "@/lib/line";
 import { sendLinePushAndRecord } from "@/lib/line-store";
@@ -591,6 +591,16 @@ export async function POST(req: NextRequest) {
 
     // 宿泊に付ける半日・1日は 2026-11-22 から専用の列に保存する（以前は備考に【…を付ける希望】と追記）。
 
+    // お迎えの予定時刻（2026-12-01〜）。延長・半日/1日が付いていれば空（その時刻がお迎え）
+    const checkoutTime = normalizeCheckoutTime(
+      {
+        plan: body.plan,
+        checkout_extension_until: body.checkout_extension ? body.checkout_extension_until : null,
+        checkout_addon_plan: checkoutAddon?.plan ?? null,
+      },
+      body.checkout_time,
+    );
+
     // 4. 予約作成（UUIDを事前生成してSELECT不要にする）
     const reservationId = randomUUID();
     const { error: reservationError } = await supabase
@@ -619,6 +629,7 @@ export async function POST(req: NextRequest) {
         checkout_addon_plan: checkoutAddon?.plan ?? null,
         checkin_addon_plan: checkinAddon?.plan ?? null,
         checkin_addon_from: checkinAddonFrom,
+        checkout_time: checkoutTime,
         notes: [
           body.notes || "",
           body.checkin_extension && body.checkin_extension_from
@@ -730,6 +741,7 @@ export async function POST(req: NextRequest) {
             checkoutAddonPlan: checkoutAddon?.plan ?? null,
             checkinAddonPlan: checkinAddon?.plan ?? null,
             checkinAddonFrom: checkinAddonFrom,
+            checkoutTime,
           }),
           "booking_confirm"
         ).catch((err) => {
@@ -752,6 +764,7 @@ export async function POST(req: NextRequest) {
             checkout_addon: checkoutAddon?.plan ?? "",
             checkin_addon: checkinAddon?.plan ?? "",
             checkin_addon_from: checkinAddonFrom ?? "",
+            checkout_time: checkoutTime ?? "",
           },
           reservation.id,
           status,

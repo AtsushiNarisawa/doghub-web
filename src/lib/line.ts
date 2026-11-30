@@ -176,6 +176,8 @@ export interface LineAddonParams {
   checkoutAddonPlan?: string | null;
   checkinAddonPlan?: string | null;
   checkinAddonFrom?: string | null;
+  /** 宿泊のお迎え予定時刻（2026-12-01〜・延長/半日/1日なしのときだけ入る） */
+  checkoutTime?: string | null;
 }
 
 /** チェックイン行: チェックイン前の半日・1日があれば「お預け開始 7:00」に置き換える */
@@ -192,7 +194,11 @@ function checkinLine(checkinTime: string | null | undefined, p: LineAddonParams)
 function checkoutLine(label: string, p: LineAddonParams, withTime: boolean): string {
   const co = findCheckoutAddon(p.checkoutAddonPlan);
   if (co) return `🏠 お迎え ${label} 〜${co.until}（チェックアウト後の${co.name}）`;
-  return withTime ? `🏠 チェックアウト ${label} 9:00〜11:00` : `🏠 チェックアウト ${label}`;
+  if (!withTime) return `🏠 チェックアウト ${label}`;
+  const t = toHHMM(p.checkoutTime);
+  return t
+    ? `🏠 チェックアウト ${label} 9:00〜11:00（お迎え ${formatAddonTime(t)}ごろ）`
+    : `🏠 チェックアウト ${label} 9:00〜11:00`;
 }
 
 export function buildBookingConfirmMessage(params: {

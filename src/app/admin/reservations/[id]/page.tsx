@@ -14,8 +14,10 @@ import {
 } from "@/lib/booking-rules";
 import {
   CHECKIN_ADDON_8H_FROM_OPTIONS,
+  CHECKOUT_TIME_OPTIONS,
   checkinAddonLabel,
   checkoutAddonLabel,
+  formatAddonTime,
 } from "@/types/booking";
 import { DestinationPicker } from "@/components/admin/destination-picker";
 import { EmailStatusBadge } from "@/components/admin/email-status-badge";
@@ -33,6 +35,8 @@ interface Reservation {
   checkin_addon_from: string | null;
   checkin_extension_from: string | null;
   checkout_extension_until: string | null;
+  // 宿泊のお迎え予定時刻（9:00〜11:00・目安・2026-12-01〜）。延長・半日/1日が付いていれば使わない
+  checkout_time: string | null;
   status: string;
   total_price: number | null;
   extra_hours_fee: number;
@@ -130,6 +134,9 @@ export default function ReservationDetailPage() {
   const [coAddonInput, setCoAddonInput] = useState<"" | "4h" | "8h">("");
   const [ciAddonInput, setCiAddonInput] = useState<"" | "4h" | "8h">("");
   const [ciAddonFromInput, setCiAddonFromInput] = useState("07:00");
+  // お迎えの予定時刻（宿泊・延長/半日/1日なし）
+  const [coTimeEditing, setCoTimeEditing] = useState(false);
+  const [coTimeInput, setCoTimeInput] = useState("");
   // 毎朝の要返信チェックが作った返信の下書き（reservation_reply_drafts・2026-11-06）
   const [replyDraft, setReplyDraft] = useState<{ subject: string; body: string; confirm_note: string | null } | null>(null);
   const [msgSubject, setMsgSubject] = useState("");
@@ -247,6 +254,32 @@ export default function ReservationDetailPage() {
     setCiAddonInput((res.checkin_addon_plan as "4h" | "8h" | null) || "");
     setCiAddonFromInput(res.checkin_addon_from?.slice(0, 5) || "07:00");
     setAddonEditing(true);
+  };
+
+  // お迎えの予定時刻を入れる／直す／未定に戻す（api/admin/set-checkout-time）。部屋数・料金・通知は動かない
+  const saveCheckoutTime = async () => {
+    if (!res) return;
+    if ((res.checkout_time || "").slice(0, 5) === coTimeInput) {
+      setCoTimeEditing(false);
+      return;
+    }
+    setSaving(true);
+    try {
+      const resp = await adminFetch("/api/admin/set-checkout-time", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reservation_id: id, time: coTimeInput || null }),
+      });
+      if (!resp.ok) {
+        const data = await resp.json().catch(() => ({}));
+        alert(data.error || "保存に失敗しました");
+        return;
+      }
+      setCoTimeEditing(false);
+      await fetchReservation();
+    } finally {
+      setSaving(false);
+    }
   };
 
   // 半日・1日を付ける／外す（api/admin/set-addon）。CO後は CO日の部屋数が動く。お客様への通知はしない。
@@ -605,6 +638,58 @@ export default function ReservationDetailPage() {
           </div>
         )}
         {res.walk_option && <p className="text-xs text-[#B87942] mb-2">🐕 お散歩オプションあり</p>}
+
+        {/* お迎えの予定時刻（宿泊・2026-12-01〜）。「時間帯ごとのお部屋」図の迎の数に使う。
+            延長・半日/1日が付いていればその時刻がお迎え＝ここでは入れない */}
+        {res.plan === "stay" && res.checkout_date && (
+          res.checkout_extension_until || res.checkout_addon_plan ? (
+            <p className="text-xs text-gray-500 mb-2">
+              🏠 お迎え：
+              {res.checkout_extension_until
+                ? `延長の ${formatAddonTime(res.checkout_extension_until)} まで`
+                : `${checkoutAddonLabel(res.checkout_addon_plan)} の終わりまで`}
+            </p>
+          ) : coTimeEditing ? (
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="text-xs text-gray-500">🏠 お迎え予定</span>
+              <select
+                value={coTimeInput}
+                onChange={(e) => setCoTimeInput(e.target.value)}
+                className="px-2 py-1.5 text-sm border border-gray-200 rounded-lg bg-white"
+              >
+                <option value="">未定（9:00〜11:00）</option>
+                {CHECKOUT_TIME_OPTIONS.map((t) => (
+                  <option key={t} value={t}>{formatAddonTime(t)}ごろ</option>
+                ))}
+              </select>
+              <button onClick={saveCheckoutTime} disabled={saving}
+                className="px-3 py-1.5 bg-[#B87942] text-white text-xs rounded-lg font-medium disabled:opacity-50">
+                {saving ? "保存中..." : "保存"}
+              </button>
+              <button onClick={() => setCoTimeEditing(false)} className="px-3 py-1.5 bg-gray-100 text-xs text-gray-500 rounded-lg">
+                キャンセル
+              </button>
+              <p className="w-full text-[11px] text-gray-400">9:00〜11:00の中なら料金は変わりません。お客様にメール・LINE は送られません。</p>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 mb-2">
+              <p className={`text-xs ${res.checkout_time ? "text-gray-700" : "text-gray-400"}`}>
+                🏠 お迎え予定：{res.checkout_time ? `${formatAddonTime(res.checkout_time)}ごろ` : "未定（9:00〜11:00）"}
+              </p>
+              {(res.status === "confirmed" || res.status === "pending") && (
+                <button
+                  onClick={() => {
+                    setCoTimeInput((res.checkout_time || "").slice(0, 5));
+                    setCoTimeEditing(true);
+                  }}
+                  className="text-xs text-[#B87942] font-medium ml-1"
+                >
+                  {res.checkout_time ? "変更" : "入れる"}
+                </button>
+              )}
+            </div>
+          )
+        )}
 
         {/* 宿泊に付けた半日・1日（2026-11-22〜 確定扱い）。電話・LINE で受けた付け外しはここで行う */}
         {res.plan === "stay" && res.checkout_date && (
