@@ -239,7 +239,7 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
   "hakone-dog-sick-during-trip": [
     { label: "宿泊プランを見る", href: "/stay", description: "1泊¥7,700 24時間スタッフ常駐・完全個室" },
     { label: "ペット可の宿に泊まるなら", href: "/pethotel", description: "チェックイン前・アウト後のお預かり" },
-    { label: "はじめての方へ", href: "/guide/pet-hotel-tips", description: "預ける前の不安と、選ぶときの5つの視点" },
+    { label: "はじめての方へ", href: "/news/pet-hotel-first-time-tips", description: "預ける前の不安と、選ぶときの5つの視点" },
     { label: "よくある質問", href: "/faq", description: "持ち物・ワクチン・体調面のご質問" },
   ],
   "hakone-summer-dog-guide": [
@@ -280,7 +280,7 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
   "hakone-dog-overnight-stay-guide": [
     { label: "宿泊プランを見る", href: "/stay", description: "1泊¥7,700 14時IN・翌朝11時までお預かり" },
     { label: "ペット可の宿に泊まるなら", href: "/pethotel", description: "チェックイン前・チェックアウト後のお預かり" },
-    { label: "はじめて預ける方へ", href: "/guide/pet-hotel-tips", description: "預ける前の不安と、選ぶときの5つの視点" },
+    { label: "はじめて預ける方へ", href: "/news/pet-hotel-first-time-tips", description: "預ける前の不安と、選ぶときの5つの視点" },
     { label: "よくある質問", href: "/faq", description: "持ち物・ワクチン・体調面のご質問" },
   ],
   "hakone-pet-not-allowed-stay-guide": [

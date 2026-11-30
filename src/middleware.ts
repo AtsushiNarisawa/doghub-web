@@ -53,6 +53,15 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(`${req.nextUrl.origin}/guide`, 301);
   }
 
+  // ── サイト整理④-2: /guide/pet-hotel-tips を記事「初めてのペットホテル」へ1段301（2026-12-01）──
+  // 中身の移し替えは 2026-11-27 済み（記事の CMS に5か所）。④-1 と同じ形・同じ位置。
+  if (pathname === "/guide/pet-hotel-tips" || pathname === "/guide/pet-hotel-tips/") {
+    return NextResponse.redirect(
+      `${req.nextUrl.origin}/news/pet-hotel-first-time-tips`,
+      301
+    );
+  }
+
   // ── 末尾スラッシュ正規化（Next.js デフォルト308を middleware で代替）──
   // skipTrailingSlashRedirect: true により Next.js 側の自動308は無効化。
   // 既存サイトの canonical（末尾スラッシュなし）を維持するため、ここで308を返す。
