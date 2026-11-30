@@ -222,6 +222,11 @@ export default function SettingsPage() {
     const DAYS_JP = ["日", "月", "火", "水", "木", "金", "土"];
     const dateLabel = `${date.getMonth() + 1}/${date.getDate()}（${DAYS_JP[date.getDay()]}）`;
     const next = !isWebClosed(date);
+    // 休業日は止めるものがない。行のない定休日に行を作ると closed=false（臨時営業）になってしまうので、ここで止める（再開＝止めていた分を外すのは通す）
+    if (next && isDayClosed(date)) {
+      alert(`${dateLabel} はお休みの日なので、Web受付を止める必要はありません。`);
+      return;
+    }
 
     const message = next
       ? `${dateLabel} のWeb受付を停止しますか？\n\n・お客様のカレンダーは「×」になり、「満席です。お問い合わせください」と表示されます\n・お店は通常どおり営業します（臨時休業ではありません）\n・スタッフはこの管理画面から引き続き予約を入れられます`
@@ -239,7 +244,7 @@ export default function SettingsPage() {
     if (existing) {
       await supabase.from("daily_capacity").update({ web_closed: next }).eq("date", dateStr);
     } else {
-      await supabase.from("daily_capacity").insert({ date: dateStr, web_closed: next });
+      await supabase.from("daily_capacity").insert({ date: dateStr, closed: isDayClosed(date), web_closed: next });
     }
 
     setWebClosedDates((prev) =>
@@ -295,7 +300,7 @@ export default function SettingsPage() {
       .maybeSingle();
     const { error } = existing
       ? await supabase.from("daily_capacity").update({ [col]: next }).eq("date", dateStr)
-      : await supabase.from("daily_capacity").insert({ date: dateStr, [col]: next });
+      : await supabase.from("daily_capacity").insert({ date: dateStr, closed: isDayClosed(date), [col]: next });
     setSavingDate(null);
     if (error) {
       console.error("[admin] web stop kind toggle error:", error);
@@ -322,6 +327,11 @@ export default function SettingsPage() {
     const DAYS_JP = ["日", "月", "火", "水", "木", "金", "土"];
     const dateLabel = `${date.getMonth() + 1}/${date.getDate()}（${DAYS_JP[date.getDay()]}）`;
     const next = !isAfternoonOnly(date);
+    // 休業日に「午後から営業」は入れない。行のない定休日に行を作ると closed=false（臨時営業）になってしまう
+    if (next && isDayClosed(date)) {
+      alert(`${dateLabel} はお休みの日です。午後から開けるときは、先に「営業日」の切り替えで営業日にしてください。`);
+      return;
+    }
 
     let message: string;
     if (next) {
@@ -368,7 +378,7 @@ export default function SettingsPage() {
     if (existing) {
       await supabase.from("daily_capacity").update({ afternoon_only: next }).eq("date", dateStr);
     } else {
-      await supabase.from("daily_capacity").insert({ date: dateStr, afternoon_only: next });
+      await supabase.from("daily_capacity").insert({ date: dateStr, closed: isDayClosed(date), afternoon_only: next });
     }
 
     setAfternoonOnlyDates((prev) =>
