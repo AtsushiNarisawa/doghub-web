@@ -56,8 +56,12 @@ export interface HourSlot {
   total: number;
   /** この時間に来る組数（時刻がわかっている分） */
   dropOffs: number;
+  /** この時間に来る頭数（組数と並べて出す・12-01 CEO「迎5なのにお部屋が8減る」） */
+  dropOffDogs: number;
   /** この時間にお迎えの組数（時刻がわかっている分） */
   pickUps: number;
+  /** この時間にお迎えの頭数（お部屋の減り方と一致する） */
+  pickUpDogs: number;
 }
 
 export interface DayTimeline {
@@ -102,11 +106,15 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
   const presences: Presence[] = [];
   const dropOffs = new Map<number, number>();
   const pickUps = new Map<number, number>();
+  const dropOffDogs = new Map<number, number>();
+  const pickUpDogs = new Map<number, number>();
   let unscheduledCheckouts = 0;
   let stayingOverDogs = 0;
-  const bump = (m: Map<number, number>, min: number) => {
+  // 組数（1件で1）と頭数を同じ時間に数える
+  const bump = (m: Map<number, number>, md: Map<number, number>, min: number, dogs: number) => {
     const h = Math.floor(min / 60);
     m.set(h, (m.get(h) || 0) + 1);
+    md.set(h, (md.get(h) || 0) + dogs);
   };
 
   for (const r of rows) {
@@ -120,8 +128,8 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
       const ext = toMin(r.checkout_extension_until);
       const until = ext !== null && ext > from ? ext : from + planHours(r.plan) * 60;
       presences.push({ kind: "day", dogs, from, until });
-      bump(dropOffs, from);
-      bump(pickUps, until);
+      bump(dropOffs, dropOffDogs, from, dogs);
+      bump(pickUps, pickUpDogs, until, dogs);
       continue;
     }
 
@@ -135,7 +143,7 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
         toMin(r.checkin_time);
       if (from === null) continue;
       presences.push({ kind: "stay", dogs, from, until: null });
-      bump(dropOffs, from);
+      bump(dropOffs, dropOffDogs, from, dogs);
     } else if (r.date < date && co === date) {
       // 今日お帰り
       const coAddon = findCheckoutAddon(r.checkout_addon_plan);
@@ -144,7 +152,7 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
       const known = ext ?? (coAddon ? toMin(coAddon.until) : null) ?? toMin(r.checkout_time);
       if (known !== null) {
         presences.push({ kind: "checkout", dogs, from: null, until: known });
-        bump(pickUps, known);
+        bump(pickUps, pickUpDogs, known, dogs);
       } else {
         presences.push({ kind: "checkout", dogs, from: null, until: STAY_CHECKOUT_UNTIL });
         unscheduledCheckouts += 1;
@@ -159,7 +167,7 @@ export function buildDayTimeline(date: string, rows: TimelineReservation[]): Day
   const slots: HourSlot[] = [];
   for (let h = TIMELINE_START_HOUR; h <= TIMELINE_END_HOUR; h++) {
     const s = h * 60, e = s + 60;
-    const slot: HourSlot = { hour: h, checkout: 0, day: 0, stay: 0, total: 0, dropOffs: dropOffs.get(h) || 0, pickUps: pickUps.get(h) || 0 };
+    const slot: HourSlot = { hour: h, checkout: 0, day: 0, stay: 0, total: 0, dropOffs: dropOffs.get(h) || 0, dropOffDogs: dropOffDogs.get(h) || 0, pickUps: pickUps.get(h) || 0, pickUpDogs: pickUpDogs.get(h) || 0 };
     for (const p of presences) {
       const from = p.from ?? -Infinity;
       const until = p.until ?? Infinity;

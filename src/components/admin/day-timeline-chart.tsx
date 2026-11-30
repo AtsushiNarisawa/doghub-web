@@ -18,8 +18,8 @@ export default function DayTimelineChart({ timeline }: { timeline: DayTimeline }
 
   return (
     <div className="bg-white rounded-xl p-3">
-      <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-sm font-medium text-gray-700">時間帯ごとのお部屋</h3>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h3 className="text-sm font-medium text-gray-700 whitespace-nowrap">時間帯ごとのお部屋</h3>
         <span className="text-xs text-gray-500">
           いちばん埋まる時間 <span className="font-medium text-gray-800 font-dm">{peak}</span>/{ROOM_LIMIT}室（{peakLabel}）
         </span>
@@ -82,24 +82,34 @@ export default function DayTimelineChart({ timeline }: { timeline: DayTimeline }
 
       {/* 受付の組数 */}
       <div className="mt-2 space-y-0.5">
-        <div className="flex gap-[3px] items-center">
+        <div className="flex gap-[3px] items-start">
           {slots.map((s) => (
             <span key={s.hour} className="flex-1 text-center text-[10px] text-sky-700 font-dm">
-              {s.dropOffs > 0 ? `預${s.dropOffs}` : ""}
+              {s.dropOffs > 0 ? (
+                <>
+                  預{s.dropOffs}
+                  <span className="block text-[10px] text-sky-600/80">{s.dropOffDogs}頭</span>
+                </>
+              ) : ""}
             </span>
           ))}
         </div>
-        <div className="flex gap-[3px] items-center">
+        <div className="flex gap-[3px] items-start">
           {slots.map((s) => (
             <span key={s.hour} className="flex-1 text-center text-[10px] text-rose-700 font-dm">
-              {s.pickUps > 0 ? `迎${s.pickUps}` : ""}
+              {s.pickUps > 0 ? (
+                <>
+                  迎{s.pickUps}
+                  <span className="block text-[10px] text-rose-600/80">{s.pickUpDogs}頭</span>
+                </>
+              ) : ""}
             </span>
           ))}
         </div>
       </div>
 
       <p className="mt-2 text-[10px] text-gray-400 leading-relaxed">
-        1頭1室で数えています。預＝お預けの組数・迎＝お迎えの組数（その時間に来る組）。
+        棒の数字は頭数（1頭1室）。預・迎の上の数字は組数（その時間に来る組）、下の「〇頭」はその頭数＝お部屋の増減と同じ数です。
         {unscheduledCheckouts > 0 && (
           <>
             <br />
