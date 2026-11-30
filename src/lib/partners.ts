@@ -69,6 +69,12 @@ export const PARTNERS: Record<string, Partner> = {
     destination: "大箱根カントリークラブ",
     referralSource: "宿泊先・ゴルフ場で知った",
   },
+  // 2026-11-30 岸原総支配人と面談（貴館の Q&A に当店を掲載いただける）。犬と泊まれるのは villa 14号棟の1室だけ＝取れない日・före の方向け
+  "hakone-retreat": {
+    slug: "hakone-retreat",
+    destination: "箱根リトリート före & villa 1/f",
+    referralSource: "宿泊先・ゴルフ場で知った",
+  },
 };
 
 /** 専用ページを開いたタブで、どの提携先から来たかを覚えておく sessionStorage のキー */
