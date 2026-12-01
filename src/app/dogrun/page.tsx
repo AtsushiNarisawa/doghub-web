@@ -73,7 +73,7 @@ export default function DogrunPage() {
                 <p className="text-[#3C200F] mb-6" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
                   屋根付きエリアもあるので、雨の日でも安心して遊べます。
                   お預かり中のわんちゃんは、毎日必ず専用ドッグランにお出しして運動します。お散歩は宿泊のお預かりのみ、¥550/回のオプションで承ります。
-                  ケージに閉じ込めっぱなしにはしません。
+                  お部屋にこもりきりにはさせません。
                 </p>
               </div>
 
