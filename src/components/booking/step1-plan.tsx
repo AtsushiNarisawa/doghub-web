@@ -646,9 +646,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   <p className="font-medium text-[15px]">{plan.name}</p>
                   <p className="text-[13px] text-[#888] mt-1">{plan.description}</p>
                   <p className="text-[12px] text-[#B87942] mt-1">
-                    {plan.id === "8h"
-                      ? "9:00〜17:00（早朝は 7:00〜15:00）"
-                      : `お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
+                    {`お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
+                    {plan.id === "4h" ? "（4時間）" : plan.id === "8h" ? "（8時間）" : ""}
                     {plan.checkoutInfo ? `／${plan.checkoutInfo}` : ""}
                   </p>
                 </div>

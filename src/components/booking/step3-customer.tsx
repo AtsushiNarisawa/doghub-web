@@ -174,6 +174,11 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
     <div className="space-y-6">
       {/* 入力フォーム */}
       <div className="space-y-4">
+          {isReturning && (
+            <p className="text-[13px] text-[#3C200F] bg-[#F8F5F0] rounded-lg p-3">
+              いつもありがとうございます。お客様情報を守るため、お名前・メールアドレスなどはお手数ですがもう一度ご入力ください。
+            </p>
+          )}
 
           {/* 氏名 */}
           <div className="grid grid-cols-2 gap-3">

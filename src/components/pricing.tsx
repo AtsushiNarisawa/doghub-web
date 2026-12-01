@@ -6,7 +6,7 @@ const plans = [
     en: "HALF DAY",
     price: "¥3,300",
     unit: "/ 4時間",
-    description: "温泉やユネッサンの間にちょこっとお預け",
+    description: "温泉や美術館の間にちょこっとお預け",
     href: "/4h",
   },
   {

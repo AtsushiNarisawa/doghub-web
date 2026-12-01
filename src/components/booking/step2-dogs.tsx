@@ -112,8 +112,8 @@ function DogForm({
               : `${prevDog.age}歳`
             : "年齢未登録"}
           {" ・ "}
-          {prevDog.weight}kg{" ／ "}狂犬病 {prevDog.has_rabies_vaccine ? "接種済" : "なし"}・混合{" "}
-          {prevDog.has_mixed_vaccine ? "接種済" : "なし"}
+          {prevDog.weight}kg{" ／ "}狂犬病 {prevDog.has_rabies_vaccine ? "接種済" : "未登録"}・混合{" "}
+          {prevDog.has_mixed_vaccine ? "接種済" : "未登録"}
           <br />
           <span className="text-[#B87942]">最新の体重・ワクチン状況をご入力ください。</span>
         </p>
@@ -275,7 +275,7 @@ function DogForm({
       <div className="space-y-3">
         <p className="text-sm text-[#888]">
           ワクチン接種
-          <span className="text-[12px] block mt-0.5 text-orange-600 font-medium">当日、狂犬病・混合ワクチンの証明書をお持ちください（スマホの写真でもOK）。複数年有効ワクチンの方、獣医師の判断で接種が難しい方は、下記で該当の項目をお選びください。</span>
+          <span className="text-[12px] block mt-0.5 text-orange-600 font-medium">当日、狂犬病・混合ワクチンの証明書をお持ちください（スマホの写真でもOK）。複数年有効ワクチンの方、獣医師の判断で接種が難しい方は、下記で該当の項目をお選びください。期限が少し切れている場合は、注意事項の欄に最後に接種した時期をお書きください（ご相談のうえお受けします）。</span>
         </p>
 
         {/* 狂犬病ワクチン */}

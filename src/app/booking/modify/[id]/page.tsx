@@ -640,7 +640,7 @@ export default function ModifyPage() {
             )}
             {rsDate && (
               <div>
-                <p className="text-sm text-[#3C200F] mb-2">{isStay ? "到着予定時間（目安）" : "チェックイン時間"}</p>
+                <p className="text-sm text-[#3C200F] mb-2">{isStay ? "到着予定時間（目安）" : "お預けの時刻"}</p>
                 <div className="grid grid-cols-4 gap-2">
                   {rsTimes.map((t) => (
                     <button key={t} type="button" onClick={() => setRsTime(t)} className={choiceClass(rsTime === t)}>
@@ -781,7 +781,7 @@ export default function ModifyPage() {
           ) : tcReason ? (
             // 日帰りで時間を変えられないご予約（期限後・早預かり／延長付き・スポット）
             <div>
-              <label className="text-sm text-[#888] block mb-2">チェックイン時間</label>
+              <label className="text-sm text-[#888] block mb-2">{isStay ? "チェックイン時間" : "お預けの時刻"}</label>
               <p className="text-sm text-[#3C200F] bg-[#F8F5F0] rounded-lg p-3">{reservation.checkin_time?.slice(0, 5)}</p>
               {tcReason !== "status" && (
                 <p className="text-xs text-[#888] mt-2 leading-relaxed">{timeChangeIneligibleMessage(tcReason)}。</p>
@@ -790,7 +790,7 @@ export default function ModifyPage() {
           ) : (
             // 日帰りの同じ日の時間だけの変更（2026-11-26 CEO 承認）。判定は checkTimeChange（API も同じ）
             <div>
-              <label className="text-sm text-[#888] block mb-2">チェックイン時間</label>
+              <label className="text-sm text-[#888] block mb-2">{isStay ? "チェックイン時間" : "お預けの時刻"}</label>
               <div className="grid grid-cols-4 gap-2">
                 {rsTimes.map((time) => (
                   <button

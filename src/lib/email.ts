@@ -92,6 +92,17 @@ const PLAN_NAMES: Record<string, string> = {
   stay: "宿泊お預かり",
 };
 
+// 半日・1日の「基本料金の終わり」を確認メールに添える（ペルソナテスト C-7）。
+// 半日＝お預け時刻から4時間・1日＝8時間。お迎えは17:00まで。
+function baseEndText(plan: string, checkin?: string | null) {
+  const hours = plan === "4h" ? 4 : plan === "8h" ? 8 : 0;
+  const m = (checkin || "").match(/^(\d{1,2}):(\d{2})/);
+  if (!hours || !m) return "";
+  const endH = Number(m[1]) + hours;
+  const endText = endH >= 17 ? "17:00" : `${endH}:${m[2]}`;
+  return `（お迎え ${endText} まで基本料金）`;
+}
+
 function formatDate(d: string) {
   if (!d) return "";
   const date = new Date(d);
@@ -209,7 +220,7 @@ function buildCustomerEmailHtml(
       </tr>
       <tr>
         <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;color:#888;font-size:13px;">チェックイン</td>
-        <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;font-size:14px;">${formatDate(form.date)} ${addon.ci ? `お預け開始 ${addon.ciText}` : form.checkin_time}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #f0ebe5;font-size:14px;">${formatDate(form.date)} ${addon.ci ? `お預け開始 ${addon.ciText}` : form.checkin_time}${baseEndText(form.plan, form.checkin_time)}</td>
       </tr>
       ${form.plan === "stay" && form.checkout_date ? `
       <tr>
@@ -906,7 +917,7 @@ export async function sendCancellationEmails(params: {
         from: `"DogHub箱根仙石原" <narisawa@dog-hub.shop>`,
         replyTo: "info@dog-hub.shop",
         to: customer.email,
-        subject: `【DogHub箱根】ご予約キャンセルのご確認(${dateStr})`,
+        subject: `【DogHub箱根】ご予約キャンセルのご確認（${formatDate(params.reservation.date)}）`,
         html: `<!DOCTYPE html>
 <html lang="ja">
 <body style="margin:0;padding:0;background:#F7F7F7;font-family:'Helvetica Neue',Arial,'Hiragino Sans',sans-serif;">
@@ -916,14 +927,14 @@ export async function sendCancellationEmails(params: {
   </div>
   <div style="background:white;border-radius:16px;padding:28px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
     <p style="margin:0 0 20px;font-size:15px;color:#3C200F;line-height:1.8;">
-      ${customer.last_name}${customer.first_name || ""} 様<br><br>
+      ${customer.last_name} ${customer.first_name || ""} 様<br><br>
       以下のご予約のキャンセルを承りました。
     </p>
     <div style="padding:16px;background:#F8F5F0;border-radius:10px;margin:0 0 20px;">
       <table style="font-size:14px;color:#3C200F;border-collapse:collapse;width:100%;">
         <tr><td style="padding:4px 12px 4px 0;color:#888;">プラン</td><td>${planName}</td></tr>
-        <tr><td style="padding:4px 12px 4px 0;color:#888;">日程</td><td>${dateStr} ${checkinTime}</td></tr>
-        ${params.reservation.checkout_date ? `<tr><td style="padding:4px 12px 4px 0;color:#888;">チェックアウト</td><td>${new Date(params.reservation.checkout_date).getMonth() + 1}/${new Date(params.reservation.checkout_date).getDate()}</td></tr>` : ""}
+        <tr><td style="padding:4px 12px 4px 0;color:#888;">日程</td><td>${formatDate(params.reservation.date)} ${checkinTime}</td></tr>
+        ${params.reservation.checkout_date ? `<tr><td style="padding:4px 12px 4px 0;color:#888;">チェックアウト</td><td>${formatDate(params.reservation.checkout_date)}</td></tr>` : ""}
         ${addonRowsHtml}
       </table>
     </div>
@@ -1051,7 +1062,7 @@ export async function sendReservationChangeEmail(params: {
   </div>
   <div style="background:white;border-radius:16px;padding:28px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
     <p style="margin:0 0 20px;font-size:15px;color:#3C200F;line-height:1.8;">
-      ${escapeHtml(customer.last_name)}${escapeHtml(customer.first_name || "")} 様<br><br>
+      ${escapeHtml(customer.last_name)} ${escapeHtml(customer.first_name || "")} 様<br><br>
       ${intro}
     </p>
     <div style="padding:16px;background:#F8F5F0;border-radius:10px;margin:0 0 20px;">
