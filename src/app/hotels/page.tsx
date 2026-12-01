@@ -40,6 +40,7 @@ type HotelEntry = {
 };
 const hotels: HotelEntry[] = [
   { name: "箱根仙石原プリンスホテル", group: "pet-ng", area: "仙石原", drive: "車で約5分", lead: "大箱根カントリークラブに隣り合うホテル", slug: "hakone-sengokuhara-prince-dog-guide", image: "/images/prince-hakone-sengokuhara-exterior.jpg" },
+  { name: "きたの風茶寮", group: "pet-ng", area: "仙石原", drive: "車で約1分", lead: "全10室の和のオーベルジュ", slug: "hakone-kitanokaze-saryou-dog-guide", image: "/images/kitanokaze-bath.jpg" },
   { name: "エクシブ箱根離宮", group: "pet-ng", area: "宮ノ下", drive: "車で約13分", lead: "宮ノ下の会員制リゾートホテル", slug: "hakone-miyanoshita-xiv-dog-guide", image: "/images/xiv-hakone-rikyu-exterior.jpg" },
   { name: "レジーナリゾート箱根仙石原", group: "pet-ok", area: "仙石原", drive: "車で約2分", lead: "愛犬と泊まれるリゾートホテル", slug: "hakone-regina-resort-dog-guide", image: "/images/regina-sengokuhara-exterior.jpg" },
   { name: "リトナ箱根", group: "pet-ok", area: "仙石原", drive: "車で約10分", lead: "愛犬と泊まれるホテル", slug: "hakone-retona-dog-guide", image: "/images/retona-hakone-exterior.jpg" },

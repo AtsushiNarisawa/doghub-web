@@ -211,6 +211,12 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=4h&dest=the-scene-hakone-yumoto",
     btnLabel: "半日お預かりを予約する",
   },
+  // きたの風茶寮（12-01 了承）。犬と泊まれない宿＝宿泊のお預かり。予約ボタンは行き先だけ埋める。専用ページ /partner/kitanokaze-saryou へはサイト内からリンクしない。
+  "hakone-kitanokaze-saryou-dog-guide": {
+    subtext: "きたの風茶寮から車で約1分・歩いて5分ほど。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay&dest=kitanokaze-saryou",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
   "hakone-regina-resort-dog-guide": {
     subtext: "宿まで車で約2分。チェックイン前・アウト後・観光中の愛犬お預けに。半日¥3,300。",
     href: "/4h",
@@ -225,6 +231,7 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
 
 // 記事トップの写真（CMS F列）が宿の公式サイトなどからお借りしたものなら、出典を写真の右下に出す
 const HERO_CREDITS: Record<string, string> = {
+  "hakone-kitanokaze-saryou-dog-guide": "写真：きたの風茶寮",
   "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto（イメージ）",
 };
 

@@ -62,6 +62,15 @@ export function middleware(req: NextRequest) {
     );
   }
 
+  // ── 宿の記事の確認用（/draft/<宿>）を、公開した記事へ（先方に送った URL を生かす・12-01 きたの風茶寮から）──
+  const publishedDrafts: Record<string, string> = {
+    "/draft/kitanokaze-saryou": "/news/hakone-kitanokaze-saryou-dog-guide",
+  };
+  const draftTarget = publishedDrafts[pathname.replace(/\/$/, "")];
+  if (draftTarget) {
+    return NextResponse.redirect(`${req.nextUrl.origin}${draftTarget}`, 301);
+  }
+
   // ── 末尾スラッシュ正規化（Next.js デフォルト308を middleware で代替）──
   // skipTrailingSlashRedirect: true により Next.js 側の自動308は無効化。
   // 既存サイトの canonical（末尾スラッシュなし）を維持するため、ここで308を返す。

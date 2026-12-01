@@ -172,6 +172,13 @@ const WM_BY_URL: Record<string, WmImage> = Object.fromEntries(
 type ArticleImage = { keyword: string; images: string[]; caption?: string; alt?: string };
 const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto（イメージ）";
 const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
+  // きたの風茶寮（12-01 予約担当 佐藤様より了承・ラウンジは先方提供の写真）。竹林の露天風呂はサムネ＝記事トップ。原稿＝marketing/drafts/kitanokaze-saryou_article_2026-12-01.md
+  "hakone-kitanokaze-saryou-dog-guide": [
+    { keyword: "全席個室のお食事処でいただきます", images: ["/images/kitanokaze-meal.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮の懐石料理" },
+    { keyword: "庭の緑を望むラウンジで一息", images: ["/images/kitanokaze-lounge.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮のラウンジ" },
+    { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
+    { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
   // THE SCENE hakone yumoto（2026-11-25 掲載許可・CEO 判断で公式サイトの写真を出典つきで使用）。外観はサムネ（CMS F列＝/images/thescene-hakone-yumoto-exterior.jpg）＝記事トップに出るので本文には入れない。原稿＝marketing/drafts/the-scene-hakone-yumoto_article_2026-11-25.md
   "hakone-the-scene-yumoto-dog-guide": [
     { keyword: "愛犬と泊まるためのホテルが開業します", images: ["/images/thescene-hakone-yumoto-interior.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto の館内" },
