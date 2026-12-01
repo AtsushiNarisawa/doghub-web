@@ -42,7 +42,7 @@ const museums = [
     name: "箱根美術館",
     distance: "車で約10分",
     area: "強羅",
-    note: "改修休館中（〜2026/10/29）",
+    note: "",
   },
   {
     name: "彫刻の森美術館",
