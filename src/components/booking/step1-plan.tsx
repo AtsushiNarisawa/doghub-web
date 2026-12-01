@@ -645,9 +645,12 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                 <div className="flex-1">
                   <p className="font-medium text-[15px]">{plan.name}</p>
                   <p className="text-[13px] text-[#888] mt-1">{plan.description}</p>
-                  {plan.checkoutInfo && (
-                    <p className="text-[12px] text-[#B87942] mt-1">{plan.checkoutInfo}</p>
-                  )}
+                  <p className="text-[12px] text-[#B87942] mt-1">
+                    {plan.id === "8h"
+                      ? "9:00〜17:00（早朝は 7:00〜15:00）"
+                      : `お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
+                    {plan.checkoutInfo ? `／${plan.checkoutInfo}` : ""}
+                  </p>
                 </div>
                 <div className="text-right ml-3">
                   <p className="text-[#B87942] font-medium whitespace-nowrap">

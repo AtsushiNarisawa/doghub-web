@@ -55,7 +55,7 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     btnLabel: "日帰りお預かりプランを見る",
   },
   "hakone-museum-dog-guide": {
-    subtext: "ポーラ美術館まで車4分。2時間¥2,200のスポット利用で気軽にお預けできます。",
+    subtext: "ポーラ美術館まで車4分。2時間¥2,200のスポット利用（お電話でのご予約）でもお預けできます。",
     href: "/museum",
     btnLabel: "美術館×お預かりのモデルコースを見る",
   },

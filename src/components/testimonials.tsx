@@ -119,7 +119,7 @@ export function Testimonials() {
           {/* 「提携」は取り決めのあるクリニックだけ。宿・ゴルフ場は並列で「ご案内」として載せる（10-21 CEO）。
               宿・ゴルフ場は施設ごとに掲載の了解をいただいたものだけを足す。 */}
           <div className="text-center text-[#8F7B65]" style={{ fontSize: "12px", fontWeight: 400, lineHeight: 1.8 }}>
-            <p>提携：アニマルクリニック仙石原（急な体調不良時の受診）</p>
+            <p>提携：アニマルクリニック仙石原（急な体調不良時・クリニックの診療時間内の受診）</p>
             <p className="mt-5 mb-2 text-[#3C200F]" style={{ fontSize: "13px" }}>宿・ゴルフ場ごとのご案内</p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               {stayGuides.map((g) => (
