@@ -75,6 +75,12 @@ export const PARTNERS: Record<string, Partner> = {
     destination: "箱根リトリート före & villa 1/f",
     referralSource: "宿泊先・ゴルフ場で知った",
   },
+  // 2024-12 から先方の公式トップで当店をご案内いただいている（支配人 鈴木様）。2026-12-01 専用ページを用意し、リンク先の差し替えをお願いする
+  "kitanokaze-saryou": {
+    slug: "kitanokaze-saryou",
+    destination: "きたの風茶寮",
+    referralSource: "宿泊先・ゴルフ場で知った",
+  },
 };
 
 /** 専用ページを開いたタブで、どの提携先から来たかを覚えておく sessionStorage のキー */
