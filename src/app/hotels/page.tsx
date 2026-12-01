@@ -25,61 +25,49 @@ const half = plan("4h");
 const day = plan("8h");
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
-// ホテル別の節。🔴 CEO がホテルに連絡して掲載の許可をいただいたものだけを足す。
-// 犬の可否はホテル公式の記載を出典（sourceUrl）と確認日（checkedAt）つきで書く。
-// 「提携」「公式」「おすすめ」と書かない。ロゴ・写真は使わない。
-// ホテル自体に犬の預かりがある宿（天成園・ハイアット等）はここに入れない。
+// 宿ごとのカード。🔴 このページは「写真と、ごく短い説明」だけ（12-01 CEO「宿はたくさん入ってくる＝重くしない」）。
+// くわしい話（犬の条件・1泊2日の流れ・料金の組み合わせ）は、宿ごとの記事（読みもの /news/<slug>）に書く。ここには書かない。
+// 載せるのは、記事があり、先方とお話ができている宿だけ。写真は記事と同じもの（public/images）を使う。
+// 「提携」「公式」「おすすめ」と書かない。宿そのものに犬の預かりがある宿（天成園・ハイアット等）は入れない。
 type HotelEntry = {
   name: string;
   group: "pet-ng" | "pet-partial" | "pet-ok";
   area: string;
-  drive: string; // 例「車で約15分」（実測してから書く）
-  petPolicy: string; // ホテル公式の記載どおり
-  dogRooms?: string; // pet-partial のみ。例「全◯室のうち◯室」（公式に数がなければ「一部の客室のみ」）。「少ない」等の評価は書かない
-  sourceUrl: string;
-  checkedAt: string; // YYYY-MM-DD
-  sourceNote?: string; // 先方と話して掲載のご了承をいただいた宿は、出典リンクの代わりにこの一文を出す（11-26 CEO「Webから取ったような表現はやめて」）
-  note?: string;
-  articleHref?: string;
+  drive: string; // 例「車で約15分」（実測した値）
+  lead: string; // 1行だけ。宿の種類が分かる言葉（評価は書かない）
+  slug: string; // 記事（/news/<slug>）
+  image: string; // 記事と同じ写真（public/images）
 };
 const hotels: HotelEntry[] = [
-  // 2026-11-25 掲載許可（THE SCENE hakone yumoto 販売促進マネージャー 大槻様のメール）。12/1 グランドオープン。
-  {
-    name: "THE SCENE hakone yumoto",
-    group: "pet-ok",
-    area: "箱根湯本",
-    drive: "車で約30分",
-    petPolicy:
-      "愛犬と同じお部屋に泊まるドッグ・プレミアムホテルです（2026年12月1日開業）。お部屋のタイプごとに、愛犬の大きさにかかわらず3頭まで・5頭までと決まっています。生後6か月以上・混合ワクチン（5種以上・1年以内）と狂犬病予防接種の証明書などが条件です。",
-    sourceUrl: "https://thescene-hakoneyumoto.com/rules/",
-    checkedAt: "2026-11-25",
-    sourceNote: "ホテルの方にお話をうかがい、ご了承をいただいて掲載しています。",
-    note: "犬が入れない美術館などへ出かける間は、半日・1日でお預かりします。行きか帰りに仙石原へ寄る組み立て方を、記事にまとめました。",
-    articleHref: "/news/hakone-the-scene-yumoto-dog-guide",
-  },
+  { name: "箱根仙石原プリンスホテル", group: "pet-ng", area: "仙石原", drive: "車で約5分", lead: "大箱根カントリークラブに隣り合うホテル", slug: "hakone-sengokuhara-prince-dog-guide", image: "/images/prince-hakone-sengokuhara-exterior.jpg" },
+  { name: "エクシブ箱根離宮", group: "pet-ng", area: "宮ノ下", drive: "車で約13分", lead: "宮ノ下の会員制リゾートホテル", slug: "hakone-miyanoshita-xiv-dog-guide", image: "/images/xiv-hakone-rikyu-exterior.jpg" },
+  { name: "レジーナリゾート箱根仙石原", group: "pet-ok", area: "仙石原", drive: "車で約2分", lead: "愛犬と泊まれるリゾートホテル", slug: "hakone-regina-resort-dog-guide", image: "/images/regina-sengokuhara-exterior.jpg" },
+  { name: "リトナ箱根", group: "pet-ok", area: "仙石原", drive: "車で約10分", lead: "愛犬と泊まれるホテル", slug: "hakone-retona-dog-guide", image: "/images/retona-hakone-exterior.jpg" },
+  // 2026-11-25 掲載許可（販売促進マネージャー 大槻様）。12/1 グランドオープン
+  { name: "THE SCENE hakone yumoto", group: "pet-ok", area: "箱根湯本", drive: "車で約30分", lead: "愛犬と同じお部屋に泊まるホテル（2026年12月開業）", slug: "hakone-the-scene-yumoto-dog-guide", image: "/images/thescene-hakone-yumoto-exterior.jpg" },
 ];
 
-// 既存の記事へのつなぎ（ホテル名入りの4本は 10-20 CEO 了承済み）。
-const SHOW_UNAPPROVED = process.env.NODE_ENV === "development";
+// あわせて読む（宿ごとの記事はカードから開くので、ここには一般の読みものだけ）
 type ArticleLink = { href: string; label: string };
 const petNgLinks: ArticleLink[] = [
   { href: "/stay", label: "宿泊お預かりプランの詳細" },
   { href: "/ryokan", label: "ペット不可の高級旅館に泊まる日" },
   { href: "/news/hakone-dog-overnight-stay-guide", label: "愛犬を1泊預けて箱根に泊まる｜当日の流れと夜の過ごし方" },
   { href: "/news/hakone-pet-not-allowed-stay-guide", label: "保養所や会員制リゾートに泊まる日の愛犬" },
-  { href: "/news/hakone-miyanoshita-xiv-dog-guide", label: "エクシブ箱根離宮に泊まる日の愛犬" },
-  { href: "/news/hakone-sengokuhara-prince-dog-guide", label: "仙石原プリンスホテルに泊まる日の愛犬" },
 ];
+// 一部のお部屋だけ＝「取れなかったら預けて泊まる」と「取れたら日中だけ預ける」の両方につなぐ
 const petPartialLinks: ArticleLink[] = [
-  { href: "/stay", label: "宿泊お預かりプランの詳細" },
-  { href: "/pethotel", label: "ペット可の宿 × 日中だけ預ける" },
-];
-const petOkLinks: ArticleLink[] = [
   { href: "/news/hakone-dog-friendly-hotels", label: "箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も" },
+  { href: "/stay", label: "宿泊お預かりプランの詳細（お部屋が取れなかったとき）" },
+  { href: "/pethotel", label: "ペット可の宿 × 日中だけ預ける（お部屋が取れたとき）" },
+];
+// 泊まれる＝預けるのは出かける間だけ＝行き先ごとのページへつなぐ
+const petOkLinks: ArticleLink[] = [
   { href: "/pethotel", label: "ペット可の宿 × 日中だけ預ける" },
-  { href: "/news/hakone-retona-dog-guide", label: "リトナ箱根に泊まる日の愛犬" },
-  { href: "/news/hakone-regina-resort-dog-guide", label: "レジーナリゾート箱根仙石原に泊まる日の愛犬" },
-  { href: "/news/hakone-the-scene-yumoto-dog-guide", label: "THE SCENE hakone yumotoに泊まる日の愛犬" },
+  { href: "/onsen", label: "日帰り温泉へ行く間に預ける" },
+  { href: "/museum", label: "美術館をまわる間に預ける" },
+  { href: "/golf", label: "ゴルフの間に預ける" },
+  { href: "/news/hakone-dog-friendly-hotels", label: "箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も" },
 ];
 
 export const metadata: Metadata = {
@@ -187,29 +175,10 @@ export default function HotelsPage() {
             <p className="text-[#B87942] mb-2" style={{ fontSize: "14px" }}>宿泊プラン</p>
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>犬と泊まれない宿に泊まる日</h2>
             <p className="text-[#3C200F] mb-6" style={{ fontSize: "16px", lineHeight: "2" }}>
-              箱根の旅館・ホテルの多くは、ワンちゃんと一緒には泊まれません。
-              その日はワンちゃんだけDogHubに泊まり、飼い主様はお好きな宿でゆっくりお過ごしください。宿へ向かう前に預けて、翌朝お迎えに来ていただく流れです。
+              ワンちゃんは夜DogHubに泊まり、飼い主様はお好きな宿へ。宿へ向かう前に預けて、翌朝お迎えに来ていただきます（{yen(stay.basePrice)}/泊）。
             </p>
-            <div className="bg-white p-6 mb-6">
-              <p className="text-[#3C200F] mb-3" style={{ fontSize: "16px" }}>1泊2日の流れ（例）</p>
-              <ol className="space-y-2 text-[#3C200F]" style={{ fontSize: "15px", lineHeight: "1.8" }}>
-                <li><span className="text-[#B87942] mr-2">1日目 14:00〜17:00</span>DogHubに預ける</li>
-                <li><span className="text-[#B87942] mr-2">1日目 夕方</span>宿にチェックイン</li>
-                <li><span className="text-[#B87942] mr-2">2日目 朝</span>宿をチェックアウト</li>
-                <li><span className="text-[#B87942] mr-2">2日目 9:00〜11:00</span>DogHubでお迎え</li>
-              </ol>
-              <p className="text-[#8F7B65] mt-4" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-                {yen(stay.basePrice)}/泊。連泊もできます。お迎えが11時を過ぎる場合は、1頭につき1時間{yen(EXTRA_HOUR_FEE)}です。
-              </p>
-            </div>
-
-            {ngHotels.length > 0 ? (
-              <div className="space-y-4 mb-8">{ngHotels.map((h) => <HotelSection key={h.name} h={h} />)}</div>
-            ) : (
-              SHOW_UNAPPROVED && <DevPlaceholder text="（プレビューのみ表示）ここに、掲載の許可をいただいたホテルの節が入ります" />
-            )}
-
-            <ArticleList title="犬と泊まれない宿に泊まる日の記事" links={petNgLinks} />
+            <HotelCards hotels={ngHotels} />
+            <ArticleList title="あわせて読む" links={petNgLinks} />
           </div>
         </section>
 
@@ -219,33 +188,10 @@ export default function HotelsPage() {
             <p className="text-[#B87942] mb-2" style={{ fontSize: "14px" }}>宿泊プラン／半日・1日お預かり</p>
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>一部のお部屋だけ犬と泊まれる宿に泊まる日</h2>
             <p className="text-[#3C200F] mb-6" style={{ fontSize: "16px", lineHeight: "2" }}>
-              「犬と泊まれる」宿でも、ワンちゃんと一緒に泊まれるのは一部のお部屋だけ、ということがよくあります。
-              そのお部屋が埋まっていたり、ワンちゃんの大きさや頭数の条件が合わなかったりしても、その宿をあきらめる必要はありません。
+              犬と泊まれるお部屋が取れなかったときは、一般のお部屋に泊まってワンちゃんはDogHubへ（{yen(stay.basePrice)}/泊）。取れたときも、温泉や観光の間だけお預かりします（半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}）。
             </p>
-            <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              <div className="border border-[#E5DDD8] p-5">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>宿泊プラン {yen(stay.basePrice)}/泊</p>
-                <p className="text-[#3C200F] mb-2" style={{ fontSize: "16px" }}>犬と泊まれるお部屋が取れなかったとき</p>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-                  一般のお部屋にお泊まりいただき、ワンちゃんはDogHubに泊まります。お預けは{stay.checkinRange.start}〜{stay.checkinRange.end}、お迎えは翌9:00〜11:00です。
-                </p>
-              </div>
-              <div className="border border-[#E5DDD8] p-5">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}</p>
-                <p className="text-[#3C200F] mb-2" style={{ fontSize: "16px" }}>犬と泊まれるお部屋に泊まるとき</p>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-                  宿の温泉やレストラン、犬が入れない観光の間だけ、DogHubでお預かりします。
-                </p>
-              </div>
-            </div>
-
-            {partialHotels.length > 0 ? (
-              <div className="space-y-4 mb-8">{partialHotels.map((h) => <HotelSection key={h.name} h={h} />)}</div>
-            ) : (
-              SHOW_UNAPPROVED && <DevPlaceholder text="（プレビューのみ表示）ここに、掲載の許可をいただいたホテルの節が入ります" />
-            )}
-
-            <ArticleList title="一部のお部屋だけ犬と泊まれる宿に泊まる日に" links={petPartialLinks} />
+            <HotelCards hotels={partialHotels} />
+            <ArticleList title="あわせて読む" links={petPartialLinks} />
           </div>
         </section>
 
@@ -255,34 +201,10 @@ export default function HotelsPage() {
             <p className="text-[#B87942] mb-2" style={{ fontSize: "14px" }}>半日・1日お預かり</p>
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>犬と泊まれる宿に泊まる日</h2>
             <p className="text-[#3C200F] mb-6" style={{ fontSize: "16px", lineHeight: "2" }}>
-              ワンちゃんと一緒に泊まれる宿でも、日帰り温泉や美術館、ゴルフ場など、犬が入れない場所はたくさんあります。
-              その間や、宿のチェックイン前・チェックアウト後の数時間だけDogHubに預けて、箱根を自由にまわれます。
+              一緒に泊まり、日帰り温泉・美術館・ゴルフなど犬が入れない場所へ出かける間だけお預かりします（半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}）。
             </p>
-            <div className="grid sm:grid-cols-2 gap-4 mb-6">
-              <div className="border border-[#E5DDD8] p-5">
-                <p className="text-[#3C200F] mb-1" style={{ fontSize: "16px" }}>半日（4時間）{yen(half.basePrice)}</p>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-                  お預けは{half.checkinRange.start}〜{half.checkinRange.end}。チェックイン前の観光や、日帰り温泉・美術館の間に。
-                </p>
-              </div>
-              <div className="border border-[#E5DDD8] p-5">
-                <p className="text-[#3C200F] mb-1" style={{ fontSize: "16px" }}>1日（8時間）{yen(day.basePrice)}</p>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-                  お預けは{day.checkinRange.start}〜{day.checkinRange.end}。ゴルフや、ユネッサンなど一日がかりの観光に。
-                </p>
-              </div>
-            </div>
-            <p className="text-[#8F7B65] mb-6" style={{ fontSize: "14px", lineHeight: "1.8" }}>
-              ※ 宿によっては、宿の中に犬の預かりや犬用の設備がある場合があります。泊まる宿のサービスも合わせてご確認ください。
-            </p>
-
-            {okHotels.length > 0 ? (
-              <div className="space-y-4 mb-8">{okHotels.map((h) => <HotelSection key={h.name} h={h} />)}</div>
-            ) : (
-              SHOW_UNAPPROVED && <DevPlaceholder text="（プレビューのみ表示）ここに、掲載の許可をいただいたホテルの節が入ります" />
-            )}
-
-            <ArticleList title="犬と泊まれる宿に泊まる日の記事" links={petOkLinks} />
+            <HotelCards hotels={okHotels} />
+            <ArticleList title="あわせて読む" links={petOkLinks} />
           </div>
         </section>
 
@@ -366,24 +288,22 @@ export default function HotelsPage() {
   );
 }
 
-function HotelSection({ h }: { h: HotelEntry }) {
+function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
+  if (hotels.length === 0) return null;
   return (
-    <div className="bg-white border border-[#E5DDD8] p-5">
-      <h3 className="text-[#3C200F] mb-1" style={{ fontSize: "18px", fontWeight: 400 }}>{h.name}</h3>
-      <p className="text-[#8F7B65] mb-3" style={{ fontSize: "13px" }}>{h.area}・DogHubまで{h.drive}</p>
-      <p className="text-[#3C200F]" style={{ fontSize: "15px", lineHeight: "1.8" }}>{h.petPolicy}</p>
-      {h.dogRooms && <p className="text-[#3C200F]" style={{ fontSize: "15px", lineHeight: "1.8" }}>犬と泊まれるお部屋：{h.dogRooms}</p>}
-      <p className="text-[#8F7B65] mt-1" style={{ fontSize: "12px" }}>
-        {h.sourceNote ?? (
-          <>出典：<a href={h.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">ホテル公式サイト</a>（{h.checkedAt} 確認）</>
-        )}
-      </p>
-      {h.note && <p className="text-[#3C200F] mt-3" style={{ fontSize: "15px", lineHeight: "1.8" }}>{h.note}</p>}
-      {h.articleHref && (
-        <Link href={h.articleHref} className="text-[#B87942] hover:underline mt-3 inline-block" style={{ fontSize: "14px" }}>
-          詳しくはこちら →
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+      {hotels.map((h) => (
+        <Link key={h.slug} href={`/news/${h.slug}`} data-cta-id={`hotels_card_${h.slug}`} className="group block bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
+          <div className="overflow-hidden bg-[#EFE9E3] aspect-[4/3]">
+            <Image src={h.image} alt={h.name} width={600} height={450} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 280px" />
+          </div>
+          <div className="p-3 md:p-4">
+            <h3 className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: 1.5 }}>{h.name}</h3>
+            <p className="text-[#B87942] mt-1" style={{ fontSize: "12px" }}>{h.area}・{h.drive}</p>
+            <p className="text-[#8F7B65] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>{h.lead}</p>
+          </div>
         </Link>
-      )}
+      ))}
     </div>
   );
 }
@@ -401,14 +321,6 @@ function ArticleList({ title, links }: { title: string; links: ArticleLink[] }) 
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function DevPlaceholder({ text }: { text: string }) {
-  return (
-    <div className="border-2 border-dashed border-[#C9B8A8] p-5 mb-8 text-center text-[#8F7B65]" style={{ fontSize: "14px" }}>
-      {text}
     </div>
   );
 }
