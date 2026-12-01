@@ -483,11 +483,11 @@ export function buildThankYouLineMessage(
   if (memoriesUrl) {
     messages.push({
       type: "template",
-      altText: "お預かり中の動画をお作りしました",
+      altText: "お預かり中の様子をお届けします",
       template: {
         type: "buttons",
-        text: `${dogNames.length > 0 ? `${dogNames.join("・")}の` : ""}お預かり中の動画をお作りしました。ご予約のときの電話番号の下4桁でお開きください。`,
-        actions: [{ type: "uri", label: "動画を見る", uri: memoriesUrl }],
+        text: `${dogNames.length > 0 ? `${dogNames.join("・")}の` : ""}お預かり中の様子をお届けします。スタッフが撮影した動画・写真をご覧いただけます。ご予約のときの電話番号の下4桁でお開きください。`,
+        actions: [{ type: "uri", label: "動画・写真を見る", uri: memoriesUrl }],
       },
     });
   }
