@@ -65,6 +65,7 @@ export function middleware(req: NextRequest) {
   // ── 宿の記事の確認用（/draft/<宿>）を、公開した記事へ（先方に送った URL を生かす・12-01 きたの風茶寮から）──
   const publishedDrafts: Record<string, string> = {
     "/draft/kitanokaze-saryou": "/news/hakone-kitanokaze-saryou-dog-guide",
+    "/draft/hakone-retreat": "/news/hakone-retreat-dog-guide",
   };
   const draftTarget = publishedDrafts[pathname.replace(/\/$/, "")];
   if (draftTarget) {

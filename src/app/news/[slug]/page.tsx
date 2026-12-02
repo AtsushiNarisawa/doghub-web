@@ -217,6 +217,12 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay&dest=kitanokaze-saryou",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // 箱根リトリート före & villa 1/f（12-02 了承）。一部のお部屋だけ犬と泊まれる宿＝宿泊のお預かり。専用ページ /partner/hakone-retreat へはサイト内からリンクしない。
+  "hakone-retreat-dog-guide": {
+    subtext: "箱根リトリートから車で約4分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay&dest=hakone-retreat",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
   "hakone-regina-resort-dog-guide": {
     subtext: "宿まで車で約2分。チェックイン前・アウト後・観光中の愛犬お預けに。半日¥3,300。",
     href: "/4h",
@@ -232,6 +238,7 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
 // 記事トップの写真（CMS F列）が宿の公式サイトなどからお借りしたものなら、出典を写真の右下に出す
 const HERO_CREDITS: Record<string, string> = {
   "hakone-kitanokaze-saryou-dog-guide": "写真：きたの風茶寮",
+  "hakone-retreat-dog-guide": "写真：箱根リトリート före & villa 1/f",
   "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto（イメージ）",
 };
 
