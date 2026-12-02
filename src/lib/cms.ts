@@ -176,7 +176,7 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   // 箱根リトリート före & villa 1/f（12-02 総支配人 岸原様より了承）。ドッグフレンドリーヴィラはサムネ＝記事トップ。原稿＝marketing/drafts/hakone-retreat_article_2026-12-02.md
   "hakone-retreat-dog-guide": [
     { keyword: "大浴場は、敷地の奥の森に囲まれた場所にあります", images: ["/images/hakone-retreat-onsen.jpg"], caption: "写真：箱根リトリート före & villa 1/f", alt: "箱根リトリートの大浴場" },
-    { keyword: "はじめましての子にも、のんびり接してくれます", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
+    { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
     { keyword: "1泊2日の流れ", images: ["/images/hakone-retreat-breakfast.jpg"], caption: "写真：箱根リトリート före & villa 1/f", alt: "箱根リトリートの朝食" },
     { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
   ],
