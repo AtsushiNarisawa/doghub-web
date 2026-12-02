@@ -104,7 +104,7 @@ function DogForm({
 
       {/* リピーター: 前回登録値を参考表示。年齢/体重/ワクチンは空欄化しているため最新値の入力を促す。 */}
       {prevDog && (
-        <p className="text-[12px] text-[#888] bg-[#F8F5F0] rounded-lg px-3 py-2 leading-relaxed">
+        <p className="text-[14px] text-[#6B5B4E] bg-[#F8F5F0] rounded-lg px-3 py-2 leading-relaxed">
           前回のご登録：
           {prevDog.age != null
             ? prevDog.age === 0
@@ -121,7 +121,7 @@ function DogForm({
 
       {/* 名前 */}
       <div>
-        <label className="text-sm text-[#888] block mb-1">
+        <label className="text-sm text-[#6B5B4E] block mb-1">
           お名前 <span className="text-red-400">*</span>
         </label>
         <input
@@ -136,7 +136,7 @@ function DogForm({
       {/* 犬種・体重 */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-sm text-[#888] block mb-1">
+          <label className="text-sm text-[#6B5B4E] block mb-1">
             犬種 <span className="text-red-400">*</span>
           </label>
           <input
@@ -148,7 +148,7 @@ function DogForm({
           />
         </div>
         <div>
-          <label className="text-sm text-[#888] block mb-1">
+          <label className="text-sm text-[#6B5B4E] block mb-1">
             体重 (kg) <span className="text-red-400">*</span>
           </label>
           <input
@@ -177,7 +177,7 @@ function DogForm({
           分からない方（保護犬など）は「わからない」を選び、従来どおり年齢を入力していただく。 */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-sm text-[#888] block mb-1">
+          <label className="text-sm text-[#6B5B4E] block mb-1">
             {dog.birth_unknown ? "年齢" : "生まれた年月"} <span className="text-red-400">*</span>
           </label>
           {!dog.birth_unknown ? (
@@ -190,7 +190,7 @@ function DogForm({
                 className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
               />
               {currentAgeLabel(dog.birth_month) && (
-                <p className="text-[12px] text-[#888] mt-1">いまの年齢: {currentAgeLabel(dog.birth_month)}</p>
+                <p className="text-[14px] text-[#6B5B4E] mt-1">いまの年齢: {currentAgeLabel(dog.birth_month)}</p>
               )}
             </>
           ) : (
@@ -205,7 +205,7 @@ function DogForm({
                   placeholder="3"
                   className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
                 />
-                <span className="text-sm text-[#888] whitespace-nowrap">歳</span>
+                <span className="text-sm text-[#6B5B4E] whitespace-nowrap">歳</span>
               </div>
               {dog.age === "0" && (
                 <div className="mt-2 flex items-center gap-2">
@@ -219,7 +219,7 @@ function DogForm({
                     placeholder="6"
                     className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
                   />
-                  <span className="text-sm text-[#888] whitespace-nowrap">ヶ月</span>
+                  <span className="text-sm text-[#6B5B4E] whitespace-nowrap">ヶ月</span>
                 </div>
               )}
             </>
@@ -237,11 +237,11 @@ function DogForm({
               }
               className="w-4 h-4 rounded accent-[#B87942]"
             />
-            <span className="text-[12px] text-[#888]">生まれた年月がわからない</span>
+            <span className="text-[14px] text-[#6B5B4E]">生まれた年月がわからない</span>
           </label>
         </div>
         <div>
-          <label className="text-sm text-[#888] block mb-1">
+          <label className="text-sm text-[#6B5B4E] block mb-1">
             性別 <span className="text-red-400">*</span>
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -273,9 +273,9 @@ function DogForm({
 
       {/* ワクチン接種確認 */}
       <div className="space-y-3">
-        <p className="text-sm text-[#888]">
+        <p className="text-sm text-[#6B5B4E]">
           ワクチン接種
-          <span className="text-[12px] block mt-0.5 text-orange-600 font-medium">当日、狂犬病・混合ワクチンの証明書をお持ちください（スマホの写真でもOK）。複数年有効ワクチンの方、獣医師の判断で接種が難しい方は、下記で該当の項目をお選びください。期限が少し切れている場合は、注意事項の欄に最後に接種した時期をお書きください（ご相談のうえお受けします）。</span>
+          <span className="text-[14px] block mt-0.5 text-orange-600 font-medium">当日、狂犬病・混合ワクチンの証明書をお持ちください（スマホの写真でもOK）。複数年有効ワクチンの方、獣医師の判断で接種が難しい方は、下記で該当の項目をお選びください。期限が少し切れている場合は、注意事項の欄に最後に接種した時期をお書きください（ご相談のうえお受けします）。</span>
         </p>
 
         {/* 狂犬病ワクチン */}
@@ -327,7 +327,7 @@ function DogForm({
         {/* 事情により未接種の場合の理由入力 */}
         {(dog.rabies_vaccine_status === "unable" || dog.mixed_vaccine_status === "unable") && (
           <div>
-            <label className="text-sm text-[#888] block mb-1">
+            <label className="text-sm text-[#6B5B4E] block mb-1">
               未接種の事情をお聞かせください <span className="text-red-400">*</span>
             </label>
             <textarea
@@ -343,8 +343,8 @@ function DogForm({
 
       {/* 注意事項（アレルギー・食事・投薬） */}
       <div>
-        <label className="text-sm text-[#888] block mb-1">注意事項（アレルギー・食事・投薬など）</label>
-        <p className="text-[13px] text-[#888] mb-1">※ 特にない場合は空欄のままで大丈夫です</p>
+        <label className="text-sm text-[#6B5B4E] block mb-1">注意事項（アレルギー・食事・投薬など）</label>
+        <p className="text-[14px] text-[#6B5B4E] mb-1">※ 特にない場合は空欄のままで大丈夫です</p>
         <textarea
           value={dog.allergies}
           onChange={(e) => onUpdate({ ...dog, allergies: e.target.value })}
@@ -558,7 +558,7 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
       {visitType === "returning" && lookupState !== "found" && (
         <div className="p-4 rounded-xl bg-[#F8F5F0] space-y-3">
           <p className="text-sm font-medium text-[#3C200F]">ご登録の電話番号で検索</p>
-          <p className="text-[12px] text-[#888]">
+          <p className="text-[14px] text-[#6B5B4E]">
             前回ご利用時の電話番号を入力してください
           </p>
           <div className="flex gap-2">
@@ -574,21 +574,21 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
               type="button"
               onClick={lookupCustomer}
               disabled={!phoneInput || phoneInput.length < 10 || lookupState === "loading"}
-              className="px-5 py-3 rounded-lg bg-[#B87942] text-white text-sm font-medium active:bg-[#A06830] disabled:bg-[#E5DDD8] disabled:text-[#888] whitespace-nowrap"
+              className="px-5 py-3 rounded-lg bg-[#B87942] text-white text-sm font-medium active:bg-[#A06830] disabled:bg-[#E5DDD8] disabled:text-[#6B5B4E] whitespace-nowrap"
             >
               {lookupState === "loading" ? "..." : "検索"}
             </button>
           </div>
           {lookupState === "not_found" && (
-            <div className="text-sm text-[#888] bg-white p-3 rounded-lg border border-[#E5DDD8]">
+            <div className="text-sm text-[#6B5B4E] bg-white p-3 rounded-lg border border-[#E5DDD8]">
               <p>お客様情報が見つかりませんでした。</p>
-              <p className="text-[12px] mt-1">恐れ入りますが、以下にワンちゃんの情報をご入力ください。</p>
+              <p className="text-[14px] mt-1">恐れ入りますが、以下にワンちゃんの情報をご入力ください。</p>
             </div>
           )}
           <button
             type="button"
             onClick={() => { setVisitType(""); setLookupState("idle"); setPhoneInput(""); resetLookup(); }}
-            className="text-[12px] text-[#888] underline"
+            className="text-[14px] text-[#6B5B4E] underline"
           >
             戻る
           </button>
@@ -603,24 +603,24 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
             <>
               <div className="flex flex-wrap gap-1.5">
                 {form.dogs.filter((d) => d.name).map((d, i) => (
-                  <span key={i} className="bg-white text-green-700 px-2 py-0.5 rounded text-xs font-medium">
+                  <span key={i} className="bg-white text-green-700 px-2 py-0.5 rounded text-[13px] font-medium">
                     {d.name}（{d.breed}）
                   </span>
                 ))}
               </div>
-              <p className="text-[12px] text-green-600">
+              <p className="text-[14px] text-green-600">
                 体重・年齢をご確認のうえ必要があれば修正してください。
               </p>
             </>
           ) : (
-            <p className="text-[12px] text-green-600">
+            <p className="text-[14px] text-green-600">
               ワンちゃん情報を下記にご入力ください。
             </p>
           )}
           <button
             type="button"
             onClick={() => { setVisitType(""); setLookupState("idle"); setPhoneInput(""); resetLookup(); }}
-            className="text-[12px] text-green-600 underline"
+            className="text-[14px] text-green-600 underline"
           >
             別のお客様として入力する
           </button>
@@ -631,11 +631,11 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
       {visitType === "first" && (
         <div className="p-4 rounded-xl bg-[#F8F5F0] space-y-2">
           <p className="text-sm font-medium text-[#3C200F]">ようこそDogHubへ！</p>
-          <p className="text-[12px] text-[#888]">ワンちゃんの情報を入力してください。</p>
+          <p className="text-[14px] text-[#6B5B4E]">ワンちゃんの情報を入力してください。</p>
           <button
             type="button"
             onClick={() => setVisitType("")}
-            className="text-[12px] text-[#888] underline"
+            className="text-[14px] text-[#6B5B4E] underline"
           >
             戻る
           </button>
@@ -660,7 +660,7 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
         <button
           type="button"
           onClick={addDog}
-          className="w-full py-3 rounded-xl border-2 border-dashed border-[#E5DDD8] text-[#888] text-sm font-medium active:bg-[#F8F5F0] transition-all"
+          className="w-full py-3 rounded-xl border-2 border-dashed border-[#E5DDD8] text-[#6B5B4E] text-sm font-medium active:bg-[#F8F5F0] transition-all"
         >
           + もう1頭追加
         </button>
@@ -689,7 +689,7 @@ export function Step2Dogs({ form, onChange, onNext, onBack }: Props) {
           className={`flex-[2] py-4 rounded-xl text-base font-medium transition-all ${
             isValid
               ? "bg-[#B87942] text-white active:bg-[#A06830]"
-              : "bg-[#E5DDD8] text-[#888] cursor-not-allowed"
+              : "bg-[#E5DDD8] text-[#6B5B4E] cursor-not-allowed"
           }`}
         >
           次へ：お客様情報

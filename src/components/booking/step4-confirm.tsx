@@ -65,8 +65,8 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
       {/* プラン・日程 */}
       <div className="p-4 rounded-xl border-2 border-[#E5DDD8] bg-white space-y-2">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-sm text-[#888]">プラン・日程</h3>
-          {onGoToStep && <button type="button" onClick={() => onGoToStep(1)} className="text-xs text-[#B87942]">修正する</button>}
+          <h3 className="font-medium text-sm text-[#6B5B4E]">プラン・日程</h3>
+          {onGoToStep && <button type="button" onClick={() => onGoToStep(1)} className="text-[13px] text-[#B87942]">修正する</button>}
         </div>
         <p className="font-medium">{plan?.name}</p>
         <p className="text-sm">{formatDate(form.date)}</p>
@@ -90,17 +90,17 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
                     : "9:00〜11:00"}
             </p>
             {form.checkin_extension && form.checkin_extension_from && (
-              <p className="text-[12px] text-[#B87942]">
+              <p className="text-[14px] text-[#B87942]">
                 早預かり: {form.checkin_extension_from}〜チェックイン（¥1,100/時間）
               </p>
             )}
             {form.checkout_extension && form.checkout_extension_until && (
-              <p className="text-[12px] text-[#B87942]">
+              <p className="text-[14px] text-[#B87942]">
                 延長預かり: チェックアウト後〜{form.checkout_extension_until}（¥1,100/時間）
               </p>
             )}
             {(checkinAddon || checkoutAddon) && (
-              <p className="text-[12px] text-[#B87942]">
+              <p className="text-[14px] text-[#B87942]">
                 半日・1日のお預かりは、ご予約と同時にお部屋の枠を確保します（固定料金）
               </p>
             )}
@@ -111,8 +111,8 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
       {/* ワンちゃん情報 */}
       <div className="p-4 rounded-xl border-2 border-[#E5DDD8] bg-white space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-sm text-[#888]">ワンちゃん情報</h3>
-          {onGoToStep && <button type="button" onClick={() => onGoToStep(2)} className="text-xs text-[#B87942]">修正する</button>}
+          <h3 className="font-medium text-sm text-[#6B5B4E]">ワンちゃん情報</h3>
+          {onGoToStep && <button type="button" onClick={() => onGoToStep(2)} className="text-[13px] text-[#B87942]">修正する</button>}
         </div>
         {form.dogs.map((dog, i) => (
           <div
@@ -122,7 +122,7 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
             <p className="font-medium">
               {dog.name}（{dog.breed}）
             </p>
-            <p className="text-sm text-[#888]">
+            <p className="text-sm text-[#6B5B4E]">
               {dog.weight}kg /
               {/* 生まれた年月をうかがえた場合は、そこから計算した「いまの年齢」を出す（lib/dog-age.ts） */}
               {dog.birth_month && currentAgeLabel(dog.birth_month)
@@ -132,18 +132,18 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
                   : ` ${dog.age}歳`} /
               {dog.sex === "male" ? " オス" : " メス"}
             </p>
-            <p className="text-[12px] text-[#888]">
+            <p className="text-[14px] text-[#6B5B4E]">
               狂犬病ワクチン: {vaccineStatusLabel(dog.rabies_vaccine_status, dog.has_rabies_vaccine)} /
               混合ワクチン: {vaccineStatusLabel(dog.mixed_vaccine_status, dog.has_mixed_vaccine)}
             </p>
             {dog.allergies && (
-              <p className="text-sm text-[#888]">アレルギー: {dog.allergies}</p>
+              <p className="text-sm text-[#6B5B4E]">アレルギー: {dog.allergies}</p>
             )}
             {dog.meal_notes && (
-              <p className="text-sm text-[#888]">食事: {dog.meal_notes}</p>
+              <p className="text-sm text-[#6B5B4E]">食事: {dog.meal_notes}</p>
             )}
             {dog.medication_notes && (
-              <p className="text-sm text-[#888]">投薬: {dog.medication_notes}</p>
+              <p className="text-sm text-[#6B5B4E]">投薬: {dog.medication_notes}</p>
             )}
           </div>
         ))}
@@ -152,12 +152,12 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
       {/* お客様情報 */}
       <div className="p-4 rounded-xl border-2 border-[#E5DDD8] bg-white space-y-2">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-sm text-[#888]">お客様情報</h3>
-          {onGoToStep && <button type="button" onClick={() => onGoToStep(3)} className="text-xs text-[#B87942]">修正する</button>}
+          <h3 className="font-medium text-sm text-[#6B5B4E]">お客様情報</h3>
+          {onGoToStep && <button type="button" onClick={() => onGoToStep(3)} className="text-[13px] text-[#B87942]">修正する</button>}
         </div>
         <p className="font-medium">
           {form.customer.last_name} {form.customer.first_name}
-          <span className="text-sm text-[#888] ml-2">
+          <span className="text-sm text-[#6B5B4E] ml-2">
             （{form.customer.last_name_kana} {form.customer.first_name_kana}）
           </span>
         </p>
@@ -169,10 +169,10 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
           </p>
         )}
         {form.referral_source && (
-          <p className="text-sm text-[#888]">きっかけ: {form.referral_source}</p>
+          <p className="text-sm text-[#6B5B4E]">きっかけ: {form.referral_source}</p>
         )}
         {form.destination && (
-          <p className="text-sm text-[#888]">行き先: {form.destination}</p>
+          <p className="text-sm text-[#6B5B4E]">行き先: {form.destination}</p>
         )}
       </div>
 
@@ -189,16 +189,16 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
             />
             <div>
               <span className="text-sm">お散歩オプションを希望する（¥{WALK_OPTION_FEE.toLocaleString()}/1回1頭）</span>
-              <p className="text-[11px] text-[#888] mt-0.5">複数回ご希望の場合はチェックイン時にお伝えください</p>
+              <p className="text-[13px] text-[#6B5B4E] mt-0.5">複数回ご希望の場合はチェックイン時にお伝えください</p>
             </div>
           </label>
         )}
 
         <div>
-          <label className="text-sm text-[#888] block mb-1">
+          <label className="text-sm text-[#6B5B4E] block mb-1">
             備考・ご要望
           </label>
-          <p className="text-[13px] text-[#888] mb-1">※ 特にない場合は空欄のままで大丈夫です</p>
+          <p className="text-[14px] text-[#6B5B4E] mb-1">※ 特にない場合は空欄のままで大丈夫です</p>
           <textarea
             value={form.notes}
             onChange={(e) => onChange({ ...form, notes: e.target.value })}
@@ -211,7 +211,7 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
 
       {/* 料金の目安（計算は lib/pricing.ts。ここでは表示のみ） */}
       <div className="p-4 rounded-xl bg-[#F8F5F0] space-y-2">
-        <h3 className="font-medium text-sm text-[#888]">料金の目安</h3>
+        <h3 className="font-medium text-sm text-[#6B5B4E]">料金の目安</h3>
         <div className="flex justify-between text-sm">
           <span>
             {plan?.name} x {dogCount}頭
@@ -253,10 +253,10 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
           <span>合計（税込）</span>
           <span>¥{price.total.toLocaleString()}</span>
         </div>
-        <p className="text-[12px] text-[#888]">
+        <p className="text-[14px] text-[#6B5B4E]">
           ※ お迎えがご予約の時間を過ぎた場合のみ、1時間ごとに¥{EXTRA_HOUR_FEE.toLocaleString()}（1頭あたり）が加わります。それ以外はこの金額です
         </p>
-        <p className="text-[12px] text-[#888]">
+        <p className="text-[14px] text-[#6B5B4E]">
           ※ お支払いは現地にて（現金・カード・各種電子マネー・QR決済対応）
         </p>
       </div>
@@ -272,19 +272,19 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
       {/* キャンセルポリシー */}
       <div className="p-4 rounded-xl border border-[#E5DDD8] text-sm space-y-2">
         <h3 className="font-medium">キャンセルポリシー</h3>
-        <ul className="text-[#888] space-y-1 text-[13px]">
+        <ul className="text-[#6B5B4E] space-y-1 text-[14px]">
           <li>前日キャンセル：予約日数の50%</li>
           <li>当日キャンセル：予約日数の100%</li>
         </ul>
-        <p className="text-[#888] text-[13px]">お部屋はご予約の時間に合わせてお取りしています。早めのお迎えや当日のプラン変更の場合も、ご予約の料金を申し受けております。</p>
-        <p className="text-[#888] text-[12px] mt-1">※ペットの体調不良・ケガ・病気、飼い主様の病気、台風や大雪などの場合はキャンセル料をいただかない場合もございます。</p>
-        <p className="text-[#888] text-[12px]">※キャンセル・変更の際はできるだけ速やかにご連絡ください。</p>
+        <p className="text-[#6B5B4E] text-[14px]">お部屋はご予約の時間に合わせてお取りしています。早めのお迎えや当日のプラン変更の場合も、ご予約の料金を申し受けております。</p>
+        <p className="text-[#6B5B4E] text-[14px] mt-1">※ペットの体調不良・ケガ・病気、飼い主様の病気、台風や大雪などの場合はキャンセル料をいただかない場合もございます。</p>
+        <p className="text-[#6B5B4E] text-[14px]">※キャンセル・変更の際はできるだけ速やかにご連絡ください。</p>
       </div>
 
       {/* 当日のご案内 */}
       <div className="p-4 rounded-xl border border-[#E5DDD8] text-sm space-y-2">
         <h3 className="font-medium">当日のご案内</h3>
-        <div className="text-[13px] text-[#666] space-y-1.5">
+        <div className="text-[14px] text-[#666] space-y-1.5">
           <p><span className="font-medium text-[#3C200F]">持ち物:</span> ワクチン証明書（狂犬病・混合）、リード、マナーパッド、普段の食事（宿泊の場合）</p>
           <p><span className="font-medium text-[#3C200F]">場所:</span> 神奈川県足柄下郡箱根町仙石原928-15（<a href="https://maps.google.com/?q=35.2547,139.0295" data-directions="booking_confirm" target="_blank" rel="noopener noreferrer" style={{color:"#B87942",textDecoration:"underline"}}>Googleマップ</a>）</p>
           <p><span className="font-medium text-[#3C200F]">駐車場:</span> 店舗横に無料駐車場あり（3台・案内看板あり。店舗前の駐車場は当店のものではありません）</p>
@@ -306,7 +306,7 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
       </label>
 
       {isLateBookingNow && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[13px] text-amber-700">
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[14px] text-amber-700">
           前日17時以降のため<strong>仮予約</strong>となります。翌朝9時までにメールで確定をご連絡します。
         </div>
       )}
@@ -327,7 +327,7 @@ export function Step4Confirm({ form, onChange, onSubmit, onBack, onGoToStep }: P
           className={`flex-[2] py-4 rounded-xl text-base font-medium transition-all ${
             form.agreed && !submitting
               ? "bg-[#B87942] text-white active:bg-[#A06830]"
-              : "bg-[#E5DDD8] text-[#888] cursor-not-allowed"
+              : "bg-[#E5DDD8] text-[#6B5B4E] cursor-not-allowed"
           }`}
         >
           {submitting ? "送信中..." : isLateBookingNow ? "仮予約を送信する" : "予約を送信する"}

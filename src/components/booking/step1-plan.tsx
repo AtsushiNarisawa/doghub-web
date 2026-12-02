@@ -558,7 +558,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           紹介文は「詳しく」に畳む（2026-10-21・以前は箱だけで画面の半分近くを使っていた） */}
       <details className="group px-4 py-3 rounded-xl bg-white border border-[#E5DDD8]">
         <summary className="list-none cursor-pointer flex items-start justify-between gap-3">
-          <span className="text-[12px] text-[#666] leading-relaxed">
+          <span className="text-[14px] text-[#666] leading-relaxed">
             <span className="text-sm font-medium text-[#3C200F] mr-2">DogHub箱根仙石原</span>
             営業 金〜火 9:00-17:00・定休 {closedWeekdayNames()}
             {upcomingTempOpenLabels.length > 0 && (
@@ -566,14 +566,14 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             )}
             ・体重15kgまで
           </span>
-          <span className="text-[12px] text-[#B87942] whitespace-nowrap mt-0.5">
+          <span className="text-[14px] text-[#B87942] whitespace-nowrap mt-0.5">
             <span className="group-open:hidden">詳しく</span>
             <span className="hidden group-open:inline">閉じる</span>
           </span>
         </summary>
-        <div className="text-[13px] text-[#666] space-y-1 mt-2">
+        <div className="text-[14px] text-[#666] space-y-1 mt-2">
           <p>箱根・仙石原にある犬のお預かり専門施設です。ドッグラン併設・完全個室・スタッフ常駐で安心してお預けいただけます。</p>
-          <p className="text-[12px]">体重15kgを超える場合はご相談ください。</p>
+          <p className="text-[14px]">体重15kgを超える場合はご相談ください。</p>
         </div>
       </details>
 
@@ -591,7 +591,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             <button
               type="button"
               onClick={() => setPlanLocked(false)}
-              className="text-[13px] text-[#B87942] underline underline-offset-2 whitespace-nowrap py-2"
+              className="text-[14px] text-[#B87942] underline underline-offset-2 whitespace-nowrap py-2"
             >
               プランを変更する
             </button>
@@ -644,8 +644,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
               <div className="flex justify-between items-start">
                 <div className="flex-1">
                   <p className="font-medium text-[15px]">{plan.name}</p>
-                  <p className="text-[13px] text-[#888] mt-1">{plan.description}</p>
-                  <p className="text-[12px] text-[#B87942] mt-1">
+                  <p className="text-[14px] text-[#6B5B4E] mt-1">{plan.description}</p>
+                  <p className="text-[14px] text-[#B87942] mt-1">
                     {`お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
                     {plan.id === "4h" ? "（4時間）" : plan.id === "8h" ? "（8時間）" : ""}
                     {plan.checkoutInfo ? `／${plan.checkoutInfo}` : ""}
@@ -655,7 +655,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   <p className="text-[#B87942] font-medium whitespace-nowrap">
                     ¥{plan.basePrice.toLocaleString()}{plan.priceUnit || ""}
                   </p>
-                  <p className="text-[11px] text-[#888] whitespace-nowrap">1頭あたり・税込</p>
+                  <p className="text-[13px] text-[#6B5B4E] whitespace-nowrap">1頭あたり・税込</p>
                 </div>
               </div>
             </button>
@@ -688,7 +688,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           {form.date && !isClosedDay(form.date) && (
             <div className="mt-2">
               {loadingCapacity ? (
-                <p className="text-[#888] text-sm">空き状況を確認中...</p>
+                <p className="text-[#6B5B4E] text-sm">空き状況を確認中...</p>
               ) : capacity && !capacity.closed ? (
                 <div className="flex gap-3">
                   {capacity.total_remaining <= 0
@@ -708,7 +708,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           )}
           {/* 午後から営業の日の案内（選べない理由をカレンダーの下で先に伝える） */}
           {upcomingAfternoonOnlyLabels.length > 0 && (
-            <p className="text-[12px] text-[#888] mt-2 leading-relaxed">
+            <p className="text-[14px] text-[#6B5B4E] mt-2 leading-relaxed">
               {form.plan === "stay"
                 ? `${upcomingAfternoonOnlyLabels.join("・")}は午後（${AFTERNOON_OPEN_TIME}）からの営業のため、前日からのお泊まりはお受けしておりません（当日${AFTERNOON_OPEN_TIME}からのチェックインは承ります）。`
                 : `${upcomingAfternoonOnlyLabels.join("・")}は午後（${AFTERNOON_OPEN_TIME}）からの営業のため、日帰りのお預かりはお受けしておりません（宿泊のお預かりは承ります）。`}
@@ -724,11 +724,11 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             {form.plan === "stay" ? "到着予定時間（目安）" : "チェックイン時間"}
           </h2>
           {form.plan === "stay" ? (
-            <p className="text-[13px] text-[#888] mb-2">
+            <p className="text-[14px] text-[#6B5B4E] mb-2">
               14:00〜17:00の間でお選びください。<span className="text-[#B87942]">当日の変更もOKです</span>
             </p>
           ) : (
-            <p className="text-[13px] text-[#888] mb-2">
+            <p className="text-[14px] text-[#6B5B4E] mb-2">
               {selectedPlan?.checkinRange.start}〜{selectedPlan?.checkinRange.end}の間でお選びください
             </p>
           )}
@@ -756,7 +756,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             </div>
           ) : null}
           {form.plan !== "stay" && selectedPlan?.maxHours ? (
-            <p className="text-[13px] text-[#888] mt-2">
+            <p className="text-[14px] text-[#6B5B4E] mt-2">
               {form.checkin_time
                 ? `${form.checkin_time}にお預け → ${String(Number(form.checkin_time.split(":")[0]) + selectedPlan.maxHours).padStart(2, "0")}:00までが基本料金です。`
                 : `ご予約のお預け時刻から${selectedPlan.maxHours}時間が基本料金です。`}
@@ -770,7 +770,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       {form.plan === "stay" && form.date && form.checkin_time && (
         <div ref={checkoutSectionRef} className="scroll-mt-16">
           <h2 className="text-lg font-medium mb-3">チェックアウト日</h2>
-          <p className="text-[13px] text-[#888] mb-2">
+          <p className="text-[14px] text-[#6B5B4E] mb-2">
             チェックアウト時間: 9:00〜11:00
           </p>
           <BookingCalendar
@@ -796,7 +796,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
               </>
             }
           />
-          <p className="text-[12px] text-[#888] mt-2">
+          <p className="text-[14px] text-[#6B5B4E] mt-2">
             チェックアウト日は{closedWeekdayNames()}曜日（定休日）でもお引き取りいただけます（9:00〜11:00の間。時間の延長・半日・1日はお付けできません）。
           </p>
           {form.checkout_date && stayClosedDates.length > 0 && (
@@ -811,7 +811,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       {form.plan === "stay" && form.checkout_date && isAfternoonOnly(form.date) && (
         <div className="p-4 rounded-xl bg-[#F8F5F0]">
           <p className="text-sm font-medium">チェックイン（{AFTERNOON_OPEN_TIME}）前のお預けについて</p>
-          <p className="text-[12px] text-[#888] mt-0.5 leading-relaxed">
+          <p className="text-[14px] text-[#6B5B4E] mt-0.5 leading-relaxed">
             {formatDateJaWithWeekday(form.date)}は午後（{AFTERNOON_OPEN_TIME}）からの営業のため、{AFTERNOON_OPEN_TIME}より前のお預けはWebでは承っておりません。ご希望の方はお電話（0460-80-0290）でご相談ください。
           </p>
         </div>
@@ -837,7 +837,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             />
             <div>
               <span className="text-sm font-medium">チェックイン（14:00）前から預ける</span>
-              <p className="text-[12px] text-[#888] mt-0.5">
+              <p className="text-[14px] text-[#6B5B4E] mt-0.5">
                 午前中に箱根へ到着し、そのまま観光を楽しみたい方に（¥1,100/時間）
               </p>
             </div>
@@ -868,7 +868,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
               {form.checkin_extension_from && (() => {
                 const ext = calcExtension(form.checkin_extension_from, "14:00");
                 return (
-                  <p className="mt-2 text-[13px] text-[#888]">
+                  <p className="mt-2 text-[14px] text-[#6B5B4E]">
                     早預かり料金目安: {ext.hours}時間 × ¥1,100 ＝ ¥{ext.fee.toLocaleString()}
                   </p>
                 );
@@ -923,7 +923,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             </div>
           ))}
           {ciAddonSelected && (
-            <p className="text-[12px] text-[#B87942] leading-relaxed">
+            <p className="text-[14px] text-[#B87942] leading-relaxed">
               チェックイン前の{ciAddonSelected.name}を付けた場合は、
               {form.checkin_addon_from ? `${formatAddonTime(form.checkin_addon_from)}に` : "お選びの時刻に"}
               お越しください（14時の到着は不要です）。
@@ -956,13 +956,13 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             />
             <div>
               <span className="text-sm font-medium">チェックアウト後もそのまま預かりを延長する</span>
-              <p className="text-[12px] text-[#888] mt-0.5">
+              <p className="text-[14px] text-[#6B5B4E] mt-0.5">
                 帰る前にランチや温泉をゆっくり楽しんでから迎えに来たい方に（¥1,100/時間）
               </p>
             </div>
           </label>
           {coExtensionBlockReason && (
-            <p className="text-[12px] text-red-500 leading-relaxed">
+            <p className="text-[14px] text-red-500 leading-relaxed">
               {checkoutExtensionCustomerMessage(coExtensionBlockReason, form.checkout_date)}
             </p>
           )}
@@ -990,12 +990,12 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                 const ext = calcExtension("11:00", form.checkout_extension_until);
                 return (
                   <>
-                    <p className="mt-2 text-[13px] text-[#888]">
+                    <p className="mt-2 text-[14px] text-[#6B5B4E]">
                       延長料金目安: {ext.hours}時間 × ¥1,100 ＝ ¥{ext.fee.toLocaleString()}
                     </p>
                     {/* 15時以降のお迎えは、半日（〜15時）・1日（〜17時）の方が安くなる場合がある */}
                     {form.checkout_extension_until >= "15:00" && !coAddonBlockReason && (
-                      <p className="mt-1 text-[12px] text-[#B87942] leading-relaxed">
+                      <p className="mt-1 text-[14px] text-[#B87942] leading-relaxed">
                         15時まで／17時までなら、下の「半日・1日」（お部屋の枠を確保・固定料金）もお選びいただけます。
                       </p>
                     )}
@@ -1032,15 +1032,15 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
             </label>
           ))}
           {coAddonBlockReason ? (
-            <p className="text-[12px] text-red-500 leading-relaxed">
+            <p className="text-[14px] text-red-500 leading-relaxed">
               {checkoutAddonCustomerMessage(coAddonBlockReason, form.checkout_date)}
             </p>
           ) : coAddonStoppedAny ? (
-            <p className="text-[12px] text-red-500 leading-relaxed">
+            <p className="text-[14px] text-red-500 leading-relaxed">
               {checkoutAddonCustomerMessage("web_closed", form.checkout_date)}
             </p>
           ) : (
-            <p className="text-[12px] text-[#888] leading-relaxed">
+            <p className="text-[14px] text-[#6B5B4E] leading-relaxed">
               時間の延長（1時間 ¥1,100・1頭あたり）はお迎えの時刻に応じた料金で、お部屋の枠は確保しません。
               半日・1日を付けると、その時間のお部屋の枠をご予約と同時に確保します。固定料金のため、早めにお迎えの場合も同じ金額です。
             </p>
@@ -1053,7 +1053,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       {needsCheckoutTime && (
         <div>
           <h2 className="text-lg font-medium mb-2">お迎えの予定時刻（目安）</h2>
-          <p className="text-[13px] text-[#888] mb-2">
+          <p className="text-[14px] text-[#6B5B4E] mb-2">
             9:00〜11:00の間でお選びください。<span className="text-[#B87942]">この時間の中なら、前後しても料金は変わりません</span>
           </p>
           <div className="grid grid-cols-4 gap-2">
@@ -1082,7 +1082,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       {form.date && isLateBooking(form.date) && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm">
           <p className="font-medium text-amber-800 mb-1">仮予約としてお受けします</p>
-          <p className="text-amber-700 text-[13px] leading-relaxed">
+          <p className="text-amber-700 text-[14px] leading-relaxed">
             前日17時以降のご予約のため、仮予約として受け付けます。翌朝9時までにスタッフが確認のうえ、メールにて確定のご連絡をいたします。空き状況によりお受けできない場合もございますので、ご了承ください。
           </p>
         </div>
@@ -1104,7 +1104,7 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
         className={`w-full py-4 rounded-xl text-base font-medium transition-all ${
           canProceed
             ? "bg-[#B87942] text-white active:bg-[#A06830]"
-            : "bg-[#E5DDD8] text-[#888] cursor-not-allowed"
+            : "bg-[#E5DDD8] text-[#6B5B4E] cursor-not-allowed"
         }`}
       >
         次へ：ワンちゃん情報

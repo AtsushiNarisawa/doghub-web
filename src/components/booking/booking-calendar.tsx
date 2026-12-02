@@ -93,7 +93,7 @@ export function BookingCalendar({
               return { year: y, month: m };
             })
           }
-          className="p-1.5 text-[#888] active:text-[#3C200F]"
+          className="p-1.5 text-[#6B5B4E] active:text-[#3C200F]"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -116,7 +116,7 @@ export function BookingCalendar({
               return { year: y, month: m };
             })
           }
-          className="p-1.5 text-[#888] active:text-[#3C200F]"
+          className="p-1.5 text-[#6B5B4E] active:text-[#3C200F]"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -129,8 +129,8 @@ export function BookingCalendar({
         {WDAYS.map((w, i) => (
           <div
             key={i}
-            className={`text-center text-[11px] font-medium py-1 ${
-              i === 0 ? "text-red-400" : i === 6 ? "text-blue-400" : "text-[#888]"
+            className={`text-center text-[13px] font-medium py-1 ${
+              i === 0 ? "text-red-400" : i === 6 ? "text-blue-400" : "text-[#6B5B4E]"
             }`}
           >
             {w}
@@ -179,7 +179,7 @@ export function BookingCalendar({
               {/* 空き状況マーク（選択中のマスには出さない） */}
               {state.mark && !isSelected && (
                 <span
-                  className={`text-[9px] leading-none mt-0.5 ${
+                  className={`text-[10px] leading-none mt-0.5 ${
                     state.mark === "full"
                       ? "text-red-500"
                       : state.mark === "low"
@@ -196,7 +196,7 @@ export function BookingCalendar({
       </div>
 
       {legend && (
-        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[10px] text-[#888]">{legend}</div>
+        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[12px] text-[#6B5B4E]">{legend}</div>
       )}
     </div>
   );

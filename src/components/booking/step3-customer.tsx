@@ -175,7 +175,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
       {/* 入力フォーム */}
       <div className="space-y-4">
           {isReturning && (
-            <p className="text-[13px] text-[#3C200F] bg-[#F8F5F0] rounded-lg p-3">
+            <p className="text-[14px] text-[#3C200F] bg-[#F8F5F0] rounded-lg p-3">
               いつもありがとうございます。お客様情報を守るため、お名前・メールアドレスなどはお手数ですがもう一度ご入力ください。
             </p>
           )}
@@ -183,7 +183,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
           {/* 氏名 */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm text-[#888] block mb-1">
+              <label className="text-sm text-[#6B5B4E] block mb-1">
                 姓 <span className="text-red-400">*</span>
               </label>
               <input
@@ -197,7 +197,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               />
             </div>
             <div>
-              <label className="text-sm text-[#888] block mb-1">
+              <label className="text-sm text-[#6B5B4E] block mb-1">
                 名 <span className="text-red-400">*</span>
               </label>
               <input
@@ -215,7 +215,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
           {/* ふりがな */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm text-[#888] block mb-1">
+              <label className="text-sm text-[#6B5B4E] block mb-1">
                 せい <span className="text-red-400">*</span>
               </label>
               <input
@@ -229,7 +229,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               />
             </div>
             <div>
-              <label className="text-sm text-[#888] block mb-1">
+              <label className="text-sm text-[#6B5B4E] block mb-1">
                 めい <span className="text-red-400">*</span>
               </label>
               <input
@@ -246,7 +246,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
 
           {/* 電話番号 */}
           <div>
-            <label className="text-sm text-[#888] block mb-1">
+            <label className="text-sm text-[#6B5B4E] block mb-1">
               電話番号 <span className="text-red-400">*</span>
             </label>
             <input
@@ -260,14 +260,14 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
             />
             {c.phone && !phoneOk && (
-              <p className="text-orange-500 text-xs mt-1">電話番号は10〜11桁の数字でご入力ください（ハイフンは入れても大丈夫です）</p>
+              <p className="text-orange-500 text-[13px] mt-1">電話番号は10〜11桁の数字でご入力ください（ハイフンは入れても大丈夫です）</p>
             )}
           </div>
 
           {/* メール */}
           <div>
-            <label className="text-sm text-[#888] block mb-1">
-              メールアドレス {isLineBooking ? <span className="text-[#888]">（任意）</span> : <span className="text-red-400">*</span>}
+            <label className="text-sm text-[#6B5B4E] block mb-1">
+              メールアドレス {isLineBooking ? <span className="text-[#6B5B4E]">（任意）</span> : <span className="text-red-400">*</span>}
             </label>
             <input
               type="email"
@@ -280,13 +280,13 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
             />
             {c.email && !isValidEmail(c.email) && (
-              <p className="text-orange-500 text-xs mt-1">メールアドレスの形式をご確認ください</p>
+              <p className="text-orange-500 text-[13px] mt-1">メールアドレスの形式をご確認ください</p>
             )}
           </div>
 
           {/* 郵便番号 */}
           <div>
-            <label className="text-sm text-[#888] block mb-1">郵便番号</label>
+            <label className="text-sm text-[#6B5B4E] block mb-1">郵便番号</label>
             <input
               type="text"
               inputMode="numeric"
@@ -299,13 +299,13 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               placeholder="250-0631"
               className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
             />
-            {zipError && <p className="text-orange-500 text-xs mt-1">{zipError}</p>}
+            {zipError && <p className="text-orange-500 text-[13px] mt-1">{zipError}</p>}
           </div>
 
           {/* 住所（自動入力部分） */}
           {autoAddress && (
             <div>
-              <label className="text-sm text-[#888] block mb-1">都道府県・市区町村</label>
+              <label className="text-sm text-[#6B5B4E] block mb-1">都道府県・市区町村</label>
               <div className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-[#F8F5F0] text-[#666]">
                 {autoAddress}
               </div>
@@ -314,7 +314,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
 
           {/* 住所（手入力部分：番地・建物名） */}
           <div>
-            <label className="text-sm text-[#888] block mb-1">
+            <label className="text-sm text-[#6B5B4E] block mb-1">
               {autoAddress ? "番地・建物名" : "住所"}
             </label>
             <input
@@ -325,7 +325,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
               className="w-full p-3 rounded-lg border border-[#E5DDD8] text-base bg-white focus:border-[#B87942] focus:outline-none"
             />
             {autoAddress && !detailAddress && (
-              <p className="text-[12px] text-orange-500 mt-1">
+              <p className="text-[14px] text-orange-500 mt-1">
                 番地・建物名をご入力ください
               </p>
             )}
@@ -335,7 +335,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
       {/* きっかけ（初回のみ） */}
       {!isReturning && (
         <div>
-          <label className="text-sm text-[#888] block mb-2">ご利用のきっかけ <span className="text-red-400">*</span></label>
+          <label className="text-sm text-[#6B5B4E] block mb-2">ご利用のきっかけ <span className="text-red-400">*</span></label>
           <div className="grid grid-cols-2 gap-2">
             {REFERRAL_SOURCES.map((src) => (
               <button
@@ -347,7 +347,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
                     referral_source: src === REFERRAL_OTHER && isReferralOther ? form.referral_source : src,
                   })
                 }
-                className={`py-2.5 px-3 rounded-lg text-[13px] transition-all text-left ${
+                className={`py-2.5 px-3 rounded-lg text-[14px] transition-all text-left ${
                   (src === REFERRAL_OTHER ? isReferralOther : form.referral_source === src)
                     ? "bg-[#B87942] text-white"
                     : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
@@ -375,10 +375,10 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
 
       {/* 行き先（毎回・任意） */}
       <div>
-        <label className="text-sm text-[#888] block mb-2">
-          お預かり中の行き先 <span className="text-[#888]">（任意）</span>
+        <label className="text-sm text-[#6B5B4E] block mb-2">
+          お預かり中の行き先 <span className="text-[#6B5B4E]">（任意）</span>
         </label>
-        <p className="text-[12px] text-[#888] mb-3">
+        <p className="text-[14px] text-[#6B5B4E] mb-3">
           未定でもOK。当日の変更もOKです
         </p>
         {(() => {
@@ -413,7 +413,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
                     key={dest}
                     type="button"
                     onClick={() => onChange({ ...form, destination: dest })}
-                    className={`px-3 py-1.5 rounded-full text-[13px] border transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-[14px] border transition-all ${
                       form.destination === dest
                         ? "bg-[#B87942] text-white border-[#B87942]"
                         : "bg-white text-[#3C200F] border-[#E5DDD8] active:border-[#B87942]"
@@ -451,7 +451,7 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
           className={`flex-[2] py-4 rounded-xl text-base font-medium transition-all ${
             isValid
               ? "bg-[#B87942] text-white active:bg-[#A06830]"
-              : "bg-[#E5DDD8] text-[#888] cursor-not-allowed"
+              : "bg-[#E5DDD8] text-[#6B5B4E] cursor-not-allowed"
           }`}
         >
           次へ：確認

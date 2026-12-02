@@ -236,7 +236,7 @@ export default function BookingPage() {
           <h1 className="text-xl font-medium">
             {isPending ? "仮予約を受け付けました" : "ご予約ありがとうございます"}
           </h1>
-          <p className="text-sm text-[#888] leading-relaxed">
+          <p className="text-sm text-[#6B5B4E] leading-relaxed">
             {isLate
               ? "前日17時以降のため、仮予約としてお受けしました。翌朝9時までにスタッフが確認のうえ、メールにて確定のご連絡をいたします。"
               : hasHeavyDog
@@ -248,12 +248,12 @@ export default function BookingPage() {
               予約は完了しましたが、確認メールの送信がうまくいきませんでした。スタッフから折り返しご連絡いたしますので、しばらくお待ちください。
             </p>
           )}
-          <div className="text-sm text-[#888] text-left space-y-1">
+          <div className="text-sm text-[#6B5B4E] text-left space-y-1">
             <p>ワクチン証明書（狂犬病・混合）を当日ご持参ください。</p>
             <p>住所: 箱根町仙石原928-15</p>
             <p>TEL: <a href="tel:0460800290" data-phone-location="booking_complete" className="text-[#B87942]">0460-80-0290</a></p>
           </div>
-          <div className="text-sm text-[#888] text-left bg-[#F8F5F0] p-3 rounded-lg leading-relaxed">
+          <div className="text-sm text-[#6B5B4E] text-left bg-[#F8F5F0] p-3 rounded-lg leading-relaxed">
             <p>翌日も預けたい場合や、宿泊＋日中預かりなど複数日のご利用は「続けて予約する」から追加できます。お客さま・ワンちゃんの情報は入力不要です。</p>
           </div>
           <div className="flex flex-col gap-3 mt-4">
@@ -280,7 +280,7 @@ export default function BookingPage() {
             </button>
             <Link
               href="/"
-              className="w-full px-8 py-3 border border-[#E5DDD8] text-[#888] rounded-xl text-sm font-medium text-center"
+              className="w-full px-8 py-3 border border-[#E5DDD8] text-[#6B5B4E] rounded-xl text-sm font-medium text-center"
             >
               ホームページへ戻る
             </Link>
@@ -302,7 +302,7 @@ export default function BookingPage() {
             </svg>
           </div>
           <h1 className="text-xl font-medium">送信に失敗しました</h1>
-          <p className="text-sm text-[#888] leading-relaxed">
+          <p className="text-sm text-[#6B5B4E] leading-relaxed">
             {errorDetail || "通信エラーが発生しました。"}もう一度お試しいただくか、お電話にてご予約ください。
           </p>
           <p className="text-sm font-medium">TEL: <a href="tel:0460800290" data-phone-location="booking_error" className="text-[#B87942]">0460-80-0290</a></p>
@@ -321,13 +321,13 @@ export default function BookingPage() {
     <div className="min-h-dvh bg-[#F8F5F0]">
       {/* ヘッダー */}
       <header className="bg-white border-b border-[#E5DDD8] sticky top-0 z-10">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="text-sm text-[#888]">
+        <div className="max-w-lg md:max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+          <Link href="/" className="text-sm text-[#6B5B4E]">
             ← トップへ
           </Link>
           <h1 className="font-medium text-[15px]">ご予約</h1>
           {isLiff && (
-            <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">LINE連携中</span>
+            <span className="text-[12px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">LINE連携中</span>
           )}
           {!isLiff && <div className="w-16" />}
         </div>
@@ -338,7 +338,7 @@ export default function BookingPage() {
         const now = new Date();
         if (now >= new Date("2026-04-06") && now < new Date("2026-05-12")) {
           return (
-            <div className="max-w-lg mx-auto px-4 pt-3">
+            <div className="max-w-lg md:max-w-2xl mx-auto px-4 pt-3">
               <div style={{ background: "#F0FDF4", borderLeft: "3px solid #15803d", padding: "12px 16px", borderRadius: "8px", fontSize: "13px", color: "#15803d" }}>
                 GW期間（4/30〜5/10）はペットホテルを休まず営業しています。ご予約はお早めに。5/11（月）・5/12（火）は臨時休業です。
               </div>
@@ -349,24 +349,24 @@ export default function BookingPage() {
       })()}
 
       {/* 当日予約の案内 */}
-      <div className="max-w-lg mx-auto px-4 pt-3">
+      <div className="max-w-lg md:max-w-2xl mx-auto px-4 pt-3">
         <div className="bg-white border border-[#E5DDD8] rounded-xl px-4 py-3 flex items-start gap-3">
           <span className="text-lg leading-none mt-0.5">📞</span>
           <div>
-            <p className="text-[13px] text-[#3C200F] font-medium">当日のご予約・お問い合わせはお電話で</p>
+            <p className="text-[14px] text-[#3C200F] font-medium">当日のご予約・お問い合わせはお電話で</p>
             <a href="tel:0460800290" data-phone-location="booking_form" className="text-[14px] text-[#B87942] font-medium">0460-80-0290</a>
-            <p className="text-[11px] text-[#888] mt-0.5">Web予約は前日まで（17時以降は仮予約）</p>
+            <p className="text-[13px] text-[#6B5B4E] mt-0.5">Web予約は前日まで（17時以降は仮予約）</p>
           </div>
         </div>
       </div>
 
       {/* ステップインジケーター */}
-      <div className="max-w-lg mx-auto px-4">
+      <div className="max-w-lg md:max-w-2xl mx-auto px-4">
         <StepIndicator current={step} />
       </div>
 
       {/* フォーム */}
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="max-w-lg md:max-w-2xl mx-auto px-4 pb-8">
         {step === 1 && (<>
           <Step1Plan
             form={form}

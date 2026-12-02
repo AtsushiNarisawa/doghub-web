@@ -21,7 +21,7 @@ export function StepIndicator({ current }: { current: BookingStep }) {
                   ? "bg-[#B87942] text-white"
                   : step < current
                     ? "bg-[#B87942]/20 text-[#B87942]"
-                    : "bg-[#E5DDD8] text-[#888]"
+                    : "bg-[#E5DDD8] text-[#6B5B4E]"
               }`}
             >
               {step < current ? (
@@ -32,8 +32,8 @@ export function StepIndicator({ current }: { current: BookingStep }) {
                 step
               )}
             </div>
-            <span className={`text-[10px] mt-1 whitespace-nowrap ${
-              step === current ? "text-[#B87942] font-medium" : "text-[#888]"
+            <span className={`text-[12px] mt-1 whitespace-nowrap ${
+              step === current ? "text-[#B87942] font-medium" : "text-[#6B5B4E]"
             }`}>
               {label}
             </span>
