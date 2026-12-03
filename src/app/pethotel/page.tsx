@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const petHotels = [
   { name: "レジーナリゾート箱根仙石原", area: "仙石原", distance: "車で約2分" },
   { name: "森の風 箱根仙石原", area: "仙石原", distance: "車で約1分" },
-  { name: "リトナ箱根", area: "元箱根", distance: "車で約10分" },
+  { name: "リトナ箱根", area: "仙石原", distance: "車で約10分" },
   { name: "強羅グアムドッグ", area: "強羅", distance: "車で約15分" },
   { name: "ゆるり箱根", area: "強羅", distance: "車で約15分" },
   { name: "ドッグレストプレイス", area: "二ノ平", distance: "車で約15分" },
