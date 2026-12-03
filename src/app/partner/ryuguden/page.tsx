@@ -8,7 +8,7 @@ import { PartnerGuidePage, EARLY_DROP_NOTE, type PartnerGuide } from "@/componen
 
 const GUIDE: PartnerGuide = {
   slug: "ryuguden",
-  hotel: "龍宮殿",
+  hotel: "芦ノ湖畔 蛸川温泉 龍宮殿",
   drive: "約20分",
   distance: "約11.3km",
   routeOrigin: "龍宮殿本館 神奈川県足柄下郡箱根町元箱根139",
