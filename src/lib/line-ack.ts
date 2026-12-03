@@ -171,6 +171,12 @@ const ARRIVAL_WORDS = [
  */
 const ARRIVAL_SOFT_WORDS = ["伺え", "伺いま", "お伺い"];
 const QUESTION_FORMS = ["ですか", "ますか", "でしょうか", "ください", "教えて", "？", "?"];
+/**
+ * 先の日の「伺います」は到着連絡ではなくご挨拶（2026-12-03）。実例: 渡辺様「１３日、伺いますので
+ * よろしくお願いします」（10日先の予約）に①「30分程度の前後でしたら…運転にはお気をつけて」を返していた。
+ * 日付（◯日・全角数字も）や明日・来週があれば①の弱い手がかりにしない。「本日」「今日」は数字がないので当たらない。
+ */
+const FUTURE_DAY = /[0-9０-９]+日|明日|明後日|あした|あさって|来週|来月/;
 
 /**
  * ⑤ 予約を入れた直後のご挨拶（2026-10-17 追加）。
@@ -273,7 +279,11 @@ export function classifyAckKind(text: string, faqCategory: string): AckKind {
   if (faqCategory === "到着時間の変更・遅刻" || ARRIVAL_WORDS.some((w) => t.includes(w))) {
     return "arrival";
   }
-  if (ARRIVAL_SOFT_WORDS.some((w) => t.includes(w)) && !QUESTION_FORMS.some((w) => t.includes(w))) {
+  if (
+    ARRIVAL_SOFT_WORDS.some((w) => t.includes(w)) &&
+    !QUESTION_FORMS.some((w) => t.includes(w)) &&
+    !FUTURE_DAY.test(t)
+  ) {
     return "arrival";
   }
   return "general";
