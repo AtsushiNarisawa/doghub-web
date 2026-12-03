@@ -173,6 +173,19 @@ type ArticleImage = { keyword: string; images: string[]; caption?: string; alt?:
 const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto（イメージ）";
 const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   // きたの風茶寮（12-01 予約担当 佐藤様より了承・ラウンジは先方提供の写真）。竹林の露天風呂はサムネ＝記事トップ。原稿＝marketing/drafts/kitanokaze-saryou_article_2026-12-01.md
+  // 箱根・芦ノ湖 はなをり／箱根・強羅 佳ら久（12-03 オリックス 谷本様より了承・本部広報確認済み）。水盤テラス／水のテラスはサムネ＝記事トップ。原稿＝marketing/drafts/hanaori_article_2026-12-03.md・karaku_article_2026-12-03.md
+  "hakone-hanaori-dog-guide": [
+    { keyword: "テラスには足湯のカウンターもあって", images: ["/images/hanaori-footbath.jpg"], caption: "写真：箱根・芦ノ湖 はなをり", alt: "はなをりの足湯" },
+    { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
+    { keyword: "1泊2日の流れ", images: ["/images/hanaori-dining.jpg"], caption: "写真：箱根・芦ノ湖 はなをり", alt: "はなをりのダイニングから見る芦ノ湖" },
+    { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
+  "hakone-gora-karaku-dog-guide": [
+    { keyword: "男女の入れ替え制なので、夜と朝で違う景色のお湯に入れます。", images: ["/images/karaku-onsen.jpg"], caption: "写真：箱根・強羅 佳ら久", alt: "佳ら久の展望露天風呂" },
+    { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
+    { keyword: "1泊2日の流れ", images: ["/images/karaku-breakfast.jpg"], caption: "写真：箱根・強羅 佳ら久", alt: "佳ら久の和朝食" },
+    { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
   // 箱根リトリート före & villa 1/f（12-02 総支配人 岸原様より了承）。ドッグフレンドリーヴィラはサムネ＝記事トップ。原稿＝marketing/drafts/hakone-retreat_article_2026-12-02.md
   "hakone-retreat-dog-guide": [
     { keyword: "大浴場は、敷地の奥の森に囲まれた場所にあります", images: ["/images/hakone-retreat-onsen.jpg"], caption: "写真：箱根リトリート före & villa 1/f", alt: "箱根リトリートの大浴場" },

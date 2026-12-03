@@ -42,6 +42,9 @@ const hotels: HotelEntry[] = [
   { name: "箱根仙石原プリンスホテル", group: "pet-ng", area: "仙石原", drive: "車で約5分", lead: "大箱根カントリークラブに隣り合うホテル", slug: "hakone-sengokuhara-prince-dog-guide", image: "/images/prince-hakone-sengokuhara-exterior.jpg" },
   { name: "きたの風茶寮", group: "pet-ng", area: "仙石原", drive: "車で約1分", lead: "全10室の和のオーベルジュ", slug: "hakone-kitanokaze-saryou-dog-guide", image: "/images/kitanokaze-bath.jpg" },
   { name: "エクシブ箱根離宮", group: "pet-ng", area: "宮ノ下", drive: "車で約13分", lead: "宮ノ下の会員制リゾートホテル", slug: "hakone-miyanoshita-xiv-dog-guide", image: "/images/xiv-hakone-rikyu-exterior.jpg" },
+  // 2026-12-03 掲載了承（オリックス・ホテルマネジメント 谷本様・本部広報確認済み）。専用の予約ページは作らない
+  { name: "箱根・芦ノ湖 はなをり", group: "pet-ng", area: "湖尻", drive: "車で約10分", lead: "芦ノ湖のほとりの温泉旅館", slug: "hakone-hanaori-dog-guide", image: "/images/hanaori-terrace.jpg" },
+  { name: "箱根・強羅 佳ら久", group: "pet-ng", area: "強羅", drive: "車で約12分", lead: "山と海を見わたす強羅の温泉旅館", slug: "hakone-gora-karaku-dog-guide", image: "/images/karaku-terrace.jpg" },
   // 2026-12-02 掲載了承（総支配人 岸原様・本社マーケティングチーム確認済み）。犬と泊まれるのは villa 1/f 14号棟「いぶき」の1室だけ
   { name: "箱根リトリート före & villa 1/f", group: "pet-partial", area: "仙石原", drive: "車で約4分", lead: "森の中のホテル棟と温泉付きの離れ", slug: "hakone-retreat-dog-guide", image: "/images/hakone-retreat-dogvilla.jpg" },
   { name: "レジーナリゾート箱根仙石原", group: "pet-ok", area: "仙石原", drive: "車で約2分", lead: "愛犬と泊まれるリゾートホテル", slug: "hakone-regina-resort-dog-guide", image: "/images/regina-sengokuhara-exterior.jpg" },

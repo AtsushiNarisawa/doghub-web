@@ -223,6 +223,18 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay&dest=hakone-retreat",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // 箱根・芦ノ湖 はなをり／箱根・強羅 佳ら久（12-03 了承・オリックス 谷本様）。犬と泊まれない宿＝宿泊のお預かり。
+  // 専用の予約ページは作らない（11-30 面談）＝partners.ts に入れない・dest も付けない（予約フォームの宿泊先は選択肢から選んでいただく）。
+  "hakone-hanaori-dog-guide": {
+    subtext: "はなをりから車で約10分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
+  "hakone-gora-karaku-dog-guide": {
+    subtext: "佳ら久から車で約12分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
   "hakone-regina-resort-dog-guide": {
     subtext: "宿まで車で約2分。チェックイン前・アウト後・観光中の愛犬お預けに。半日¥3,300。",
     href: "/4h",
@@ -239,6 +251,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
 const HERO_CREDITS: Record<string, string> = {
   "hakone-kitanokaze-saryou-dog-guide": "写真：きたの風茶寮",
   "hakone-retreat-dog-guide": "写真：箱根リトリート före & villa 1/f",
+  "hakone-hanaori-dog-guide": "写真：箱根・芦ノ湖 はなをり",
+  "hakone-gora-karaku-dog-guide": "写真：箱根・強羅 佳ら久",
   "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto（イメージ）",
 };
 

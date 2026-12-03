@@ -66,6 +66,8 @@ export function middleware(req: NextRequest) {
   const publishedDrafts: Record<string, string> = {
     "/draft/kitanokaze-saryou": "/news/hakone-kitanokaze-saryou-dog-guide",
     "/draft/hakone-retreat": "/news/hakone-retreat-dog-guide",
+    "/draft/hanaori": "/news/hakone-hanaori-dog-guide",
+    "/draft/karaku": "/news/hakone-gora-karaku-dog-guide",
   };
   const draftTarget = publishedDrafts[pathname.replace(/\/$/, "")];
   if (draftTarget) {
