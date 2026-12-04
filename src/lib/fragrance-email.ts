@@ -137,7 +137,7 @@ export function buildOrderConfirmation(o: FragranceOrderForEmail): {
     `── 使い方 ──\n` +
     `散歩のあと、手を洗ったら。\n\n` +
     `── 返品について ──\n` +
-    `未開封のものに限り、商品到着後8日以内にご連絡いただいた場合にお受けします\n` +
+    `未開封のものに限り、商品をお受け取りになった日から8日以内にご連絡をいただいた場合にお受けします\n` +
     `（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の\n` +
     `返品はお受けできません。\n\n` +
     `ご不明な点がありましたら、このメールにご返信ください。\n\n` +
@@ -167,7 +167,7 @@ export function buildOrderConfirmation(o: FragranceOrderForEmail): {
     `<h3 style="font-size:15px;border-bottom:1px solid #ddd;padding-bottom:6px">使い方</h3>` +
     `<p style="font-size:14px">散歩のあと、手を洗ったら。</p>` +
     `<h3 style="font-size:15px;border-bottom:1px solid #ddd;padding-bottom:6px">返品について</h3>` +
-    `<p style="font-size:13px;color:#666">未開封のものに限り、商品到着後8日以内にご連絡いただいた場合にお受けします（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の返品はお受けできません。</p>` +
+    `<p style="font-size:13px;color:#666">未開封のものに限り、商品をお受け取りになった日から8日以内にご連絡をいただいた場合にお受けします（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の返品はお受けできません。</p>` +
     `<p style="font-size:13px;color:#666;white-space:pre-line;border-top:1px solid #ddd;padding-top:10px;margin-top:18px">${escapeHtml(sellerBlock())}</p>` +
     `</div>`;
 

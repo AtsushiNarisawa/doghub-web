@@ -82,6 +82,9 @@ export default function TokushohoPage() {
                 <span className="block">
                   店頭でのお受け取り：ご決済日から90日以内に、当店ホテル受付にてお渡しします
                 </span>
+                <span className="block text-[#3C200F]/60">
+                  期限を過ぎた場合の扱いは<a href="/terms" className="underline">ご利用規約</a>第5条のとおりです
+                </span>
               </Item>
 
               <Item label="返品・交換について">
@@ -89,7 +92,7 @@ export default function TokushohoPage() {
                   お客様のご都合による返品
                 </span>
                 <span className="block">
-                  未開封のものに限り、商品到着後8日以内にご連絡をいただいた場合にお受けします。
+                  未開封のものに限り、商品をお受け取りになった日（配送の場合は到着日、店頭でのお受け取りの場合はお渡しした日）から8日以内にご連絡をいただいた場合にお受けします。
                   返送にかかる送料はお客様のご負担となります。
                 </span>
                 <span className="block mt-2">
@@ -100,7 +103,7 @@ export default function TokushohoPage() {
                 </span>
                 <span className="block">
                   商品の破損・汚損、ご注文と異なる商品が届いた場合は、
-                  商品到着後8日以内にご連絡ください。送料は当店が負担し、
+                  商品をお受け取りになった日から8日以内にご連絡ください。送料は当店が負担し、
                   交換または返金にて対応いたします。
                 </span>
               </Item>
