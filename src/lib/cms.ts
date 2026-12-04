@@ -183,7 +183,7 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   "hakone-hakoneen-golf-dog-guide": [
     { keyword: "朝7時にお預けいただいて、7時半ごろにゴルフ", images: ["/images/doghub-exterior-awning-large.jpg"] },
     { keyword: "プレーはセルフで、GPSナビの付いたカートで", images: ["/images/hakoneen-golf-green.jpg"], caption: "写真：箱根園ゴルフ場" },
-    { keyword: "受付の流れや持ち物、ご予約の方法は、箱根園ゴ", images: ["/images/doghub-schnauzer-exterior.jpg"] },
+    { keyword: "受付の流れや持ち物、ご予約の方法は、", images: ["/images/doghub-schnauzer-exterior.jpg"] },
     { keyword: "当店は水曜と木曜がお休みです。平日にプレーさ", images: ["/images/doghub-hotel-interior-rooms-01.jpg"] },
   ],
   "hakone-yunohana-prince-dog-guide": [
