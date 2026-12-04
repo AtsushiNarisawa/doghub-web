@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 //
 // 🔴 第6条（返品・交換）は /tokushoho の「返品・交換について」と一字一句同じ。
 //    どちらかを直すときは必ず両方＋決済画面の consentText()（src/lib/fragrance/config.ts）を同時に直す。
-// 🔴 「制定：2026年◯月◯日」は公開日が決まったら埋める。
+// 🔴 「制定：2026年12月4日」は公開日が決まったら埋める。
 
 export const metadata: Metadata = {
   title: "ご利用規約｜DogHub オンラインショップ",
@@ -168,7 +168,7 @@ export default function TermsPage() {
                 </div>
               </section>
 
-              <p className="text-sm text-[#888] mt-8">制定：2026年◯月◯日</p>
+              <p className="text-sm text-[#888] mt-8">制定：2026年12月4日</p>
             </div>
           </div>
         </section>
