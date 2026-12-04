@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-// 特定商取引法に基づく表記と、ご購入にあたっての規約。
+// 特定商取引法に基づく表記と、ご購入にあたっての規約（DogHub オンラインショップ全体）。
+//
+// 2026-12-04 CEO 決定：URL に fragrance を入れない＝/fragrance/legal から /tokushoho へ移設。
+//    旧 URL は src/middleware.ts で1段301。利用規約＝/terms、プライバシー＝/privacy（統合版）。
+//    返品の文言は /terms 第6条・consentText() と一字一句そろえること。
 //
 // 🔴 このページは Stripe の本番申請の【前】に公開しておく必要がある。
 //    日本の Stripe は有効化の審査で「特商法の表記があり、販売する商品が載っていて、
@@ -18,16 +22,16 @@ import { Footer } from "@/components/Footer";
 //    メールの事業者表記は src/lib/fragrance-email.ts の SELLER と同じ値にそろえる。
 
 export const metadata: Metadata = {
-  title: "特定商取引法に基づく表記｜DogHub FRAGRANCE",
-  description: "DogHub FRAGRANCE のご購入にあたっての表記・返品について。",
-  alternates: { canonical: "/fragrance/legal" },
+  title: "特定商取引法に基づく表記｜DogHub オンラインショップ",
+  description: "DogHub オンラインショップのご購入にあたっての表記・返品について。",
+  alternates: { canonical: "/tokushoho" },
 };
 
 const SELLER_LEGAL_NAME = "Motonari株式会社";
 const SELLER_REPRESENTATIVE = "代表取締役 成澤 元子";
 const SELLER_TEL = "080-5031-0488";
 
-export default function FragranceLegalPage() {
+export default function TokushohoPage() {
   const sellerName = SELLER_LEGAL_NAME;
 
   return (
@@ -36,7 +40,7 @@ export default function FragranceLegalPage() {
       <main className="pt-15 lg:pt-20">
         <section className="bg-white">
           <div className="max-w-2xl mx-auto px-6 py-16">
-            <p className="text-sm tracking-[0.3em] text-[#3C200F]/50 mb-6">DogHub FRAGRANCE</p>
+            <p className="text-sm tracking-[0.3em] text-[#3C200F]/50 mb-6">DogHub オンラインショップ</p>
             <h1 className="text-xl font-medium text-[#3C200F] mb-10">
               特定商取引法に基づく表記
             </h1>

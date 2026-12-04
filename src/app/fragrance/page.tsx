@@ -147,7 +147,7 @@ export default async function FragrancePage() {
             </p>
             {state !== "before_sale" && (
               <p className="mt-6 text-xs text-[#3C200F]/45">
-                <a href="/fragrance/legal" className="underline">
+                <a href="/tokushoho" className="underline">
                   特定商取引法に基づく表記
                 </a>
               </p>

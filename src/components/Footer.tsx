@@ -129,9 +129,15 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[#E5DDD8] py-5 px-6">
-        <div className="flex items-center justify-center gap-4 mb-2">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
           <a href="/privacy" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "12px" }}>
             プライバシーポリシー
+          </a>
+          <a href="/terms" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "12px" }}>
+            利用規約
+          </a>
+          <a href="/tokushoho" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "12px" }}>
+            特定商取引法に基づく表記
           </a>
         </div>
         <p className="text-center text-[#8F7B65]" style={{ fontSize: "14px", fontWeight: 400 }}>
