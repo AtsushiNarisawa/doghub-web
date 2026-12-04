@@ -53,7 +53,7 @@ const hotels: HotelEntry[] = [
   { name: "レジーナリゾート箱根仙石原", group: "pet-ok", area: "仙石原", drive: "車で約2分", lead: "愛犬と泊まれるリゾートホテル", slug: "hakone-regina-resort-dog-guide", image: "/images/regina-sengokuhara-exterior.jpg" },
   { name: "リトナ箱根", group: "pet-ok", area: "仙石原", drive: "車で約10分", lead: "愛犬と泊まれるホテル", slug: "hakone-retona-dog-guide", image: "/images/retona-hakone-exterior.jpg" },
   // 2026-11-25 掲載許可（販売促進マネージャー 大槻様）。12/1 グランドオープン
-  { name: "THE SCENE hakone yumoto", group: "pet-ok", area: "箱根湯本", drive: "車で約30分", lead: "愛犬と同じお部屋に泊まるホテル（2026年12月開業）", slug: "hakone-the-scene-yumoto-dog-guide", image: "/images/thescene-hakone-yumoto-exterior.jpg" },
+  { name: "THE SCENE hakone yumoto", group: "pet-ok", area: "箱根湯本", drive: "車で約30分", lead: "愛犬と同じお部屋に泊まるホテル（2026年12月1日開業）", slug: "hakone-the-scene-yumoto-dog-guide", image: "/images/thescene-hakone-yumoto-exterior-photo.jpg" },
 ];
 
 // あわせて読む（宿ごとの記事はカードから開くので、ここには一般の読みものだけ）

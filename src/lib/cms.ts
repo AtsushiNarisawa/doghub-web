@@ -170,7 +170,7 @@ const WM_BY_URL: Record<string, WmImage> = Object.fromEntries(
 // 観光地・施設画像は Wikimedia Commons、DogHub自社写真は /images/ 配下
 // caption があれば画像の下に出典などの一文を出す（宿の公式サイトからお借りした写真など）。alt があれば説明文に使う（無ければ keyword）
 type ArticleImage = { keyword: string; images: string[]; caption?: string; alt?: string };
-const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto（イメージ）";
+const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto";
 const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   // きたの風茶寮（12-01 予約担当 佐藤様より了承・ラウンジは先方提供の写真）。竹林の露天風呂はサムネ＝記事トップ。原稿＝marketing/drafts/kitanokaze-saryou_article_2026-12-01.md
   // プリンス4施設（12-03〜04 プリンス 楊様が確認・12-04 CEO「全部すぐ公開・契約書が先と言われたらすぐ止める」）。1枚目はサムネ＝記事トップ。原稿＝marketing/drafts/<ryuguden|hakoneen-golf|yunohana-prince|yunohana-golf>_article_2026-12-04.md
@@ -224,11 +224,12 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
     { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
   ],
+  // 🔄 12-04 開業後の実写（公式サイト 11/30 更新分）に差し替え・（イメージ）を外した。
   // THE SCENE hakone yumoto（2026-11-25 掲載許可・CEO 判断で公式サイトの写真を出典つきで使用）。外観はサムネ（CMS F列＝/images/thescene-hakone-yumoto-exterior.jpg）＝記事トップに出るので本文には入れない。原稿＝marketing/drafts/the-scene-hakone-yumoto_article_2026-11-25.md
   "hakone-the-scene-yumoto-dog-guide": [
-    { keyword: "愛犬と泊まるためのホテルが開業します", images: ["/images/thescene-hakone-yumoto-interior.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto の館内" },
-    { keyword: "愛犬と同じお部屋に泊まるホテル", images: ["/images/thescene-hakone-yumoto-room.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto の客室" },
-    { keyword: "犬用のプールがあるスパテラス", images: ["/images/thescene-hakone-yumoto-spa-terrace.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto のスパテラス" },
+    { keyword: "愛犬と泊まるためのホテルが開業しました", images: ["/images/thescene-hakone-yumoto-lounge-photo.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto の館内" },
+    { keyword: "愛犬と同じお部屋に泊まるホテル", images: ["/images/thescene-hakone-yumoto-room-photo.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto の客室" },
+    { keyword: "犬用のプールがあるスパテラス", images: ["/images/thescene-hakone-yumoto-pool-photo.jpg"], caption: THE_SCENE_CREDIT, alt: "THE SCENE hakone yumoto のスパテラス" },
     { keyword: "ポーラ美術館は館内に犬は入れませんが", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお預かりのお部屋" },
     { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
   ],

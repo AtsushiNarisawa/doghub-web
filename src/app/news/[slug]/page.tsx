@@ -278,7 +278,7 @@ const HERO_CREDITS: Record<string, string> = {
   "hakone-hakoneen-golf-dog-guide": "写真：箱根園ゴルフ場",
   "hakone-yunohana-prince-dog-guide": "写真提供：箱根湯の花プリンスホテル",
   "hakone-yunohana-golf-dog-guide": "写真：箱根湯の花ゴルフ場",
-  "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto（イメージ）",
+  "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto",
 };
 
 // 記事別シーンページブリッジ（記事本文内に表示する具体的な導線）
