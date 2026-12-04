@@ -235,6 +235,27 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // プリンス4施設（12-04 公開）。ボタンは施設ごとの専用ページ（/partner/<slug>・検索に出さない）へ＝確認用ページと同じ
+  "hakone-ryuguden-dog-guide": {
+    subtext: "龍宮殿から車で約20分。半日のお預かりは¥3,300、宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/partner/ryuguden",
+    btnLabel: "龍宮殿のお客様へのご案内とご予約",
+  },
+  "hakone-hakoneen-golf-dog-guide": {
+    subtext: "ゴルフ場まで車で約17分。1日のお預かり（8時間）は¥5,500（1頭あたり・税込）、朝7時からお預けいただけます。",
+    href: "/partner/hakoneen-golf",
+    btnLabel: "箱根園ゴルフ場のお客様へのご案内とご予約",
+  },
+  "hakone-yunohana-prince-dog-guide": {
+    subtext: "箱根湯の花プリンスホテルから車で約26分。宿泊お預かり1泊¥7,700（1頭あたり・税込）。お迎えを遅らせる場合は1時間¥1,100（1頭あたり）です。",
+    href: "/partner/yunohana-prince",
+    btnLabel: "箱根湯の花プリンスホテルのお客様へのご案内とご予約",
+  },
+  "hakone-yunohana-golf-dog-guide": {
+    subtext: "箱根湯の花ゴルフ場から車で約26分。1日お預かり（8時間）¥5,500（1頭あたり・税込）。8時間を超える場合は1時間¥1,100（1頭あたり）で延長できます。",
+    href: "/partner/yunohana-golf",
+    btnLabel: "箱根湯の花ゴルフ場のお客様へのご案内とご予約",
+  },
   "hakone-regina-resort-dog-guide": {
     subtext: "宿まで車で約2分。チェックイン前・アウト後・観光中の愛犬お預けに。半日¥3,300。",
     href: "/4h",
@@ -253,6 +274,10 @@ const HERO_CREDITS: Record<string, string> = {
   "hakone-retreat-dog-guide": "写真：箱根リトリート före & villa 1/f",
   "hakone-hanaori-dog-guide": "写真：箱根・芦ノ湖 はなをり",
   "hakone-gora-karaku-dog-guide": "写真：箱根・強羅 佳ら久",
+  "hakone-ryuguden-dog-guide": "写真提供：絶景日帰り温泉 龍宮殿本館",
+  "hakone-hakoneen-golf-dog-guide": "写真：箱根園ゴルフ場",
+  "hakone-yunohana-prince-dog-guide": "写真提供：箱根湯の花プリンスホテル",
+  "hakone-yunohana-golf-dog-guide": "写真：箱根湯の花ゴルフ場",
   "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto（イメージ）",
 };
 

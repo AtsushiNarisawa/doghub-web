@@ -173,6 +173,31 @@ type ArticleImage = { keyword: string; images: string[]; caption?: string; alt?:
 const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto（イメージ）";
 const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   // きたの風茶寮（12-01 予約担当 佐藤様より了承・ラウンジは先方提供の写真）。竹林の露天風呂はサムネ＝記事トップ。原稿＝marketing/drafts/kitanokaze-saryou_article_2026-12-01.md
+  // プリンス4施設（12-03〜04 プリンス 楊様が確認・12-04 CEO「全部すぐ公開・契約書が先と言われたらすぐ止める」）。1枚目はサムネ＝記事トップ。原稿＝marketing/drafts/<ryuguden|hakoneen-golf|yunohana-prince|yunohana-golf>_article_2026-12-04.md
+  "hakone-ryuguden-dog-guide": [
+    { keyword: "営業は、平日が朝9時から、土休日が朝8時から", images: ["/images/ryuguden-onsen.jpg"], caption: "写真：龍宮殿" },
+    { keyword: "半日のあいだ、愛犬は木で区切った一頭ずつのお", images: ["/images/doghub-hotel-room-plant-side.jpg"] },
+    { keyword: "御殿場ICから乙女峠を越えてくる道なら、仙石", images: ["/images/doghub-exterior-entrance-02.jpg"] },
+    { keyword: "基本の宿泊プランのご案内では、チェックインは", images: ["/images/ryuguden-room-view.jpg"], caption: "写真：龍宮殿" },
+  ],
+  "hakone-hakoneen-golf-dog-guide": [
+    { keyword: "朝7時にお預けいただいて、7時半ごろにゴルフ", images: ["/images/doghub-exterior-awning-large.jpg"] },
+    { keyword: "プレーはセルフで、GPSナビの付いたカートで", images: ["/images/hakoneen-golf-green.jpg"], caption: "写真：箱根園ゴルフ場" },
+    { keyword: "受付の流れや持ち物、ご予約の方法は、箱根園ゴ", images: ["/images/doghub-schnauzer-exterior.jpg"] },
+    { keyword: "当店は水曜と木曜がお休みです。平日にプレーさ", images: ["/images/doghub-hotel-interior-rooms-01.jpg"] },
+  ],
+  "hakone-yunohana-prince-dog-guide": [
+    { keyword: "ホテルの露天風呂は、湯ノ花沢温泉の乳白色のに", images: ["/images/yunohana-prince-onsen.jpg"], caption: "写真：箱根湯の花プリンスホテル" },
+    { keyword: "ホテルからはザ・プリンス 箱根芦ノ湖と箱根園", images: ["/images/yunohana-prince-room.jpg"], caption: "写真：箱根湯の花プリンスホテル" },
+    { keyword: "うちで一番年長のぱんち（マルプー）を見ている", images: ["/images/doghub-hotel-room-plant-side.jpg"] },
+    { keyword: "水曜・木曜は当店の定休日のため、水曜・木曜か", images: ["/images/doghub-exterior-entrance-02.jpg"] },
+  ],
+  "hakone-yunohana-golf-dog-guide": [
+    { keyword: "道は、ポーラ美術館の前を通って強羅へ下る道と", images: ["/images/doghub-exterior-awning-large.jpg"] },
+    { keyword: "コースは18ホール・パー71。プレーはセルフ", images: ["/images/yunohana-golf-green.jpg"], caption: "写真：箱根湯の花ゴルフ場" },
+    { keyword: "ゴルフ場にはクラブハウスがなく、お風呂の代わ", images: ["/images/yunohana-golf-sunset.jpg"], caption: "写真：箱根湯の花ゴルフ場" },
+    { keyword: "当店は水曜と木曜がお休みです。ゴルフ場も冬は", images: ["/images/doghub-hotel-room-full-01.jpg"] },
+  ],
   // 箱根・芦ノ湖 はなをり／箱根・強羅 佳ら久（12-03 オリックス 谷本様より了承・本部広報確認済み）。水盤テラス／水のテラスはサムネ＝記事トップ。原稿＝marketing/drafts/hanaori_article_2026-12-03.md・karaku_article_2026-12-03.md
   "hakone-hanaori-dog-guide": [
     { keyword: "テラスには足湯のカウンターもあって", images: ["/images/hanaori-footbath.jpg"], caption: "写真：箱根・芦ノ湖 はなをり", alt: "はなをりの足湯" },
