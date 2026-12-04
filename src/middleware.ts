@@ -62,6 +62,12 @@ export function middleware(req: NextRequest) {
     );
   }
 
+  // ── 特商法表記の移設: /fragrance/legal を /tokushoho へ1段301（2026-12-04 CEO 決定・URL に fragrance を入れない）──
+  // ④-1 と同じ形・同じ位置（末尾スラッシュ正規化の308より前＝2段にしない）。
+  if (pathname === "/fragrance/legal" || pathname === "/fragrance/legal/") {
+    return NextResponse.redirect(`${req.nextUrl.origin}/tokushoho`, 301);
+  }
+
   // ── 宿の記事の確認用（/draft/<宿>）を、公開した記事へ（先方に送った URL を生かす・12-01 きたの風茶寮から）──
   const publishedDrafts: Record<string, string> = {
     "/draft/kitanokaze-saryou": "/news/hakone-kitanokaze-saryou-dog-guide",

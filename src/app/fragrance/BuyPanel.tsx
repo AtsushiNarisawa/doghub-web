@@ -203,7 +203,11 @@ export function BuyPanel({ product }: { product: Product }) {
       <p className="text-xs text-[#3C200F]/50 mt-5 leading-relaxed text-center">
         お支払いは Stripe の画面で行います。カード情報は当店を通りません。
         <br />
-        <a href="/fragrance/legal" className="underline">
+        <a href="/terms" className="underline">
+          ご利用規約
+        </a>
+        ・
+        <a href="/tokushoho" className="underline">
           特定商取引法に基づく表記・返品について
         </a>
       </p>

@@ -22,14 +22,14 @@ import {
 //
 // 正本＝fragrance/EC構築計画_2026-09-05.md §7
 
-/** 事業者表記。特商法の事業者名（/fragrance/legal）・Stripe 名義と一致させること。 */
+/** 事業者表記。特商法の事業者名（/tokushoho）・Stripe 名義と一致させること。 */
 export const SELLER = {
   /** 表示名（ブランド）。 */
   displayName: "DogHub Fragrance",
   /** 法人名。2026-11-19 CEO 決定＝EC の売り手は Motonari株式会社（店舗は個人事業のまま）。 */
   legalName: "Motonari株式会社",
   // 住所＝登記の本店（店舗と同じ番地）。電話＝EC 用（CEO 携帯・3事業共通・11-19 CEO 決定）。
-  //    店の 0460-80-0290 は EC に使わない。/fragrance/legal も同じ値にそろえること。
+  //    店の 0460-80-0290 は EC に使わない。/tokushoho も同じ値にそろえること。
   address: "〒250-0631 神奈川県足柄下郡箱根町仙石原928-15",
   tel: "080-5031-0488",
   email: "info@dog-hub.shop",
@@ -137,7 +137,7 @@ export function buildOrderConfirmation(o: FragranceOrderForEmail): {
     `── 使い方 ──\n` +
     `散歩のあと、手を洗ったら。\n\n` +
     `── 返品について ──\n` +
-    `未開封のものに限り、商品到着後8日以内にご連絡いただいた場合にお受けします\n` +
+    `未開封のものに限り、商品をお受け取りになった日から8日以内にご連絡をいただいた場合にお受けします\n` +
     `（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の\n` +
     `返品はお受けできません。\n\n` +
     `ご不明な点がありましたら、このメールにご返信ください。\n\n` +
@@ -167,7 +167,7 @@ export function buildOrderConfirmation(o: FragranceOrderForEmail): {
     `<h3 style="font-size:15px;border-bottom:1px solid #ddd;padding-bottom:6px">使い方</h3>` +
     `<p style="font-size:14px">散歩のあと、手を洗ったら。</p>` +
     `<h3 style="font-size:15px;border-bottom:1px solid #ddd;padding-bottom:6px">返品について</h3>` +
-    `<p style="font-size:13px;color:#666">未開封のものに限り、商品到着後8日以内にご連絡いただいた場合にお受けします（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の返品はお受けできません。</p>` +
+    `<p style="font-size:13px;color:#666">未開封のものに限り、商品をお受け取りになった日から8日以内にご連絡をいただいた場合にお受けします（返送料はお客様のご負担となります）。開封後、およびお名前をお入れした商品の返品はお受けできません。</p>` +
     `<p style="font-size:13px;color:#666;white-space:pre-line;border-top:1px solid #ddd;padding-top:10px;margin-top:18px">${escapeHtml(sellerBlock())}</p>` +
     `</div>`;
 
