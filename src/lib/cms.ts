@@ -246,12 +246,6 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "犬と一緒に行けるスポット", images: [WM.ashinokoTorii.url, WM.sengokuSusuki.url] },
     { keyword: "持ち物", images: ["/images/img-037.jpg"] },
   ],
-  "hakone-pet-hotel-comparison": [
-    // img-037.jpg は doghub-hotel-room-full-01.jpg の低解像度版＝同じお部屋の写真で、
-    // 本番で2枚並んで表示されていた（CEO指摘 2026-08-09）。高解像度の1枚だけに絞る。
-    { keyword: "預かり環境", images: ["/images/doghub-hotel-room-full-01.jpg"] },
-    { keyword: "運動できる環境", images: ["/images/doghub-dogrun-sunset.jpg"] },
-  ],
   "hakone-golf-pet-guide": [
     { keyword: "早朝7時", images: ["/images/img-003.jpg"] },
     { keyword: "ゴルフ帰り", images: ["/images/img-036.jpg"] },
@@ -620,6 +614,9 @@ export interface Article {
 let articlesCache: Article[] | null = null;
 let articlesCacheTime = 0;
 
+// 別の記事へ統合した記事（middleware.ts で301）。CMS の行は残したまま、一覧・関連記事・sitemap に出さない。
+const MERGED_ARTICLE_SLUGS = new Set(["hakone-pet-hotel-comparison"]);
+
 export async function getArticles(): Promise<Article[]> {
   // キャッシュが5分以内ならそのまま返す（ビルド中の重複API呼び出し防止）
   if (articlesCache && Date.now() - articlesCacheTime < 5 * 60 * 1000) {
@@ -643,7 +640,7 @@ export async function getArticles(): Promise<Article[]> {
   if (!rows || rows.length === 0) return [];
 
   const result = rows
-    .filter((row) => row[0])
+    .filter((row) => row[0] && !MERGED_ARTICLE_SLUGS.has(row[0]))
     .map((row) => ({
       slug: row[0] || "",
       date: row[1] || "",

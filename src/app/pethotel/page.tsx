@@ -329,9 +329,6 @@ export default function PetHotelPage() {
                 <Link href="/news/hakone-dog-hotel-guide" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 箱根で犬のホテルを探している方へ｜預かり・宿泊・選び方のポイント
                 </Link>
-                <Link href="/news/hakone-pet-hotel-comparison" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
-                  → 箱根のペットホテル比較｜預かり環境・料金・サービスの違い
-                </Link>
                 <Link href="/news/hakone-dog-friendly-hotels" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 箱根で犬と泊まれる宿が見つからない時に｜現実と選択肢
                 </Link>

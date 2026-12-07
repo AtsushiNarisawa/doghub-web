@@ -345,10 +345,10 @@ export default function StayPage() {
                 <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根 犬連れ旅行ガイド</h3>
                 <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>犬と一緒に行ける箱根のスポットや注意点をまとめました</p>
               </Link>
-              <Link href="/news/hakone-pet-hotel-comparison" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
+              <Link href="/news/hakone-dog-hotel-guide" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
                 <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>ペットホテル選び</p>
-                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根のペットホテル比較</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>箱根エリアのペットホテルの特徴を比較しました</p>
+                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根で犬のホテルを探している方へ</h3>
+                <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>預かり・宿泊の違いと、選び方のポイントをまとめました</p>
               </Link>
               <Link href="/news/hakone-dog-friendly-hotels" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
                 <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>ペット可の宿</p>
@@ -388,9 +388,6 @@ export default function StayPage() {
             <div className="p-6 bg-[#F8F5F0] rounded-xl">
               <p className="text-[#3C200F] font-medium mb-2" style={{ fontSize: "16px" }}>あわせて読みたい</p>
               <div className="space-y-2">
-                <Link href="/news/hakone-dog-hotel-guide" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
-                  → 箱根で犬のホテルを探している方へ｜預かり・宿泊・選び方のポイント
-                </Link>
                 <Link href="/news/hakone-dog-friendly-hotels" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 箱根で犬と泊まれる宿｜ペット可の宿リスト＆ペット不可の宿を楽しむ方法
                 </Link>

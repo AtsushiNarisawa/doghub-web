@@ -59,11 +59,6 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/museum",
     btnLabel: "美術館×お預かりのモデルコースを見る",
   },
-  "hakone-pet-hotel-comparison": {
-    subtext: "木の壁で仕切った完全個室（お部屋）でお預かり。お預かり中は広いドッグランにもお出しするので、閉じ込めっぱなしにはしません。",
-    href: "/service",
-    btnLabel: "DogHubのサービス・料金を見る",
-  },
   "hakone-dog-friendly-hotels": {
     subtext: "お好きな宿に泊まって、愛犬は近くのDogHubに1泊お預けする「宿泊分離型」という過ごし方。完全個室・24時間スタッフ常駐で、1泊¥7,700。チェックインは14:00〜17:00、お引き取りは翌9:00〜11:00です。",
     href: "/stay",
@@ -375,9 +370,6 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
   "hakone-dog-hotel-guide": [
     { label: "宿泊プラン", href: "/stay", description: "1泊¥7,700" },
     { label: "半日プラン", href: "/4h", description: "¥3,300" },
-  ],
-  "hakone-pet-hotel-comparison": [
-    { label: "料金・サービス詳細", href: "/service", description: "プラン・料金・設備のご案内" },
   ],
   "hakone-dog-hotel-cost-comparison": [
     { label: "宿泊プラン詳細", href: "/stay", description: "1泊¥7,700 個室・24時間常駐" },

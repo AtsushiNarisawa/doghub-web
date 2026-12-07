@@ -62,6 +62,19 @@ export function middleware(req: NextRequest) {
     );
   }
 
+  // ── サイト整理④-3: 記事「ペットホテル比較」を「犬のホテルを探している方へ」へ1段301（2026-12-07）──
+  // 中身の移し替えは 2026-12-01 済み（fc983d1）。④-1 と同じ形・同じ位置。
+  // 記事一覧・sitemap からは cms.ts の MERGED_ARTICLE_SLUGS で外している（戻すときはこのコミットを revert）。
+  if (
+    pathname === "/news/hakone-pet-hotel-comparison" ||
+    pathname === "/news/hakone-pet-hotel-comparison/"
+  ) {
+    return NextResponse.redirect(
+      `${req.nextUrl.origin}/news/hakone-dog-hotel-guide`,
+      301
+    );
+  }
+
   // ── 特商法表記の移設: /fragrance/legal を /tokushoho へ1段301（2026-12-04 CEO 決定・URL に fragrance を入れない）──
   // ④-1 と同じ形・同じ位置（末尾スラッシュ正規化の308より前＝2段にしない）。
   if (pathname === "/fragrance/legal" || pathname === "/fragrance/legal/") {
