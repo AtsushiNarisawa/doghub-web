@@ -45,6 +45,8 @@ const hotels: HotelEntry[] = [
   // 2026-12-03 掲載了承（オリックス・ホテルマネジメント 谷本様・本部広報確認済み）。専用の予約ページは作らない
   { name: "箱根・芦ノ湖 はなをり", group: "pet-ng", area: "湖尻", drive: "車で約10分", lead: "芦ノ湖のほとりの温泉旅館", slug: "hakone-hanaori-dog-guide", image: "/images/hanaori-terrace.jpg" },
   { name: "箱根・強羅 佳ら久", group: "pet-ng", area: "強羅", drive: "車で約12分", lead: "山と海を見わたす強羅の温泉旅館", slug: "hakone-gora-karaku-dog-guide", image: "/images/karaku-terrace.jpg" },
+  // 2026-12-08 記事公開（プリンス 楊様が確認）。客室・レストランは補助犬を除き不可（公式 FAQ・楊様の校正）
+  { name: "ザ・プリンス 箱根芦ノ湖", group: "pet-ng", area: "元箱根", drive: "車で約20分", lead: "芦ノ湖のほとりの森に建つホテル", slug: "hakone-the-prince-ashinoko-dog-guide", image: "/images/the-prince-hakone-interior.jpg" },
   // 2026-12-04 記事公開（プリンス 楊様が確認）。犬と泊まれない＝湯の花はじゃらん「よくあるお問合せ」で宿の回答「ペットを連れての宿泊は出来ません」、龍宮殿は公式の「ペットと一緒に泊まれるホテル」一覧（/pet/）に無い＋先方から口頭で不可（CEO）
   { name: "箱根湯の花プリンスホテル", group: "pet-ng", area: "湯の花沢", drive: "車で約26分", lead: "標高935mの森の中の温泉ホテル", slug: "hakone-yunohana-prince-dog-guide", image: "/images/yunohana-prince-exterior.jpg" },
   { name: "芦ノ湖畔 蛸川温泉 龍宮殿", group: "pet-ng", area: "元箱根", drive: "車で約20分", lead: "芦ノ湖のほとりの和風の宿と日帰り温泉", slug: "hakone-ryuguden-dog-guide", image: "/images/ryuguden-exterior.jpg" },

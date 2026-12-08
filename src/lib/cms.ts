@@ -173,6 +173,12 @@ type ArticleImage = { keyword: string; images: string[]; caption?: string; alt?:
 const THE_SCENE_CREDIT = "写真：THE SCENE hakone yumoto";
 const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
   // きたの風茶寮（12-01 予約担当 佐藤様より了承・ラウンジは先方提供の写真）。竹林の露天風呂はサムネ＝記事トップ。原稿＝marketing/drafts/kitanokaze-saryou_article_2026-12-01.md
+  // ザ・プリンス 箱根芦ノ湖（12-08 プリンス 楊様の校正を反映して公開）。1枚目はサムネ＝記事トップ。原稿＝marketing/drafts/the-prince-hakone_article_2026-12-08.md
+  "hakone-the-prince-ashinoko-dog-guide": [
+    { keyword: "宿泊のお預かりは1泊¥7,700（1頭あたり", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原の木のお部屋" },
+    { keyword: "ホテルから箱根園ゴルフ場までは、公式の案内で", images: ["/images/hakoneen-golf-course.jpg"], caption: "写真：箱根園ゴルフ場", alt: "箱根園ゴルフ場のコース" },
+    { keyword: "寄り道というより、通り道の一か所に立ち寄る感覚", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
   // プリンス4施設（12-03〜04 プリンス 楊様が確認・12-04 CEO「全部すぐ公開・契約書が先と言われたらすぐ止める」）。1枚目はサムネ＝記事トップ。原稿＝marketing/drafts/<ryuguden|hakoneen-golf|yunohana-prince|yunohana-golf>_article_2026-12-04.md
   "hakone-ryuguden-dog-guide": [
     { keyword: "営業は、平日が朝9時から、土休日が朝8時から", images: ["/images/ryuguden-onsen.jpg"], caption: "写真：龍宮殿" },
@@ -305,7 +311,9 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "ゴールデンコース", images: [WM.komagatakeRopeway.url, WM.pirateShip.url] },
   ],
   "hakone-en-dog-guide": [
-    { keyword: "箱根園水族館", images: [WM.hakoneEn.url, WM.ashinokoFuji.url] },
+    // 写真4枚はプリンス 楊様の提供（12-08 校正）。トップの写真は CMS F列＝/images/hakone-en-komagatake-deck.jpg
+    { keyword: "箱根園水族館", images: ["/images/hakone-en-aquarium-main.jpg", "/images/hakone-en-aquarium-sub.jpg"], caption: "写真提供：箱根園水族館" },
+    { keyword: "駒ヶ岳ロープウェーの犬連れルール", images: ["/images/hakone-en-ropeway.jpg"], caption: "写真提供：箱根 駒ヶ岳ロープウェー", alt: "箱根 駒ヶ岳ロープウェーと富士山" },
   ],
   "hakone-gora-park-dog-guide": [
     { keyword: "強羅エリア", images: [WM.goraParkRose.url, WM.goraPark.url] },

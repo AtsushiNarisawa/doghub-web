@@ -91,6 +91,7 @@ export function middleware(req: NextRequest) {
     "/draft/hakoneen-golf": "/news/hakone-hakoneen-golf-dog-guide",
     "/draft/yunohana-prince": "/news/hakone-yunohana-prince-dog-guide",
     "/draft/yunohana-golf": "/news/hakone-yunohana-golf-dog-guide",
+    "/draft/the-prince-hakone": "/news/hakone-the-prince-ashinoko-dog-guide",
   };
   const draftTarget = publishedDrafts[pathname.replace(/\/$/, "")];
   if (draftTarget) {

@@ -230,6 +230,12 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // ザ・プリンス 箱根芦ノ湖（12-08 公開・楊様の校正反映済み）
+  "hakone-the-prince-ashinoko-dog-guide": {
+    subtext: "ホテルから車で約20分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/partner/the-prince-hakone",
+    btnLabel: "ザ・プリンス 箱根芦ノ湖のお客様へのご案内とご予約",
+  },
   // プリンス4施設（12-04 公開）。ボタンは施設ごとの専用ページ（/partner/<slug>・検索に出さない）へ＝確認用ページと同じ
   "hakone-ryuguden-dog-guide": {
     subtext: "龍宮殿から車で約20分。半日のお預かりは¥3,300、宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
@@ -271,6 +277,8 @@ const HERO_CREDITS: Record<string, string> = {
   "hakone-gora-karaku-dog-guide": "写真：箱根・強羅 佳ら久",
   "hakone-ryuguden-dog-guide": "写真提供：絶景日帰り温泉 龍宮殿本館",
   "hakone-hakoneen-golf-dog-guide": "写真：箱根園ゴルフ場",
+  "hakone-en-dog-guide": "写真提供：箱根園",
+  "hakone-the-prince-ashinoko-dog-guide": "写真：ザ・プリンス 箱根芦ノ湖",
   "hakone-yunohana-prince-dog-guide": "写真提供：箱根湯の花プリンスホテル",
   "hakone-yunohana-golf-dog-guide": "写真：箱根湯の花ゴルフ場",
   "hakone-the-scene-yumoto-dog-guide": "写真：THE SCENE hakone yumoto",
