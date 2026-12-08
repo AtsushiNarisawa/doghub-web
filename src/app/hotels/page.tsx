@@ -41,6 +41,8 @@ type HotelEntry = {
 const hotels: HotelEntry[] = [
   { name: "箱根仙石原プリンスホテル", group: "pet-ng", area: "仙石原", drive: "車で約5分", lead: "大箱根カントリークラブに隣り合うホテル", slug: "hakone-sengokuhara-prince-dog-guide", image: "/images/prince-hakone-sengokuhara-exterior.jpg" },
   { name: "きたの風茶寮", group: "pet-ng", area: "仙石原", drive: "車で約1分", lead: "全10室の和のオーベルジュ", slug: "hakone-kitanokaze-saryou-dog-guide", image: "/images/kitanokaze-bath.jpg" },
+  // 2026-12-08 記事公開（金乃竹 広報 渡邉様が確認・料理の写真は先方提供）。犬は利用規則で不可（補助犬を除く）
+  { name: "金乃竹 仙石原", group: "pet-ng", area: "仙石原", drive: "車で約2分", lead: "竹林の中の全9室の温泉宿", slug: "hakone-kinnotake-sengokuhara-dog-guide", image: "/images/kinnotake-sengokuhara-room.jpg" },
   { name: "エクシブ箱根離宮", group: "pet-ng", area: "宮ノ下", drive: "車で約13分", lead: "宮ノ下の会員制リゾートホテル", slug: "hakone-miyanoshita-xiv-dog-guide", image: "/images/xiv-hakone-rikyu-exterior.jpg" },
   // 2026-12-03 掲載了承（オリックス・ホテルマネジメント 谷本様・本部広報確認済み）。専用の予約ページは作らない
   { name: "箱根・芦ノ湖 はなをり", group: "pet-ng", area: "湖尻", drive: "車で約10分", lead: "芦ノ湖のほとりの温泉旅館", slug: "hakone-hanaori-dog-guide", image: "/images/hanaori-terrace.jpg" },

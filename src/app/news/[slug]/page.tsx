@@ -230,6 +230,12 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // 金乃竹 仙石原（12-08 広報 渡邉様より了承）。専用の予約ページは作っていない
+  "hakone-kinnotake-sengokuhara-dog-guide": {
+    subtext: "金乃竹 仙石原から車で約2分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
   // ザ・プリンス 箱根芦ノ湖（12-08 公開・楊様の校正反映済み）
   "hakone-the-prince-ashinoko-dog-guide": {
     subtext: "ホテルから車で約20分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
@@ -272,6 +278,7 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
 // 記事トップの写真（CMS F列）が宿の公式サイトなどからお借りしたものなら、出典を写真の右下に出す
 const HERO_CREDITS: Record<string, string> = {
   "hakone-kitanokaze-saryou-dog-guide": "写真：きたの風茶寮",
+  "hakone-kinnotake-sengokuhara-dog-guide": "写真：金乃竹 仙石原",
   "hakone-retreat-dog-guide": "写真：箱根リトリート före & villa 1/f",
   "hakone-hanaori-dog-guide": "写真：箱根・芦ノ湖 はなをり",
   "hakone-gora-karaku-dog-guide": "写真：箱根・強羅 佳ら久",

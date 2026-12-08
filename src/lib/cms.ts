@@ -224,6 +224,13 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "1泊2日の流れ", images: ["/images/hakone-retreat-breakfast.jpg"], caption: "写真：箱根リトリート före & villa 1/f", alt: "箱根リトリートの朝食" },
     { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
   ],
+  // 金乃竹 仙石原（12-08 広報 渡邉様より了承・料理の写真は先方提供）。1枚目（客室）はサムネ＝記事トップ。原稿＝marketing/drafts/kinnotake-sengokuhara_article_2026-12-08.md
+  "hakone-kinnotake-sengokuhara-dog-guide": [
+    { keyword: "「竹取物語」をコンセプトにした大人の隠れ宿", images: ["/images/kinnotake-sengokuhara-dinner.jpg"], caption: "写真：金乃竹 仙石原", alt: "金乃竹 仙石原の夕食" },
+    { keyword: "水盤の灯りを眺めるバーで一杯", images: ["/images/kinnotake-sengokuhara-bar.jpg"], caption: "写真：金乃竹 仙石原", alt: "金乃竹 仙石原の Bar Bamboo" },
+    { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお部屋" },
+    { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
   "hakone-kitanokaze-saryou-dog-guide": [
     { keyword: "全席個室のお食事処でいただきます", images: ["/images/kitanokaze-meal.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮の懐石料理" },
     { keyword: "庭の緑を望むラウンジで一息", images: ["/images/kitanokaze-lounge.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮のラウンジ" },
