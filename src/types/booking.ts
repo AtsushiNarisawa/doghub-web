@@ -316,6 +316,7 @@ export const DESTINATION_SUGGESTIONS = [
 export const STAY_DESTINATIONS = [
   // 仙石原・強羅エリア
   "仙石原プリンスホテル",
+  "ホテルグリーンプラザ箱根",
   "エクシブ箱根離宮",
   "箱根リトリート före & villa 1/f",
   "強羅花壇",
