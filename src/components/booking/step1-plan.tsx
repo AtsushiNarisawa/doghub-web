@@ -646,8 +646,10 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   <p className="font-medium text-[15px]">{plan.name}</p>
                   <p className="text-[14px] text-[#6B5B4E] mt-1">{plan.description}</p>
                   <p className="text-[14px] text-[#B87942] mt-1">
-                    {`お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
-                    {plan.id === "4h" ? "（4時間）" : plan.id === "8h" ? "（8時間）" : ""}
+                    {/* 日帰りは「預けられる時刻の幅」と「預かる長さ」を分けて書く（「9:00〜13:00（4時間）」は午前だけに読める） */}
+                    {plan.maxHours
+                      ? `${plan.checkinRange.start.replace(/^0/, "")}〜${plan.checkinRange.end.replace(/^0/, "")}の間にお預け・そこから${plan.maxHours}時間`
+                      : `お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
                     {plan.checkoutInfo ? `／${plan.checkoutInfo}` : ""}
                   </p>
                 </div>
