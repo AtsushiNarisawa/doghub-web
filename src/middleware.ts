@@ -81,6 +81,12 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(`${req.nextUrl.origin}/news/hakone-dog-trip-guide`, 301);
   }
 
+  // ── サイト整理④-5: /guide/sengokuhara を記事「お散歩ガイド」へ1段301（2026-12-09）──
+  // 中身の移し替えは同日済み（3830250）。④-1 と同じ形・同じ位置（戻すときはこのコミットを revert）。
+  if (pathname === "/guide/sengokuhara" || pathname === "/guide/sengokuhara/") {
+    return NextResponse.redirect(`${req.nextUrl.origin}/news/spring-walk-guide`, 301);
+  }
+
   // ── 特商法表記の移設: /fragrance/legal を /tokushoho へ1段301（2026-12-04 CEO 決定・URL に fragrance を入れない）──
   // ④-1 と同じ形・同じ位置（末尾スラッシュ正規化の308より前＝2段にしない）。
   if (pathname === "/fragrance/legal" || pathname === "/fragrance/legal/") {
