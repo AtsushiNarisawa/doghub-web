@@ -75,6 +75,12 @@ export function middleware(req: NextRequest) {
     );
   }
 
+  // ── サイト整理④-4: /hakone を記事「犬連れ旅行ガイド」へ1段301（2026-12-09）──
+  // 中身の移し替えは同日済み（a4ba1c8）。④-1 と同じ形・同じ位置（戻すときはこのコミットを revert）。
+  if (pathname === "/hakone" || pathname === "/hakone/") {
+    return NextResponse.redirect(`${req.nextUrl.origin}/news/hakone-dog-trip-guide`, 301);
+  }
+
   // ── 特商法表記の移設: /fragrance/legal を /tokushoho へ1段301（2026-12-04 CEO 決定・URL に fragrance を入れない）──
   // ④-1 と同じ形・同じ位置（末尾スラッシュ正規化の308より前＝2段にしない）。
   if (pathname === "/fragrance/legal" || pathname === "/fragrance/legal/") {

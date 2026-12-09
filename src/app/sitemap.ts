@@ -38,7 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/stay`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/booking`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/cafe`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/hakone`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
 
     // シーン別ページ（priority 0.8）
     { url: `${baseUrl}/golf`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
