@@ -446,9 +446,9 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
     { label: "お迎え後にカフェ", href: "/cafe", description: "おむすび＆スープで一休み（土日祝）" },
   ],
   "spring-walk-guide": [
-    { label: "カフェで休憩", href: "/cafe", description: "お散歩後におむすび＆スープ" },
+    { label: "カフェで休憩", href: "/cafe", description: "お散歩後におむすび＆スープ（土日祝）" },
     { label: "お散歩のあと美術館へ", href: "/4h", description: "その間だけお預かり。半日¥3,300" },
-    { label: "ドッグランで遊ぶ", href: "/dogrun", description: "お散歩のあとに自由に走り回れる" },
+    { label: "ドッグランで遊ぶ", href: "/dogrun", description: "土日祝にカフェをご利用の方" },
   ],
   "pet-hotel-first-time-tips": [
     { label: "ご利用ガイド", href: "/guide", description: "初めての方向けのご案内" },
