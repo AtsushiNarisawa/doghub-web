@@ -54,6 +54,8 @@ const hotels: HotelEntry[] = [
   { name: "芦ノ湖畔 蛸川温泉 龍宮殿", group: "pet-ng", area: "元箱根", drive: "車で約20分", lead: "芦ノ湖のほとりの和風の宿と日帰り温泉", slug: "hakone-ryuguden-dog-guide", image: "/images/ryuguden-exterior.jpg" },
   // 2026-12-02 掲載了承（総支配人 岸原様・本社マーケティングチーム確認済み）。犬と泊まれるのは villa 1/f 14号棟「いぶき」の1室だけ
   { name: "箱根リトリート före & villa 1/f", group: "pet-partial", area: "仙石原", drive: "車で約4分", lead: "森の中のホテル棟と温泉付きの離れ", slug: "hakone-retreat-dog-guide", image: "/images/hakone-retreat-dogvilla.jpg" },
+  // 2026-12-11 記事公開（瀧澤様が了承）。愛犬同伴専用客室は2室だけ（小型犬）
+  { name: "川涌の湯 マウントビュー箱根", group: "pet-partial", area: "仙石原", drive: "車で約1分", lead: "乳白色の硫黄泉の温泉宿", slug: "hakone-mountview-dog-guide", image: "/images/mountview-hakone-onsen.jpg" },
   { name: "レジーナリゾート箱根仙石原", group: "pet-ok", area: "仙石原", drive: "車で約2分", lead: "愛犬と泊まれるリゾートホテル", slug: "hakone-regina-resort-dog-guide", image: "/images/regina-sengokuhara-exterior.jpg" },
   { name: "リトナ箱根", group: "pet-ok", area: "仙石原", drive: "車で約10分", lead: "愛犬と泊まれるホテル", slug: "hakone-retona-dog-guide", image: "/images/retona-hakone-exterior.jpg" },
   // 2026-11-25 掲載許可（販売促進マネージャー 大槻様）。12/1 グランドオープン

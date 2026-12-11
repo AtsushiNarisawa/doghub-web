@@ -212,6 +212,12 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     href: "/booking?plan=stay&dest=kitanokaze-saryou",
     btnLabel: "宿泊のお預かりを予約する",
   },
+  // 川涌の湯 マウントビュー箱根（12-11 瀧澤様より了承）。一部のお部屋だけ犬と泊まれる宿＝宿泊のお預かり。専用の予約ページは作っていない
+  "hakone-mountview-dog-guide": {
+    subtext: "マウントビュー箱根から車で約1分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
+    href: "/booking?plan=stay",
+    btnLabel: "宿泊のお預かりを予約する",
+  },
   // 箱根リトリート före & villa 1/f（12-02 了承）。一部のお部屋だけ犬と泊まれる宿＝宿泊のお預かり。専用ページ /partner/hakone-retreat へはサイト内からリンクしない。
   "hakone-retreat-dog-guide": {
     subtext: "箱根リトリートから車で約4分。宿泊のお預かりは1泊¥7,700（1頭あたり・税込）です。",
@@ -279,6 +285,7 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
 const HERO_CREDITS: Record<string, string> = {
   "hakone-kitanokaze-saryou-dog-guide": "写真：きたの風茶寮",
   "hakone-kinnotake-sengokuhara-dog-guide": "写真：金乃竹 仙石原",
+  "hakone-mountview-dog-guide": "写真：川涌（かわら）の湯 マウントビュー箱根",
   "hakone-retreat-dog-guide": "写真：箱根リトリート före & villa 1/f",
   "hakone-hanaori-dog-guide": "写真：箱根・芦ノ湖 はなをり",
   "hakone-gora-karaku-dog-guide": "写真：箱根・強羅 佳ら久",

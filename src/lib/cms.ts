@@ -231,6 +231,13 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "木で仕切った完全個室のお部屋です", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお部屋" },
     { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
   ],
+  // 川涌の湯 マウントビュー箱根（12-11 瀧澤様より了承・写真は犬部屋専用サイトのものを使わせていただいている）。1枚目（露天風呂）はサムネ＝記事トップ。原稿＝marketing/drafts/mountview-hakone_article_2026-12-11.md
+  "hakone-mountview-dog-guide": [
+    { keyword: "お湯は、大涌谷の地中深くから届く、乳白色の硫", images: ["/images/mountview-hakone-meal.jpg"], caption: "写真：川涌（かわら）の湯 マウントビュー箱根", alt: "マウントビュー箱根の会席料理" },
+    { keyword: "愛犬と泊まれるお部屋のこと", images: ["/images/mountview-hakone-dogroom.jpg"], caption: "写真：川涌（かわら）の湯 マウントビュー箱根（愛犬同伴専用客室）", alt: "マウントビュー箱根の愛犬同伴専用客室" },
+    { keyword: "当店の愛犬のお部屋は、鉄格子のケージではなく", images: ["/images/doghub-hotel-room-full-01.jpg"], alt: "DogHub箱根仙石原のお部屋" },
+    { keyword: "ご予約のこと", images: ["/images/doghub-exterior-flowers-01.jpg"], alt: "DogHub箱根仙石原の外観" },
+  ],
   "hakone-kitanokaze-saryou-dog-guide": [
     { keyword: "全席個室のお食事処でいただきます", images: ["/images/kitanokaze-meal.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮の懐石料理" },
     { keyword: "庭の緑を望むラウンジで一息", images: ["/images/kitanokaze-lounge.jpg"], caption: "写真：きたの風茶寮", alt: "きたの風茶寮のラウンジ" },
