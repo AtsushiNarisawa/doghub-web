@@ -144,14 +144,14 @@ export default function YumotoPage() {
             <h2 className="text-[#3C200F] mb-8" style={{ fontSize: "26px", fontWeight: 400 }}>夜も、スタッフがいます</h2>
             <div className="grid md:grid-cols-2 gap-8 items-start">
               <div>
-                <Image src="/images/img-035.png" alt="DogHub箱根仙石原 1頭ずつの個室" className="w-full h-60 object-cover" width={700} height={400} />
+                <Image src="/images/img-035.png" alt="DogHub箱根仙石原 個室のお部屋" className="w-full h-60 object-cover" width={700} height={400} />
               </div>
               <div>
                 <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
                   お預かり中の夜は、宿直のスタッフが建物に泊まっています。寝る前には見回りとトイレ。夜のあいだもカメラで様子を見ています。
                 </p>
                 <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-                  お部屋は1頭ずつの個室です。日中はドッグランで体を動かせるので、夜は落ち着いて休む子が多いですよ。
+                  お部屋は個室です。日中はドッグランで体を動かせるので、夜は落ち着いて休む子が多いですよ。
                 </p>
                 <p className="text-[#8F7B65]" style={{ fontSize: "14px", fontWeight: 400 }}>
                   お電話の受付は 9:00〜17:00（水・木は定休）です。

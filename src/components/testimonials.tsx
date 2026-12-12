@@ -57,8 +57,8 @@ export function Testimonials() {
             <p className="mt-1 text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>スタッフ常駐</p>
           </div>
           <div>
-            <p className="text-[#3C200F]" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 400 }}>唯一</p>
-            <p className="mt-1 text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>箱根町のドッグホテル</p>
+            <p className="text-[#3C200F]" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 400 }}><span style={{ fontSize: "16px" }}>最大</span>19<span style={{ fontSize: "16px" }}>室</span></p>
+            <p className="mt-1 text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>個室のお部屋</p>
           </div>
         </div>
 
