@@ -517,8 +517,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
         (!form.checkout_extension || form.checkout_extension_until) &&
         !(form.checkout_extension && coExtensionBlockReason) &&
         (!ciAddonSelected || form.checkin_addon_from) &&
-        !(form.checkout_addon && coAddonBlockReason) &&
-        (!needsCheckoutTime || !!form.checkout_time)
+        !(form.checkout_addon && coAddonBlockReason)
+      // お迎えの予定時刻は任意（2026-12-12 CEO・宿泊の完了率が下がったため必須を外した）
       : true);
 
   // 「次へ」が押せないとき、何をすれば進めるかを具体的に伝える。
@@ -542,7 +542,6 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
       need.push("延長のお迎え時間");
     if (form.plan === "stay" && ciAddonSelected && !form.checkin_addon_from)
       need.push("チェックイン前の1日お預かりの開始時刻");
-    if (needsCheckoutTime && !form.checkout_time) need.push("お迎えの予定時刻");
     if (form.plan === "stay" && form.checkout_extension && coExtensionBlockReason)
       return checkoutExtensionCustomerMessage(coExtensionBlockReason, form.checkout_date);
     if (form.plan === "stay" && form.checkout_addon && coAddonBlockReason)
@@ -748,8 +747,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   }}
                   className={`py-3 rounded-lg text-sm font-medium transition-all ${
                     form.checkin_time === time
-                      ? "bg-[#B87942] text-white"
-                      : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                      ? "bg-[#B87942] text-white border border-[#B87942]"
+                      : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                   }`}
                 >
                   {time}
@@ -858,8 +857,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                       onClick={() => onChange({ ...form, checkin_extension_from: time })}
                       className={`py-3 rounded-lg text-sm font-medium transition-all ${
                         form.checkin_extension_from === time
-                          ? "bg-[#B87942] text-white"
-                          : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                          ? "bg-[#B87942] text-white border border-[#B87942]"
+                          : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                       }`}
                     >
                       {time}
@@ -912,8 +911,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                         onClick={() => onChange({ ...form, checkin_addon_from: time })}
                         className={`py-3 rounded-lg text-sm font-medium transition-all ${
                           form.checkin_addon_from === time
-                            ? "bg-[#B87942] text-white"
-                            : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                            ? "bg-[#B87942] text-white border border-[#B87942]"
+                            : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                         }`}
                       >
                         {time}
@@ -980,8 +979,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                     onClick={() => onChange({ ...form, checkout_extension_until: time })}
                     className={`py-3 rounded-lg text-sm font-medium transition-all ${
                       form.checkout_extension_until === time
-                        ? "bg-[#B87942] text-white"
-                        : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                        ? "bg-[#B87942] text-white border border-[#B87942]"
+                        : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                     }`}
                   >
                     {time}
@@ -1054,9 +1053,9 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
           スタッフの「時間帯ごとのお部屋」図で、朝のお迎えが何時に重なるかを見るためのもの（料金には関係しない） */}
       {needsCheckoutTime && (
         <div>
-          <h2 className="text-lg font-medium mb-2">お迎えの予定時刻（目安）</h2>
+          <h2 className="text-lg font-medium mb-2">お迎えの予定時刻（目安・任意）</h2>
           <p className="text-[14px] text-[#6B5B4E] mb-2">
-            9:00〜11:00の間でお選びください。<span className="text-[#B87942]">この時間の中なら、前後しても料金は変わりません</span>
+            お迎えは9:00〜11:00です。お決まりでしたらお選びください（未定のままで大丈夫です）。<span className="text-[#B87942]">この時間の中なら、前後しても料金は変わりません</span>
           </p>
           <div className="grid grid-cols-4 gap-2">
             {CHECKOUT_TIME_OPTIONS.map((time) => (
@@ -1069,8 +1068,8 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                 }}
                 className={`py-3 rounded-lg text-sm font-medium transition-all ${
                   form.checkout_time === time
-                    ? "bg-[#B87942] text-white"
-                    : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                    ? "bg-[#B87942] text-white border border-[#B87942]"
+                    : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                 }`}
               >
                 {time}

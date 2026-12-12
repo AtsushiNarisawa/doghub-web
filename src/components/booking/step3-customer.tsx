@@ -349,8 +349,8 @@ export function Step3Customer({ form, onChange, onNext, onBack }: Props) {
                 }
                 className={`py-2.5 px-3 rounded-lg text-[14px] transition-all text-left ${
                   (src === REFERRAL_OTHER ? isReferralOther : form.referral_source === src)
-                    ? "bg-[#B87942] text-white"
-                    : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                    ? "bg-[#B87942] text-white border border-[#B87942]"
+                    : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
                 }`}
               >
                 {src}

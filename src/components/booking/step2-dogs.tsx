@@ -250,8 +250,8 @@ function DogForm({
               onClick={() => onUpdate({ ...dog, sex: "male" })}
               className={`py-3 rounded-lg text-sm font-medium transition-all ${
                 dog.sex === "male"
-                  ? "bg-[#B87942] text-white"
-                  : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                  ? "bg-[#B87942] text-white border border-[#B87942]"
+                  : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
               }`}
             >
               オス
@@ -261,8 +261,8 @@ function DogForm({
               onClick={() => onUpdate({ ...dog, sex: "female" })}
               className={`py-3 rounded-lg text-sm font-medium transition-all ${
                 dog.sex === "female"
-                  ? "bg-[#B87942] text-white"
-                  : "bg-[#F8F5F0] text-[#3C200F] active:bg-[#E5DDD8]"
+                  ? "bg-[#B87942] text-white border border-[#B87942]"
+                  : "bg-white text-[#3C200F] border border-[#D9CFC6] active:bg-[#E5DDD8]"
               }`}
             >
               メス
