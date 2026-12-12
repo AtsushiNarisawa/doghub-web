@@ -28,12 +28,14 @@ const day = plan("8h");
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
 // 行き先ごとのページ（独立した受け皿）。並びは実際の行き先の多さ（12-12 予約データ：美術館 約60・ユネッサン 約45・ゴルフ 約33）＋温泉
-type Scene = { href: string; name: string; lead: string; fit: string; drive: string; image: string };
+// 写真＝各施設から許諾をもらっている代表的なもの（12-13 CEO）。許諾のある写真が無い行き先（美術館・ユネッサン）は今のページの写真のまま＝CEO 判断待ち。
+//   箱根園ゴルフ場・龍宮殿＝プリンス（楊様が記事と写真を確認・12-04/12-08）。
+type Scene = { href: string; name: string; lead: string; fit: string; drive: string; image: string; credit?: string };
 const scenes: Scene[] = [
   { href: "/museum", name: "美術館をめぐる", lead: "ポーラ・ガラスの森・彫刻の森など", fit: "半日がめやす", drive: "ポーラ美術館まで車で約4分", image: "/images/img-055.jpg" },
   { href: "/yunessun", name: "ユネッサンで遊ぶ", lead: "箱根小涌園ユネッサン", fit: "1日がめやす", drive: "車で約15分", image: "/images/img-050.jpg" },
-  { href: "/golf", name: "ゴルフをする", lead: "仙石原のゴルフ場から御殿場まで", fit: "1日がめやす", drive: "大箱根CCまで車で約5分", image: "/images/img-007.jpg" },
-  { href: "/onsen", name: "日帰り温泉に入る", lead: "仙石原・強羅・小涌谷の日帰り温泉", fit: "半日がめやす", drive: "近い温泉は車で約3分", image: "/images/img-019.jpg" },
+  { href: "/golf", name: "ゴルフをする", lead: "仙石原のゴルフ場から御殿場まで", fit: "1日がめやす", drive: "大箱根CCまで車で約5分", image: "/images/hakoneen-golf-course.jpg", credit: "写真：箱根園ゴルフ場" },
+  { href: "/onsen", name: "日帰り温泉に入る", lead: "仙石原・強羅・小涌谷の日帰り温泉", fit: "半日がめやす", drive: "近い温泉は車で約3分", image: "/images/ryuguden-onsen.jpg", credit: "写真：龍宮殿（日帰り温泉）" },
 ];
 
 // ページのない行き先は観光の記事へ（犬の可否は記事に書いてある＝ここでは書かない）
@@ -100,8 +102,9 @@ export default function DaycareDraftPage() {
             <div className="grid grid-cols-2 gap-3 md:gap-4 mb-10">
               {scenes.map((s) => (
                 <Link key={s.href} href={s.href} data-cta-id={`daycare_scene_${s.href.slice(1)}`} className="group block bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
-                  <div className="overflow-hidden bg-[#EFE9E3] aspect-[4/3]">
-                    <Image src={s.image} alt={s.name} width={480} height={360} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 420px" />
+                  <div className="relative overflow-hidden bg-[#EFE9E3] aspect-[4/3]">
+                    <Image src={s.image} alt={s.credit ? s.credit.replace("写真：", "") : s.name} width={480} height={360} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 420px" />
+                    {s.credit && <span className="absolute bottom-0 right-0 bg-black/45 text-white px-1.5 py-0.5" style={{ fontSize: "10px" }}>{s.credit}</span>}
                   </div>
                   <div className="p-3 md:p-4">
                     <p className="text-[#3C200F]" style={{ fontSize: "16px", lineHeight: 1.5 }}>{s.name} →</p>
