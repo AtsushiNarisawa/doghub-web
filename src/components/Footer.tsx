@@ -77,6 +77,7 @@ export function Footer() {
               <div>
                 <p className="text-[#3C200F] mb-3" style={{ fontSize: "14px", fontWeight: 400 }}>シーン別ガイド</p>
                 <nav className="flex flex-col gap-2">
+                  <Link href="/sightseeing" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "13px" }}>箱根観光の間に預ける</Link>
                   <Link href="/hotels" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "13px" }}>箱根の宿 × 愛犬の預け方</Link>
                   <Link href="/golf" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "13px" }}>ゴルフ × ペットホテル</Link>
                   <Link href="/yunessun" className="text-[#8F7B65] hover:text-[#3C200F] transition-colors" style={{ fontSize: "13px" }}>ユネッサン × ペット預かり</Link>

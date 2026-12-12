@@ -21,6 +21,9 @@ const hotelNavItems = [
     label: "シーン別ガイド",
     href: "/#scenes",
     children: [
+      // 12-13 S105：2本柱の親ページを先頭に並べる（日帰り＝/sightseeing・宿泊＝/hotels）。CEO「メニューからは行けるようにしても良い」
+      // ほかの並べ直し（2本柱で見出しを分ける）は 1/12 の順位の見張り明けに
+      { label: "箱根観光の間に預ける", href: "/sightseeing" },
       { label: "箱根の宿 × 愛犬の預け方", href: "/hotels" },
       { label: "高級旅館 × ペットホテル", href: "/ryokan" },
       { label: "ペット可の宿 × 日中預かり", href: "/pethotel" },
