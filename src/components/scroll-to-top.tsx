@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
@@ -11,7 +13,8 @@ export function ScrollToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) return null;
+  // 予約の画面では出さない：スマホで右下の「次へ」「予約を送信する」の右端に重なって押し間違える（2026-12-12）
+  if (!visible || pathname?.startsWith("/booking")) return null;
 
   return (
     <button
