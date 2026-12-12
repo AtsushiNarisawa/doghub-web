@@ -24,7 +24,7 @@ const scenes = [
   {
     href: "/golf",
     title: "ゴルフ × お預かり",
-    desc: "早朝7時からお預かり。大箱根CC提携",
+    desc: "早朝7時からお預かり。大箱根CCまで車で約5分",
   },
   {
     href: "/pethotel",
