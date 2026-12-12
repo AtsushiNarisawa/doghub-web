@@ -104,6 +104,8 @@ export function middleware(req: NextRequest) {
     "/draft/yunohana-prince": "/news/hakone-yunohana-prince-dog-guide",
     "/draft/yunohana-golf": "/news/hakone-yunohana-golf-dog-guide",
     "/draft/the-prince-hakone": "/news/hakone-the-prince-ashinoko-dog-guide",
+    // 12-13 S105 /hotels の見本＝本番の /hotels に反映済み
+    "/draft/hotels": "/hotels",
     "/draft/kinnotake-sengokuhara": "/news/hakone-kinnotake-sengokuhara-dog-guide",
     "/draft/mountview-hakone": "/news/hakone-mountview-dog-guide",
   };
