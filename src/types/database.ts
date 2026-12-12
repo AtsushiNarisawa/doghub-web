@@ -88,6 +88,8 @@ export type Database = {
           destination: string | null;
           early_morning: boolean;
           referral_source: string | null;
+          /** 予約の前30日以内の流入元（utm 等・2026-12-12〜） */
+          attribution: Record<string, string> | null;
           notes: string | null;
           admin_notes: string | null;
           /** 宿泊のチェックアウト後に付けた半日・1日。CO日の day_booked に頭数分を数える */
@@ -114,6 +116,7 @@ export type Database = {
           destination?: string | null;
           early_morning?: boolean;
           referral_source?: string | null;
+          attribution?: Record<string, string> | null;
           notes?: string | null;
           admin_notes?: string | null;
           checkout_addon_plan?: "4h" | "8h" | null;

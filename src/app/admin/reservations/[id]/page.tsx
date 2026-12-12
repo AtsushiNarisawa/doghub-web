@@ -22,6 +22,7 @@ import {
 import { DestinationPicker } from "@/components/admin/destination-picker";
 import { EmailStatusBadge } from "@/components/admin/email-status-badge";
 import { MemoriesSection } from "@/components/admin/memories-section";
+import { formatAttribution, type Attribution } from "@/lib/attribution";
 
 interface Reservation {
   id: string;
@@ -42,6 +43,7 @@ interface Reservation {
   extra_hours_fee: number;
   walk_option: boolean;
   referral_source: string | null;
+  attribution: Attribution | null;
   notes: string | null;
   admin_notes: string | null;
   destination: string | null;
@@ -1280,6 +1282,9 @@ export default function ReservationDetailPage() {
           )}
           {customer.address && <p className="text-gray-500">〒{customer.postal_code} {customer.address}</p>}
           <p className="text-gray-400 text-xs">予約元: {res.source}{res.referral_source ? ` / ${res.referral_source}` : ""}</p>
+          {formatAttribution(res.attribution) && (
+            <p className="text-gray-400 text-xs">流入元: {formatAttribution(res.attribution)}</p>
+          )}
 
           {pastVisits.length > 0 && (
             <div className="pt-2 border-t border-gray-100">

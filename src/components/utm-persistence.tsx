@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { recordAttributionTouch } from "@/lib/attribution";
 
 const UTM_KEYS = [
   "utm_source",
@@ -25,6 +26,9 @@ export function UtmPersistence() {
 
     const currentParams = new URLSearchParams(searchParams?.toString() || "");
     const hasUtmInUrl = UTM_KEYS.some((k) => currentParams.has(k));
+
+    // 予約の流入元を30日覚える（予約と一緒に保存して「広告からの予約数」を数える・2026-12-12）
+    recordAttributionTouch(pathname, currentParams);
 
     // URL に UTM があれば sessionStorage に保存して終了
     if (hasUtmInUrl) {

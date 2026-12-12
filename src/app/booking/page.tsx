@@ -15,6 +15,7 @@ import { LineLinkForm } from "@/components/line-link-form";
 import { calculateBookingTotal } from "@/lib/pricing";
 import { isLateBooking } from "@/lib/booking-rules";
 import { getPartner, PARTNER_STORAGE_KEY } from "@/lib/partners";
+import { readAttribution } from "@/lib/attribution";
 
 const LIFF_ID = process.env.NEXT_PUBLIC_LIFF_ID || "";
 
@@ -168,7 +169,8 @@ export default function BookingPage() {
       const res = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        // 流入元（広告の目印）を一緒に送る＝広告からの予約数を数える（2026-12-12）
+        body: JSON.stringify({ ...form, attribution: readAttribution() }),
       });
       if (res.ok) {
         const data = await res.json();

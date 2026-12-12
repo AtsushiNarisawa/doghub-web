@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "crypto";
 import type { BookingFormData } from "@/types/booking";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { findCheckoutAddon, findCheckinAddon, normalizeCheckinAddonFrom, normalizeCheckoutTime } from "@/types/booking";
 import { sendBookingEmails, sendBookingNotifyFailureAlert } from "@/lib/email";
 import { buildBookingConfirmMessage } from "@/lib/line";
@@ -620,6 +621,8 @@ export async function POST(req: NextRequest) {
         destination: body.destination || null,
         early_morning: body.early_morning || false,
         referral_source: body.referral_source || null,
+        // 流入元（広告の目印）。お客様の Web/LINE 予約だけ（スタッフ入力は電話した人の端末と無関係なので入れない）
+        attribution: isStaffBooking ? null : sanitizeAttribution((body as { attribution?: unknown }).attribution),
         checkin_extension_from: body.checkin_extension && body.checkin_extension_from
           ? body.checkin_extension_from
           : null,
