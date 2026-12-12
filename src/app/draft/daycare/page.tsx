@@ -28,12 +28,14 @@ const day = plan("8h");
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
 // 行き先ごとのページ（独立した受け皿）。並びは実際の行き先の多さ（12-12 予約データ：美術館 約60・ユネッサン 約45・ゴルフ 約33）＋温泉
-// 写真＝各施設から許諾をもらっている代表的なもの（12-13 CEO）。許諾のある写真が無い行き先（美術館・ユネッサン）は今のページの写真のまま＝CEO 判断待ち。
+// 写真＝各施設から許諾をもらっている代表的なもの（12-13 CEO）。
+//   ポーラ美術館＝2026-08-14 田中様提供（WanWalk おでかけマップ用に提供・12-13 CEO「そのまま使って」）。
+//   ユネッサン＝記事 /news/hakone-yunessun-pet-guide と同じ Wikimedia Commons の写真（CC ライセンス・出典を表示・12-13 CEO「使って」）。
 //   箱根園ゴルフ場・龍宮殿＝プリンス（楊様が記事と写真を確認・12-04/12-08）。
 type Scene = { href: string; name: string; lead: string; fit: string; drive: string; image: string; credit?: string };
 const scenes: Scene[] = [
-  { href: "/museum", name: "美術館をめぐる", lead: "ポーラ・ガラスの森・彫刻の森など", fit: "半日がめやす", drive: "ポーラ美術館まで車で約4分", image: "/images/img-055.jpg" },
-  { href: "/yunessun", name: "ユネッサンで遊ぶ", lead: "箱根小涌園ユネッサン", fit: "1日がめやす", drive: "車で約15分", image: "/images/img-050.jpg" },
+  { href: "/museum", name: "美術館をめぐる", lead: "ポーラ・ガラスの森・彫刻の森など", fit: "半日がめやす", drive: "ポーラ美術館まで車で約4分", image: "/images/pola-museum-owner.jpg", credit: "写真提供：ポーラ美術館" },
+  { href: "/yunessun", name: "ユネッサンで遊ぶ", lead: "箱根小涌園ユネッサン", fit: "1日がめやす", drive: "車で約15分", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/251122_Hakone_Kowakien_Yunessun_Hakone_Japan01s3.jpg", credit: "写真：Wikimedia Commons" },
   { href: "/golf", name: "ゴルフをする", lead: "仙石原のゴルフ場から御殿場まで", fit: "1日がめやす", drive: "大箱根CCまで車で約5分", image: "/images/hakoneen-golf-course.jpg", credit: "写真：箱根園ゴルフ場" },
   { href: "/onsen", name: "日帰り温泉に入る", lead: "仙石原・強羅・小涌谷の日帰り温泉", fit: "半日がめやす", drive: "近い温泉は車で約3分", image: "/images/ryuguden-onsen.jpg", credit: "写真：龍宮殿（日帰り温泉）" },
 ];
@@ -114,6 +116,10 @@ export default function DaycareDraftPage() {
                 </Link>
               ))}
             </div>
+
+            <p className="text-[#6E5C4A] -mt-7 mb-10" style={{ fontSize: "11px", lineHeight: 1.7 }}>
+              画像出典：ユネッサンの写真は <a href="https://commons.wikimedia.org/wiki/File:251122_Hakone_Kowakien_Yunessun_Hakone_Japan01s3.jpg" target="_blank" rel="noopener nofollow" className="underline">Wikimedia Commons</a> のクリエイティブ・コモンズ等のライセンスで公開されているものを利用しています。
+            </p>
 
             <h3 className="text-[#3C200F] mb-3" style={{ fontSize: "18px", fontWeight: 400 }}>ほかの行き先は、観光の記事で</h3>
             <p className="text-[#6E5C4A] mb-3" style={{ fontSize: "13px", lineHeight: 1.8 }}>犬と行けるか、行けない場合はどう過ごすかを、行き先ごとにまとめています。</p>
