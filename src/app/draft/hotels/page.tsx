@@ -70,13 +70,11 @@ const hotels: HotelEntry[] = [
   { name: "THE SCENE hakone yumoto", group: "pet-ok", area: "箱根湯本", drive: "車で約30分", lead: "愛犬と同じお部屋に泊まるホテル（2026年12月1日開業）", slug: "hakone-the-scene-yumoto-dog-guide", image: "/images/thescene-hakone-yumoto-exterior-photo.jpg" },
 ];
 
-// Google の口コミ（12-13 CEO「おすすめで入れて」・候補＝marketing/reports/ad_landing_photo_candidates_2026-12-13/C_review_candidates.md）。
+// Google の口コミ（12-13 CEO「口コミが多い」で4件→2件。7月・10月の2件は候補ファイルに残す。最初は「おすすめで入れて」・候補＝marketing/reports/ad_landing_photo_candidates_2026-12-13/C_review_candidates.md）。
 // 本文の一部を抜き出し、省略は「…」。お名前は出さない。様子の連絡（SNS）・シニア犬に触れる声は載せない（12-12 CEO）。
 const googleReviews = [
   { date: "2026年3月", text: "ザプリンス箱根芦ノ湖に宿泊するのに愛犬を預けましたが、とても優しくて、気さくなご夫婦が運営されており、安心して預けることができました。" },
   { date: "2026年4月", text: "犬を飼い始めてから20年以上、夫婦水入らず温泉にも行けずにいましたが、今回はDogHubさんの存在を知り、初めて思い切ってお預けしてみましたが、…翌日お迎えに行った瞬間に、嬉しそう〜な愛犬の顔を見て無駄な心配だった！と思い知りました。" },
-  { date: "2026年7月", text: "初めて利用させて頂きましたが、人見知りな子で環境になれるか心配でしたが、スタッフの皆様が、とても温かく迎えて頂き、安心して預ける事ができました。" },
-  { date: "2026年10月", text: "初めてのペットホテル利用で不安でしたが、とても可愛がっていただいてありがとうございました。…箱根旅行の際はまた絶対お願いしたいです。" },
 ];
 
 // あわせて読む（宿ごとの記事はカードから開くので、ここには一般の読みものだけ）
@@ -111,18 +109,6 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "泊まる宿が犬と泊まれない宿です。愛犬はどうすればいいですか？",
-    a: `DogHubの宿泊お預かり（1泊${yen(stay.basePrice)}）をご利用ください。チェックインは14:00〜17:00、翌朝のお迎えは9:00〜11:00です。宿へ向かう前に預けて、翌朝お迎えに来ていただく流れです。`,
-  },
-  {
-    q: "犬と泊まれる宿に泊まります。それでも預ける場面はありますか？",
-    a: `犬が入れない日帰り温泉・美術館・ゴルフなどの間や、宿のチェックイン前・チェックアウト後の数時間に、半日（4時間・${yen(half.basePrice)}）や1日（8時間・${yen(day.basePrice)}）でお預かりしています。`,
-  },
-  {
-    q: "「犬と泊まれる」宿なのに、予約したお部屋は犬と泊まれませんでした。",
-    a: `犬と泊まれるのは一部のお部屋だけ、という宿は少なくありません。そのお部屋が取れなかったときは、一般のお部屋にお泊まりいただき、ワンちゃんはDogHubの宿泊お預かり（1泊${yen(stay.basePrice)}）でお預かりします。`,
-  },
-  {
     q: "2泊したいです。間の日にお迎えに行く必要はありますか？",
     a: `ありません。続けてお預かりします。料金は1泊ごと（2泊なら${yen(stay.basePrice * 2)}・1頭あたり）です。`,
   },
@@ -141,10 +127,6 @@ const faqs = [
   {
     q: "どんな犬を預けられますか？",
     a: "体重15kgまでのワンちゃんをお預かりしています。ワクチンなど、ご予約前にご確認いただきたいことはご利用ガイドにまとめています。",
-  },
-  {
-    q: "定休日はありますか？",
-    a: "水曜・木曜が定休日です。水曜・木曜からのご宿泊はお受けしておりませんが、火曜からのご宿泊はお受けしていて、水曜の朝にお迎えいただけます。",
   },
 ];
 
@@ -169,9 +151,9 @@ export default function HotelsDraftPage() {
           }}
         />
 
-        {/* Hero（12-13：受付の写真＝お客様が抱くトイプードルとスタッフ。顔に文字を重ねないよう、題は写真の下に） */}
+        {/* Hero（12-13 CEO「トップの写真を変えて」→ドッグランの2匹。題は写真の下） */}
         <div>
-          <Image src="/images/doghub-reception-poodle.jpg" alt="DogHub箱根仙石原の受付。飼い主さんに抱かれたトイプードルと、受付をするスタッフ" className="w-full object-cover" width={1200} height={760} priority sizes="100vw" style={{ height: "clamp(220px, 42vw, 460px)", objectPosition: "50% 40%" }} />
+          <Image src="/images/img-009.jpg" alt="DogHub箱根仙石原のドッグランで遊ぶ2匹のワンちゃん" className="w-full object-cover" width={1440} height={719} priority sizes="100vw" style={{ height: "clamp(200px, 40vw, 460px)", objectPosition: "50% 70%" }} />
           <div className="bg-white px-6 pt-6 pb-2 text-center">
             <h1 className="text-[#3C200F]" style={{ fontSize: "clamp(22px, 4.5vw, 36px)", fontWeight: 400, lineHeight: 1.4 }}>箱根の宿に泊まる日の、<br />愛犬の預け方</h1>
           </div>
@@ -268,29 +250,16 @@ export default function HotelsDraftPage() {
         {/* Intro + 3つの区分への目次 */}
         <section className="py-12 md:py-16 px-6 bg-[#F7F7F7] border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <p className="text-[#3C200F] mb-8" style={{ fontSize: "16px", lineHeight: "2" }}>
-              箱根で泊まる宿が決まったら、まず「その宿は犬と泊まれるか」を確かめてください。
-              答えは「泊まれない」「一部のお部屋なら泊まれる」「泊まれる」の3つに分かれます。
-              DogHub箱根仙石原は、そのどれにも使えるお預かりの施設です。答えごとに、使い方をまとめました。
-              下に載せているのは、掲載をご了承いただいた宿です。
+            <p className="text-[#3C200F] mb-3" style={{ fontSize: "16px", lineHeight: "2" }}>
+              泊まる宿が「犬と泊まれるか」で、預け方が変わります。下に載せているのは、掲載をご了承いただいた宿です。
             </p>
-            <div className="grid md:grid-cols-3 gap-4">
-              <a href="#pet-ng" data-cta-id="hotels_toc_petng" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>宿泊プラン {yen(stay.basePrice)}/泊</p>
-                <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>犬と泊まれない宿に泊まる ↓</p>
-                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>ワンちゃんは夜DogHubに泊まり、飼い主様はお好きな宿へ</p>
-              </a>
-              <a href="#pet-partial" data-cta-id="hotels_toc_petpartial" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>宿泊プラン／半日・1日</p>
-                <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>一部のお部屋だけ犬と泊まれる宿 ↓</p>
-                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>そのお部屋が取れなかったときも、取れたときも</p>
-              </a>
-              <a href="#pet-ok" data-cta-id="hotels_toc_petok" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}</p>
-                <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>犬と泊まれる宿に泊まる ↓</p>
-                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>一緒に泊まり、温泉・観光・ゴルフの間だけ預ける</p>
-              </a>
-            </div>
+            <p className="text-[#3C200F]" style={{ fontSize: "15px", lineHeight: 2 }}>
+              <a href="#pet-ng" className="text-[#B87942] underline underline-offset-4">泊まれない ↓</a>
+              <span className="mx-2 text-[#C9BBAD]">／</span>
+              <a href="#pet-partial" className="text-[#B87942] underline underline-offset-4">一部のお部屋だけ ↓</a>
+              <span className="mx-2 text-[#C9BBAD]">／</span>
+              <a href="#pet-ok" className="text-[#B87942] underline underline-offset-4">泊まれる ↓</a>
+            </p>
           </div>
         </section>
 
@@ -336,14 +305,10 @@ export default function HotelsDraftPage() {
         {/* 共通: DogHubとは・料金・預け方の流れ（このページに1回だけ） */}
         <section className="py-12 md:py-16 px-6 bg-white border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400 }}>DogHub箱根仙石原について</h2>
-            <ul className="space-y-3 text-[#3C200F] mb-8" style={{ fontSize: "15px", lineHeight: "1.9" }}>
-              <li>・箱根町仙石原のワンちゃんのお預かり施設です。カフェとドッグランを併設しています。</li>
-              <li>・ケージではなく、壁に囲まれたお部屋でお預かりします。夜もスタッフが建物に泊まり込んでいます。</li>
-              <li>・お預かり中は、スタッフがドッグランに出します。</li>
-              <li>・体重15kgまでのワンちゃんをお預かりしています。</li>
-              <li>・定休日は水曜・木曜です。</li>
-            </ul>
+            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400 }}>料金と1泊2日の流れ</h2>
+            <p className="text-[#3C200F] mb-8" style={{ fontSize: "15px", lineHeight: "1.9" }}>
+              箱根町仙石原のワンちゃんのお預かり施設です（カフェ・ドッグラン併設）。体重15kgまで。定休日は水曜・木曜です。
+            </p>
 
             <h3 className="text-[#3C200F] mb-4" style={{ fontSize: "20px", fontWeight: 400 }}>料金（税込）</h3>
             <div className="bg-white mb-8">
@@ -416,12 +381,15 @@ export default function HotelsDraftPage() {
   );
 }
 
+// 12-13 CEO「全体的に長い」：スマホでは横にめくる1列（宿が多い区分で縦に長くなっていた）。PC は今までどおり3列
 function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
   if (hotels.length === 0) return null;
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+    <>
+    {hotels.length > 1 && <p className="md:hidden text-[#6E5C4A] mb-2" style={{ fontSize: "12px" }}>{hotels.length}軒 → 横にめくって見られます</p>}
+    <div className="-mx-6 px-6 md:mx-0 md:px-0 mb-8 flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2">
       {hotels.map((h) => (
-        <Link key={h.slug} href={`/news/${h.slug}`} data-cta-id={`hotels_card_${h.slug}`} className="group block bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
+        <Link key={h.slug} href={`/news/${h.slug}`} data-cta-id={`hotels_card_${h.slug}`} className="group block shrink-0 w-[58%] md:w-auto snap-start bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
           <div className="overflow-hidden bg-[#EFE9E3] aspect-[4/3]">
             <Image src={h.image} alt={h.name} width={600} height={450} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 280px" />
           </div>
@@ -433,6 +401,7 @@ function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
         </Link>
       ))}
     </div>
+    </>
   );
 }
 
