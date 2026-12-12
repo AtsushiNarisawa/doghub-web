@@ -14,7 +14,7 @@ import { reviews } from "@/components/testimonials";
 //    正本＝docs/seihon/SITE_STRUCTURE.md（#10 宿泊の親は /hotels・#11 共通の説明・料金・予約ボタンを置いて1枚で完結・#7 宿は写真と短い説明だけ）。
 //    今の /hotels から変えたところ：①ヒーローの下に「泊まる日の要点」（料金・時間・夜・予約ボタン）②1泊2日の流れと夜の過ごし方
 //    ③入口のページ（/yumoto・/ryokan）を「あわせて読む」に足した ④予約ボタンを要点・共通の説明・最後の3か所に。宿のカードと3区分は変えない。
-//    12-12 ユーザーテスト（marketing/reports/ad_landing_usertest_hotels_2026-12-12.md）を受けて：⑤要点にお部屋の写真 ⑥「お部屋と夜のこと」を宿の一覧より前に（夜の書き方を1つの話に・夜間の急病・口コミ3件）
+//    12-12 ユーザーテスト（marketing/reports/ad_landing_usertest_hotels_2026-12-12.md）を受けて：⑤（要点のお部屋の写真は 12-13 CEO「上の段で危なそう」で外し、候補から選び直す） ⑥「お部屋と夜のこと」を宿の一覧より前に（夜の書き方を1つの話に・夜間の急病・口コミ3件）
 //    ⑦昼だけの入口ボタン ⑧「あわせて読む」はたたむ ⑨時間の書き方・灰色の字を濃く ⑩FAQ に薬・2頭・連泊・キャンセル。
 //    🔴 書かない（12-12 CEO）：預かり中の写真・LINE の連絡／シニア・持病の受け入れ／お試しのスポット。飼い主がカメラを見られるとも書かない（正本 §4）。
 // 「箱根の宿 × DogHub」まとめページ（親ページ）。
@@ -128,7 +128,7 @@ const faqs = [
   },
   {
     q: "キャンセルはできますか？",
-    a: "キャンセルは可能です。前日のキャンセルは予約日数の50%、当日のキャンセルは予約日数の100%のキャンセル料を申し受けております。ただし、ペットの体調不良・ケガ・病気、飼い主様の病気、台風や大雪など事情のある場合は、基本的にいただいておりません。ご事情のある方は、お電話（0460-80-0290）でご相談ください。",
+    a: "キャンセルは可能です。前日のキャンセルはご予約の料金の50%、当日のキャンセルはご予約の料金の100%のキャンセル料を申し受けております。ただし、ペットの体調不良・ケガ・病気、飼い主様の病気、台風や大雪など事情のある場合は、基本的にいただいておりません。ご事情のある方は、お電話（0460-80-0290）でご相談ください。",
   },
   {
     q: "どんな犬を預けられますか？",
@@ -189,15 +189,11 @@ export default function HotelsDraftPage() {
         {/* 🆕 泊まる日の要点（SNS などで初めて来た方が、ここだけで分かるように） */}
         <section className="py-10 md:py-12 px-6 bg-[#F8F5F0] border-b border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <div className="flex items-center gap-4 sm:gap-6 mb-6">
-              <figure className="shrink-0 w-[38%] max-w-[220px]">
-                <Image src="/images/img-035.png" alt="DogHub箱根仙石原の木のお部屋で過ごすトイプードル" width={621} height={603} className="w-full h-auto rounded" sizes="(max-width: 640px) 38vw, 220px" />
-                <figcaption className="text-[#6E5C4A] mt-1" style={{ fontSize: "11px", lineHeight: 1.5 }}>木の壁で仕切ったお部屋</figcaption>
-              </figure>
-              <p className="text-[#3C200F]" style={{ fontSize: "clamp(15px, 2.4vw, 20px)", lineHeight: 1.8 }}>
-                泊まりたい宿が、犬と泊まれない宿でも大丈夫です。ワンちゃんは仙石原のDogHubに一晩泊まり、翌朝お迎えに来ていただけます。
-              </p>
-            </div>
+            {/* 写真は CEO が候補から選ぶ（img-035 は上の段のお部屋で危なそうに見える＝外した・12-13 CEO） */}
+            <p className="text-[#3C200F] mb-6 text-center" style={{ fontSize: "clamp(16px, 2.4vw, 20px)", lineHeight: 1.8 }}>
+              泊まりたい宿が、犬と泊まれない宿でも大丈夫です。<br className="hidden sm:inline" />
+              ワンちゃんは仙石原のDogHubに一晩泊まり、翌朝お迎えに来ていただけます。
+            </p>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
               <div className="bg-white border border-[#E5DDD8] px-1 py-3 sm:p-4 text-center">
                 <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>1泊（1頭・税込）</p>
@@ -235,15 +231,15 @@ export default function HotelsDraftPage() {
             <dl className="space-y-5 text-[#3C200F] mb-10" style={{ fontSize: "15px", lineHeight: "1.9" }}>
               <div>
                 <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>お部屋</dt>
-                <dd>ケージではなく、木の壁で仕切ったお部屋でお預かりします。同じご家族の2頭は、同じお部屋でお預かりすることもできます。</dd>
+                <dd>ケージではなく、壁に囲まれたお部屋でお預かりします。同じご家族の2頭は、同じお部屋でお預かりすることもできます。</dd>
               </div>
               <div>
                 <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>夜</dt>
-                <dd>夜もスタッフが建物に泊まり込んでいます。寝る前に見回ってトイレをさせ、そのあとはスタッフがカメラで様子を見ています。鳴くたびにお部屋へ行かないのは、ほかの寝ている子を起こさないためです。</dd>
+                <dd>夜もスタッフが建物に泊まり込んでいます。寝る前に見回ってトイレをさせ、そのあとはスタッフがカメラで様子を見ています。</dd>
               </div>
               <div>
                 <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>体調を崩したとき</dt>
-                <dd>まず飼い主様にご連絡します。車で約4分のアニマルクリニック仙石原で、診療時間内であれば診ていただけます。夜間や診療時間外は、スタッフがカメラで見守りながら、飼い主様と連絡を取り合って対応します。</dd>
+                <dd>すぐに飼い主様にご連絡し、ご相談しながら対応します。車で約4分のアニマルクリニック仙石原で、診療時間内であれば診ていただけます。</dd>
               </div>
             </dl>
 
@@ -324,7 +320,7 @@ export default function HotelsDraftPage() {
               一緒に泊まり、日帰り温泉・美術館・ゴルフなど犬が入れない場所へ出かける間だけお預かりします（半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}）。
             </p>
             <HotelCards hotels={okHotels} />
-            <ArticleList title="あわせて読む" links={petOkLinks} />
+            <ArticleList title="出かける先ごとの預け方" links={petOkLinks} open />
           </div>
         </section>
 
@@ -334,7 +330,7 @@ export default function HotelsDraftPage() {
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400 }}>DogHub箱根仙石原について</h2>
             <ul className="space-y-3 text-[#3C200F] mb-8" style={{ fontSize: "15px", lineHeight: "1.9" }}>
               <li>・箱根町仙石原のワンちゃんのお預かり施設です。カフェとドッグランを併設しています。</li>
-              <li>・ケージではなく、木の壁で仕切ったお部屋でお預かりします。24時間スタッフが常駐し、夜もスタッフが建物に泊まっています。</li>
+              <li>・ケージではなく、壁に囲まれたお部屋でお預かりします。夜もスタッフが建物に泊まり込んでいます。</li>
               <li>・お預かり中は、スタッフがドッグランに出します。</li>
               <li>・体重15kgまでのワンちゃんをお預かりしています。</li>
               <li>・定休日は水曜・木曜です。</li>
@@ -431,10 +427,10 @@ function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
   );
 }
 
-function ArticleList({ title, links }: { title: string; links: ArticleLink[] }) {
+function ArticleList({ title, links, open = false }: { title: string; links: ArticleLink[]; open?: boolean }) {
   // 12-12 テスト：「あわせて読む」が3回出て長い＝たたんでおく（リンクはページの中に残る）
   return (
-    <details className="p-5 bg-[#F8F5F0]">
+    <details className="p-5 bg-[#F8F5F0]" open={open}>
       <summary className="text-[#3C200F] cursor-pointer" style={{ fontSize: "15px" }}>{title}（{links.length}本）</summary>
       <ul className="space-y-2 mt-3">
         {links.map((l) => (
