@@ -3,24 +3,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { PLANS, EXTRA_HOUR_FEE } from "@/types/booking";
 
-// 🔴 見本（下書き）＝日帰りの柱の親ページ（12-13 S105・CEO「その形で進めて」）。noindex・サイトマップ外・サイト内リンクなし。
-//    正本＝docs/seihon/SITE_STRUCTURE.md（主な切り口は日帰り／宿泊の2本柱）。宿泊の親＝/hotels（12-13 公開）。
+// 日帰りの柱の親ページ（12-13 S105 公開・CEO「その形で進めて」「/sightseeing で進めて」）。宿泊の親＝/hotels。
+//    正本＝docs/seihon/SITE_STRUCTURE.md（主な切り口は日帰り／宿泊の2本柱）。
 //    形（12-13 CEO）：/hotels と同じ形にはしない＝ユネッサン・ゴルフなど行き先ごとのページが独立して1枚で完結しているので、
 //    この親は「何をする間に預けますか」で各ページへ振り分ける**軽い入口**。お部屋・夜・FAQ などの共通の説明は厚く書かない（各ページと /guide に任せる）。
-//    距離＝memory reference_distances_from_doghub（Google マップ実測）。料金・受付時間＝types/booking.ts の PLANS。
-//    犬の可否はこのページに書かない（スポットの可否は6面に散在＝1か所直したら全面検索の決まり）。観光の記事へつなぐだけ。
-//    本番の URL は未決（案 /daycare）。
-//    12-13 ユーザーテスト（marketing/reports/ad_landing_usertest_daycare_2026-12-13.md）を受けて：1日は時間枠で書く（9時のご予約なら 9:00〜17:00・遅く来ても同じ料金＝12-13 CEO）／延長は1頭あたり／当日は電話／2頭同室／駐車場・支払い／たとえば2例。
+//    1日は時間枠で書く（9時のご予約なら 9:00〜17:00・遅く来ても同じ料金＝12-13 CEO）。延長は1頭あたり（memory reference_extension_and_afterhours_fee）。
+//    距離＝memory reference_distances_from_doghub。料金・時間＝types/booking.ts の PLANS。犬の可否はこのページに書かない（観光の記事へつなぐだけ）。
+//    経緯＝見本 /draft/daycare（301 でここへ）・ユーザーテスト＝marketing/reports/ad_landing_usertest_daycare_2026-12-13.md
+//    🔴 書かない（12-12 CEO）：預かり中の写真・LINE の連絡／シニア・持病の受け入れ／お試しのスポット。
 
 const title = "箱根観光の間に愛犬を預ける｜半日・1日のお預かり｜DogHub箱根仙石原";
 const description = "美術館・ユネッサン・ゴルフ・日帰り温泉など、犬が入れない場所へ出かける間だけ愛犬をお預かり。半日¥3,300・1日¥5,500（1頭あたり・税込）。";
 
 export const metadata: Metadata = {
-  title: `【見本】${title}`,
+  title,
   description,
-  robots: { index: false, follow: false },
+  openGraph: { title, description, url: "https://dog-hub.shop/sightseeing", type: "website" },
+  alternates: { canonical: "/sightseeing" },
 };
 
 const plan = (id: string) => PLANS.find((p) => p.id === id)!;
@@ -51,21 +53,18 @@ const articles = [
   { href: "/news/hakone-dog-lunch-guide", label: "ランチ" },
 ];
 
-export default function DaycareDraftPage() {
+export default function SightseeingPage() {
   return (
     <>
       <Header />
       <main className="pt-15 lg:pt-20">
+        <BreadcrumbJsonLd items={[{ name: "ホーム", href: "/" }, { name: "箱根観光の間に愛犬を預ける", href: "/sightseeing" }]} />
         {/* Hero（題は写真の下＝/hotels と同じ作り） */}
         <div>
           <Image src="/images/doghub-dogrun-poodle-sitting.jpg" alt="DogHub箱根仙石原のドッグランで座るトイプードル" className="w-full object-cover" width={1200} height={760} priority sizes="100vw" style={{ height: "clamp(200px, 40vw, 460px)", objectPosition: "50% 20%" }} />
           <div className="bg-white px-6 pt-6 pb-2 text-center">
             <h1 className="text-[#3C200F]" style={{ fontSize: "clamp(22px, 4.5vw, 36px)", fontWeight: 400, lineHeight: 1.4 }}>箱根観光の間に、<br />愛犬をお預かり</h1>
           </div>
-        </div>
-
-        <div className="bg-[#FFF4E0] border-b border-[#E5C9A0] px-6 py-2 text-center text-[#8A5A1E]" style={{ fontSize: "13px" }}>
-          これは日帰りのお預かりの親ページの見本です（検索には出ません）。
         </div>
 
         {/* 要点 */}
@@ -94,7 +93,7 @@ export default function DaycareDraftPage() {
               当日のご予約はお電話で（9:00〜17:00・水木定休）。
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="/booking" data-cta-id="daycare_summary_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
+              <a href="/booking" data-cta-id="sightseeing_summary_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
                 空きを見て予約する
               </a>
             </div>
@@ -107,7 +106,7 @@ export default function DaycareDraftPage() {
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>何をする間に預けますか？</h2>
             <div className="grid grid-cols-2 gap-3 md:gap-4 mb-10">
               {scenes.map((s) => (
-                <Link key={s.href} href={s.href} data-cta-id={`daycare_scene_${s.href.slice(1)}`} className="group block bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
+                <Link key={s.href} href={s.href} data-cta-id={`sightseeing_scene_${s.href.slice(1)}`} className="group block bg-white border border-[#E5DDD8] hover:border-[#B87942] transition-colors">
                   <div className="relative overflow-hidden bg-[#EFE9E3] aspect-[4/3]">
                     <Image src={s.image} alt={s.credit ? s.credit.replace("写真：", "") : s.name} width={480} height={360} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 420px" />
                     {s.credit && <span className="absolute bottom-0 right-0 bg-black/45 text-white px-1.5 py-0.5" style={{ fontSize: "10px" }}>{s.credit}</span>}
@@ -152,7 +151,7 @@ export default function DaycareDraftPage() {
               <li>・店舗横に無料駐車場（3台）。お支払いはお迎えのときに、現金・クレジットカード・電子マネー・QR決済で。</li>
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href="/booking" data-cta-id="daycare_bottom_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
+              <a href="/booking" data-cta-id="sightseeing_bottom_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
                 空きを見て予約する
               </a>
               <Link href="/guide" className="inline-flex items-center justify-center border border-[#3C200F] text-[#3C200F] px-8 py-4 bg-white hover:bg-[#F7F7F7] transition-colors" style={{ fontSize: "16px" }}>
