@@ -12,6 +12,7 @@ import { PLANS, EXTRA_HOUR_FEE } from "@/types/booking";
 //    距離＝memory reference_distances_from_doghub（Google マップ実測）。料金・受付時間＝types/booking.ts の PLANS。
 //    犬の可否はこのページに書かない（スポットの可否は6面に散在＝1か所直したら全面検索の決まり）。観光の記事へつなぐだけ。
 //    本番の URL は未決（案 /daycare）。
+//    12-13 ユーザーテスト（marketing/reports/ad_landing_usertest_daycare_2026-12-13.md）を受けて：1日は時間枠で書く（9時のご予約なら 9:00〜17:00・遅く来ても同じ料金＝12-13 CEO）／延長は1頭あたり／当日は電話／2頭同室／駐車場・支払い／たとえば2例。
 
 const title = "箱根観光の間に愛犬を預ける｜半日・1日のお預かり｜DogHub箱根仙石原";
 const description = "美術館・ユネッサン・ゴルフ・日帰り温泉など、犬が入れない場所へ出かける間だけ愛犬をお預かり。半日¥3,300・1日¥5,500（1頭あたり・税込）。";
@@ -34,10 +35,10 @@ const yen = (n: number) => `¥${n.toLocaleString()}`;
 //   箱根園ゴルフ場・龍宮殿＝プリンス（楊様が記事と写真を確認・12-04/12-08）。
 type Scene = { href: string; name: string; lead: string; fit: string; drive: string; image: string; credit?: string };
 const scenes: Scene[] = [
-  { href: "/museum", name: "美術館をめぐる", lead: "ポーラ・ガラスの森・彫刻の森など", fit: "半日がめやす", drive: "ポーラ美術館まで車で約4分", image: "/images/pola-museum-owner.jpg", credit: "写真提供：ポーラ美術館" },
-  { href: "/yunessun", name: "ユネッサンで遊ぶ", lead: "箱根小涌園ユネッサン", fit: "1日がめやす", drive: "車で約15分", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/251122_Hakone_Kowakien_Yunessun_Hakone_Japan01s3.jpg", credit: "写真：Wikimedia Commons" },
-  { href: "/golf", name: "ゴルフをする", lead: "仙石原のゴルフ場から御殿場まで", fit: "1日がめやす", drive: "大箱根CCまで車で約5分", image: "/images/hakoneen-golf-course.jpg", credit: "写真：箱根園ゴルフ場" },
-  { href: "/onsen", name: "日帰り温泉に入る", lead: "仙石原・強羅・小涌谷の日帰り温泉", fit: "半日がめやす", drive: "近い温泉は車で約3分", image: "/images/ryuguden-onsen.jpg", credit: "写真：龍宮殿（日帰り温泉）" },
+  { href: "/museum", name: "美術館をめぐる", lead: "ポーラ・ガラスの森・彫刻の森など", fit: "半日（4時間）向き", drive: "ポーラ美術館まで車で約4分", image: "/images/pola-museum-owner.jpg", credit: "写真提供：ポーラ美術館" },
+  { href: "/yunessun", name: "ユネッサンで遊ぶ", lead: "箱根小涌園ユネッサン", fit: "1日（8時間）向き", drive: "車で約15分", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/251122_Hakone_Kowakien_Yunessun_Hakone_Japan01s3.jpg", credit: "写真：Wikimedia Commons" },
+  { href: "/golf", name: "ゴルフをする", lead: "仙石原のゴルフ場から御殿場まで", fit: "1日（8時間）向き", drive: "大箱根カントリークラブまで車で約5分", image: "/images/hakoneen-golf-course.jpg", credit: "写真：箱根園ゴルフ場" },
+  { href: "/onsen", name: "日帰り温泉に入る", lead: "仙石原・強羅・小涌谷の日帰り温泉", fit: "半日（4時間）向き", drive: "近い温泉は車で約3分", image: "/images/ryuguden-onsen.jpg", credit: "写真：龍宮殿（日帰り温泉）" },
 ];
 
 // ページのない行き先は観光の記事へ（犬の可否は記事に書いてある＝ここでは書かない）
@@ -78,16 +79,19 @@ export default function DaycareDraftPage() {
               <div className="bg-white border border-[#E5DDD8] px-2 py-3 sm:p-4 text-center">
                 <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>半日（4時間）</p>
                 <p className="text-[#B87942] mt-1" style={{ fontSize: "clamp(18px, 4.5vw, 22px)" }}>{yen(half.basePrice)}</p>
-                <p className="text-[#3C200F] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>お預けの受付<br />{half.checkinRange.start}〜{half.checkinRange.end}</p>
+                <p className="text-[#3C200F] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>{half.checkinRange.start.replace(/^0/, "")}〜{half.checkinRange.end.replace(/^0/, "")}に<br />ご予約・そこから4時間</p>
               </div>
               <div className="bg-white border border-[#E5DDD8] px-2 py-3 sm:p-4 text-center">
                 <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>1日（8時間）</p>
                 <p className="text-[#B87942] mt-1" style={{ fontSize: "clamp(18px, 4.5vw, 22px)" }}>{yen(day.basePrice)}</p>
-                <p className="text-[#3C200F] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>お預けの受付<br />{day.checkinRange.start}〜{day.checkinRange.end}</p>
+                <p className="text-[#3C200F] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>9時のご予約なら<br />9:00〜17:00</p>
+                <p className="text-[#6E5C4A] mt-0.5" style={{ fontSize: "11px", lineHeight: 1.5 }}>（7時からも可）</p>
               </div>
             </div>
             <p className="text-[#6E5C4A] mb-6 text-center" style={{ fontSize: "12px", lineHeight: 1.8 }}>
-              1頭あたり・税込。お預けから4時間・8時間を過ぎた分は1時間ごとに{yen(EXTRA_HOUR_FEE)}。お迎えは17時まで。
+              1頭あたり・税込。ご予約の時刻より遅くお越しいただいても料金は同じです。<br className="hidden sm:inline" />
+              4時間（1日は8時間）を過ぎたら1時間ごとに{yen(EXTRA_HOUR_FEE)}（1頭あたり）。お迎えは17時まで。<br />
+              当日のご予約はお電話で（9:00〜17:00・水木定休）。
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="/booking" data-cta-id="daycare_summary_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
@@ -117,7 +121,12 @@ export default function DaycareDraftPage() {
               ))}
             </div>
 
-            <p className="text-[#6E5C4A] -mt-7 mb-10" style={{ fontSize: "11px", lineHeight: 1.7 }}>
+            <div className="-mt-6 mb-8 bg-[#F8F5F0] p-4 text-[#3C200F]" style={{ fontSize: "14px", lineHeight: 1.9 }}>
+              <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>たとえば</p>
+              <p>美術館の日：10時にお預け → 美術館とランチ → 14時にお迎え（半日 {yen(half.basePrice)}）</p>
+              <p>ユネッサンの日：9時でご予約・10時ごろにお預け → 17時までにお迎え（1日 {yen(day.basePrice)}）</p>
+            </div>
+            <p className="text-[#6E5C4A] mb-10" style={{ fontSize: "11px", lineHeight: 1.7 }}>
               画像出典：ユネッサンの写真は <a href="https://commons.wikimedia.org/wiki/File:251122_Hakone_Kowakien_Yunessun_Hakone_Japan01s3.jpg" target="_blank" rel="noopener nofollow" className="underline">Wikimedia Commons</a> のクリエイティブ・コモンズ等のライセンスで公開されているものを利用しています。
             </p>
 
@@ -138,7 +147,9 @@ export default function DaycareDraftPage() {
           <div className="max-w-4xl mx-auto">
             <ul className="space-y-2 text-[#3C200F] mb-6" style={{ fontSize: "15px", lineHeight: "1.9" }}>
               <li>・ケージではなく、壁に囲まれたお部屋でお預かりします。お預かり中は、スタッフがドッグランに出します。</li>
+              <li>・同じご家族の2頭は、同じお部屋でお預かりできます（料金は頭数分）。</li>
               <li>・体重15kgまで。定休日は水曜・木曜です。</li>
+              <li>・店舗横に無料駐車場（3台）。お支払いはお迎えのときに、現金・クレジットカード・電子マネー・QR決済で。</li>
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="/booking" data-cta-id="daycare_bottom_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
