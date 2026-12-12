@@ -1,5 +1,6 @@
 import Link from "next/link";
-const reviews = [
+// /draft/hotels でも使う（12-12 S105・広告から来た人のテストで「口コミの中身が読みたい」）
+export const reviews = [
   {
     text: "ゴルフの間、安心して預けられました。帰ってきた時の愛犬が本当に嬉しそうで、また利用したいと思います。",
     name: "Y.T様",

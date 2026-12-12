@@ -7,12 +7,16 @@ import { Footer } from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import Image from "next/image";
 import { PLANS, EXTRA_HOUR_FEE } from "@/types/booking";
+import { reviews } from "@/components/testimonials";
 
 // 🔴 見本（下書き）＝/hotels の作り直し案（12-12 S105・CEO「作り始めて」）。noindex・サイトマップ外・サイト内リンクなし。
 //    本番の /hotels に反映するのは 1/13 以降（転送5本の順位の見張り 12/15〜1/12 が明けてから・CEO の OK 後）。
 //    正本＝docs/seihon/SITE_STRUCTURE.md（#10 宿泊の親は /hotels・#11 共通の説明・料金・予約ボタンを置いて1枚で完結・#7 宿は写真と短い説明だけ）。
 //    今の /hotels から変えたところ：①ヒーローの下に「泊まる日の要点」（料金・時間・夜・予約ボタン）②1泊2日の流れと夜の過ごし方
 //    ③入口のページ（/yumoto・/ryokan）を「あわせて読む」に足した ④予約ボタンを要点・共通の説明・最後の3か所に。宿のカードと3区分は変えない。
+//    12-12 ユーザーテスト（marketing/reports/ad_landing_usertest_hotels_2026-12-12.md）を受けて：⑤要点にお部屋の写真 ⑥「お部屋と夜のこと」を宿の一覧より前に（夜の書き方を1つの話に・夜間の急病・口コミ3件）
+//    ⑦昼だけの入口ボタン ⑧「あわせて読む」はたたむ ⑨時間の書き方・灰色の字を濃く ⑩FAQ に薬・2頭・連泊・キャンセル。
+//    🔴 書かない（12-12 CEO）：預かり中の写真・LINE の連絡／シニア・持病の受け入れ／お試しのスポット。飼い主がカメラを見られるとも書かない（正本 §4）。
 // 「箱根の宿 × DogHub」まとめページ（親ページ）。
 // 設計の正本＝marketing/reports/hotel_pet_ng_pages_design_2026-10-20.md
 // 区分は検索の問い「そのホテルは犬と泊まれる？」の答えに合わせて3つ（10-20 CEO・カスタマージャーニー）＝
@@ -111,6 +115,22 @@ const faqs = [
     a: `犬と泊まれるのは一部のお部屋だけ、という宿は少なくありません。そのお部屋が取れなかったときは、一般のお部屋にお泊まりいただき、ワンちゃんはDogHubの宿泊お預かり（1泊${yen(stay.basePrice)}）でお預かりします。`,
   },
   {
+    q: "2泊したいです。間の日にお迎えに行く必要はありますか？",
+    a: `ありません。続けてお預かりします。料金は1泊ごと（2泊なら${yen(stay.basePrice * 2)}・1頭あたり）です。`,
+  },
+  {
+    q: "毎日飲んでいる薬があります。",
+    a: "毎日の飲み薬は、お預かり中にスタッフがお飲ませします。1回分ずつ分けて、飲ませる時間を書いてお持ちください。ご予約フォームの注意事項欄にもお書きください。",
+  },
+  {
+    q: "2頭いっしょに預けられますか？",
+    a: "はい。同じご家族の仲の良いワンちゃんは、同じお部屋でお預かりすることもできます（料金は頭数分です）。",
+  },
+  {
+    q: "キャンセルはできますか？",
+    a: "キャンセルは可能です。前日のキャンセルは予約日数の50%、当日のキャンセルは予約日数の100%のキャンセル料を申し受けております。ただし、ペットの体調不良・ケガ・病気、飼い主様の病気、台風や大雪など事情のある場合は、基本的にいただいておりません。ご事情のある方は、お電話（0460-80-0290）でご相談ください。",
+  },
+  {
     q: "どんな犬を預けられますか？",
     a: "体重15kgまでのワンちゃんをお預かりしています。ワクチンなど、ご予約前にご確認いただきたいことはご利用ガイドにまとめています。",
   },
@@ -169,61 +189,101 @@ export default function HotelsDraftPage() {
         {/* 🆕 泊まる日の要点（SNS などで初めて来た方が、ここだけで分かるように） */}
         <section className="py-10 md:py-12 px-6 bg-[#F8F5F0] border-b border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <p className="text-[#3C200F] mb-6 text-center" style={{ fontSize: "clamp(17px, 2.4vw, 20px)", lineHeight: 1.8 }}>
-              泊まりたい宿が、犬と泊まれない宿でも大丈夫です。<br className="hidden sm:inline" />
-              ワンちゃんは仙石原のDogHubに一晩泊まり、翌朝お迎えに来ていただけます。
-            </p>
+            <div className="flex items-center gap-4 sm:gap-6 mb-6">
+              <figure className="shrink-0 w-[38%] max-w-[220px]">
+                <Image src="/images/img-035.png" alt="DogHub箱根仙石原の木のお部屋で過ごすトイプードル" width={621} height={603} className="w-full h-auto rounded" sizes="(max-width: 640px) 38vw, 220px" />
+                <figcaption className="text-[#6E5C4A] mt-1" style={{ fontSize: "11px", lineHeight: 1.5 }}>木の壁で仕切ったお部屋</figcaption>
+              </figure>
+              <p className="text-[#3C200F]" style={{ fontSize: "clamp(15px, 2.4vw, 20px)", lineHeight: 1.8 }}>
+                泊まりたい宿が、犬と泊まれない宿でも大丈夫です。ワンちゃんは仙石原のDogHubに一晩泊まり、翌朝お迎えに来ていただけます。
+              </p>
+            </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
               <div className="bg-white border border-[#E5DDD8] px-1 py-3 sm:p-4 text-center">
-                <p className="text-[#8F7B65]" style={{ fontSize: "12px" }}>1泊（1頭・税込）</p>
+                <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>1泊（1頭・税込）</p>
                 <p className="text-[#B87942] mt-1" style={{ fontSize: "clamp(17px, 4.5vw, 22px)" }}>{yen(stay.basePrice)}</p>
               </div>
               <div className="bg-white border border-[#E5DDD8] px-1 py-3 sm:p-4 text-center">
-                <p className="text-[#8F7B65]" style={{ fontSize: "12px" }}>お預け→お迎え</p>
+                <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>お預け→お迎え</p>
                 <p className="text-[#3C200F] mt-1" style={{ fontSize: "clamp(12px, 3.4vw, 16px)", lineHeight: 1.6 }}>{stay.checkinRange.start}〜{stay.checkinRange.end}<br />翌 9:00〜11:00</p>
               </div>
               <div className="bg-white border border-[#E5DDD8] px-1 py-3 sm:p-4 text-center">
-                <p className="text-[#8F7B65]" style={{ fontSize: "12px" }}>夜</p>
-                <p className="text-[#3C200F] mt-1" style={{ fontSize: "clamp(12px, 3.4vw, 16px)", lineHeight: 1.6 }}>宿直スタッフ<br />＋カメラ</p>
+                <p className="text-[#6E5C4A]" style={{ fontSize: "12px" }}>夜</p>
+                <p className="text-[#3C200F] mt-1" style={{ fontSize: "clamp(12px, 3.4vw, 16px)", lineHeight: 1.6 }}>スタッフが<br />泊まり込み</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="/booking" data-cta-id="hotels_summary_booking" className="inline-flex items-center justify-center bg-[#3C200F] text-white px-8 py-4 hover:opacity-90 transition-opacity" style={{ fontSize: "17px" }}>
                 空きを見て予約する
               </a>
-              <a href="#flow" data-cta-id="hotels_summary_flow" className="inline-flex items-center justify-center border border-[#3C200F] text-[#3C200F] px-8 py-4 bg-white hover:bg-[#F7F7F7] transition-colors" style={{ fontSize: "16px" }}>
-                1泊2日の流れを見る ↓
-              </a>
+              <div className="grid grid-cols-2 gap-3 sm:contents">
+                <a href="#flow" data-cta-id="hotels_summary_flow" className="inline-flex items-center justify-center border border-[#3C200F] text-[#3C200F] px-3 sm:px-6 py-3 bg-white hover:bg-[#F7F7F7] transition-colors text-center" style={{ fontSize: "15px", lineHeight: 1.5 }}>
+                  1泊2日の流れ ↓
+                </a>
+                <a href="#pet-ok" data-cta-id="hotels_summary_daytime" className="inline-flex items-center justify-center border border-[#3C200F] text-[#3C200F] px-3 sm:px-6 py-3 bg-white hover:bg-[#F7F7F7] transition-colors text-center" style={{ fontSize: "15px", lineHeight: 1.5 }}>
+                  昼だけ預ける<br className="sm:hidden" />（半日 {yen(half.basePrice)}〜）↓
+                </a>
+              </div>
             </div>
-            <p className="text-[#8F7B65] mt-4 text-center" style={{ fontSize: "13px", lineHeight: 1.8 }}>
-              犬と泊まれる宿に泊まる方も、温泉・美術館・ゴルフの間だけ預けられます（半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}）。
-            </p>
+          </div>
+        </section>
+
+        {/* 🆕 お部屋と夜のこと（初めて一晩預ける方の不安に、宿の一覧より先に答える） */}
+        <section className="py-12 md:py-16 px-6 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>お部屋と夜のこと</h2>
+            <dl className="space-y-5 text-[#3C200F] mb-10" style={{ fontSize: "15px", lineHeight: "1.9" }}>
+              <div>
+                <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>お部屋</dt>
+                <dd>ケージではなく、木の壁で仕切ったお部屋でお預かりします。同じご家族の2頭は、同じお部屋でお預かりすることもできます。</dd>
+              </div>
+              <div>
+                <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>夜</dt>
+                <dd>夜もスタッフが建物に泊まり込んでいます。寝る前に見回ってトイレをさせ、そのあとはスタッフがカメラで様子を見ています。鳴くたびにお部屋へ行かないのは、ほかの寝ている子を起こさないためです。</dd>
+              </div>
+              <div>
+                <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>体調を崩したとき</dt>
+                <dd>まず飼い主様にご連絡します。車で約4分のアニマルクリニック仙石原で、診療時間内であれば診ていただけます。夜間や診療時間外は、スタッフがカメラで見守りながら、飼い主様と連絡を取り合って対応します。</dd>
+              </div>
+            </dl>
+
+            <h3 className="text-[#3C200F] mb-4" style={{ fontSize: "18px", fontWeight: 400 }}>ご利用いただいた方の声</h3>
+            <div className="space-y-3">
+              {reviews.map((r) => (
+                <figure key={r.name} className="bg-[#F8F5F0] p-4">
+                  <blockquote className="text-[#3C200F]" style={{ fontSize: "15px", lineHeight: 1.8 }}>「{r.text}」</blockquote>
+                  <figcaption className="text-[#6E5C4A] mt-2" style={{ fontSize: "13px" }}>{r.name}（{r.location}・{r.plan}）</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="text-[#6E5C4A] mt-3" style={{ fontSize: "13px" }}>Google の口コミの評価は ★4.9 です。</p>
           </div>
         </section>
 
         {/* Intro + 3つの区分への目次 */}
-        <section className="py-12 md:py-16 px-6 bg-white">
+        <section className="py-12 md:py-16 px-6 bg-[#F7F7F7] border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
             <p className="text-[#3C200F] mb-8" style={{ fontSize: "16px", lineHeight: "2" }}>
               箱根で泊まる宿が決まったら、まず「その宿は犬と泊まれるか」を確かめてください。
               答えは「泊まれない」「一部のお部屋なら泊まれる」「泊まれる」の3つに分かれます。
               DogHub箱根仙石原は、そのどれにも使えるお預かりの施設です。答えごとに、使い方をまとめました。
+              下に載せているのは、掲載をご了承いただいた宿です。
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               <a href="#pet-ng" data-cta-id="hotels_toc_petng" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
                 <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>宿泊プラン {yen(stay.basePrice)}/泊</p>
                 <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>犬と泊まれない宿に泊まる ↓</p>
-                <p className="text-[#8F7B65] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>ワンちゃんは夜DogHubに泊まり、飼い主様はお好きな宿へ</p>
+                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>ワンちゃんは夜DogHubに泊まり、飼い主様はお好きな宿へ</p>
               </a>
               <a href="#pet-partial" data-cta-id="hotels_toc_petpartial" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
                 <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>宿泊プラン／半日・1日</p>
                 <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>一部のお部屋だけ犬と泊まれる宿 ↓</p>
-                <p className="text-[#8F7B65] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>そのお部屋が取れなかったときも、取れたときも</p>
+                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>そのお部屋が取れなかったときも、取れたときも</p>
               </a>
               <a href="#pet-ok" data-cta-id="hotels_toc_petok" className="block border border-[#3C200F] p-5 hover:bg-[#F7F7F7] transition-colors">
                 <p className="text-[#B87942] mb-1" style={{ fontSize: "13px" }}>半日 {yen(half.basePrice)}・1日 {yen(day.basePrice)}</p>
                 <p className="text-[#3C200F]" style={{ fontSize: "18px" }}>犬と泊まれる宿に泊まる ↓</p>
-                <p className="text-[#8F7B65] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>一緒に泊まり、温泉・観光・ゴルフの間だけ預ける</p>
+                <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "14px", lineHeight: "1.7" }}>一緒に泊まり、温泉・観光・ゴルフの間だけ預ける</p>
               </a>
             </div>
           </div>
@@ -274,7 +334,7 @@ export default function HotelsDraftPage() {
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400 }}>DogHub箱根仙石原について</h2>
             <ul className="space-y-3 text-[#3C200F] mb-8" style={{ fontSize: "15px", lineHeight: "1.9" }}>
               <li>・箱根町仙石原のワンちゃんのお預かり施設です。カフェとドッグランを併設しています。</li>
-              <li>・ケージではなく、壁に囲まれたお部屋でお預かりします。24時間スタッフが常駐しています。</li>
+              <li>・ケージではなく、木の壁で仕切ったお部屋でお預かりします。24時間スタッフが常駐し、夜もスタッフが建物に泊まっています。</li>
               <li>・お預かり中は、スタッフがドッグランに出します。</li>
               <li>・体重15kgまでのワンちゃんをお預かりしています。</li>
               <li>・定休日は水曜・木曜です。</li>
@@ -284,17 +344,17 @@ export default function HotelsDraftPage() {
             <div className="bg-white mb-8">
               {[
                 { name: "宿泊", price: `${yen(stay.basePrice)}/泊`, time: `お預け ${stay.checkinRange.start}〜${stay.checkinRange.end}／お迎え 翌9:00〜11:00` },
-                { name: "1日（8時間）", price: yen(day.basePrice), time: `お預け ${day.checkinRange.start}〜${day.checkinRange.end}` },
-                { name: "半日（4時間）", price: yen(half.basePrice), time: `お預け ${half.checkinRange.start}〜${half.checkinRange.end}` },
+                { name: "1日（8時間）", price: yen(day.basePrice), time: `お預けの受付 ${day.checkinRange.start}〜${day.checkinRange.end}（お預けから8時間）` },
+                { name: "半日（4時間）", price: yen(half.basePrice), time: `お預けの受付 ${half.checkinRange.start}〜${half.checkinRange.end}（お預けから4時間）` },
               ].map((r) => (
                 <div key={r.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-4 border-b border-[#E5DDD8] last:border-b-0">
                   <p className="text-[#3C200F]" style={{ fontSize: "16px" }}>{r.name}</p>
                   <p className="text-[#B87942]" style={{ fontSize: "18px" }}>{r.price}</p>
-                  <p className="w-full text-[#8F7B65]" style={{ fontSize: "13px" }}>{r.time}</p>
+                  <p className="w-full text-[#6E5C4A]" style={{ fontSize: "13px" }}>{r.time}</p>
                 </div>
               ))}
             </div>
-            <p className="text-[#8F7B65] -mt-5 mb-8" style={{ fontSize: "13px", lineHeight: "1.8" }}>
+            <p className="text-[#6E5C4A] -mt-5 mb-8" style={{ fontSize: "13px", lineHeight: "1.8" }}>
               ※ 料金は1頭あたり・税込。ご予約のお預け時刻からの時間（半日4時間・1日8時間）を過ぎた分や、宿泊で11時を過ぎるお迎えは、1時間ごとに{yen(EXTRA_HOUR_FEE)}（1頭あたり）です。
             </p>
 
@@ -305,13 +365,7 @@ export default function HotelsDraftPage() {
               <li><span className="text-[#B87942] mr-2">2日目 9:00〜11:00</span>宿をチェックアウトして、お迎えに。11時を過ぎても預けたいときは、ご予約のときに半日（〜15時）か1日（〜17時）を付けられます</li>
             </ol>
 
-            <h3 className="text-[#3C200F] mb-4" style={{ fontSize: "20px", fontWeight: 400 }}>夜の過ごし方</h3>
-            <ul className="space-y-3 text-[#3C200F] mb-3" style={{ fontSize: "15px", lineHeight: "1.9" }}>
-              <li>・宿直のスタッフが建物に泊まります。寝る前に見回り、トイレをさせてから休ませます</li>
-              <li>・夜のあいだは、スタッフがカメラで随時見守ります</li>
-              <li>・体調を崩したときは、まず飼い主様にご連絡します。車で約4分のアニマルクリニック仙石原で、診療時間内であれば診ていただけます</li>
-            </ul>
-            <p className="text-[#8F7B65] mb-8" style={{ fontSize: "13px", lineHeight: "1.8" }}>
+                        <p className="text-[#6E5C4A] mb-8" style={{ fontSize: "13px", lineHeight: "1.8" }}>
               ※ お電話の受付は 9:00〜17:00（水曜・木曜は定休日）です。1泊お預けの詳しいご案内は<Link href="/stay" className="text-[#B87942] hover:underline">宿泊お預かりプランのページ</Link>にまとめています。
             </p>
 
@@ -334,7 +388,7 @@ export default function HotelsDraftPage() {
               {faqs.map((f) => (
                 <div key={f.q} className="border-b border-[#E5DDD8] pb-5">
                   <p className="text-[#3C200F] mb-2" style={{ fontSize: "16px", lineHeight: "1.7" }}>Q. {f.q}</p>
-                  <p className="text-[#8F7B65]" style={{ fontSize: "15px", lineHeight: "1.9" }}>{f.a}</p>
+                  <p className="text-[#6E5C4A]" style={{ fontSize: "15px", lineHeight: "1.9" }}>{f.a}</p>
                 </div>
               ))}
             </div>
@@ -369,7 +423,7 @@ function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
           <div className="p-3 md:p-4">
             <h3 className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: 1.5 }}>{h.name}</h3>
             <p className="text-[#B87942] mt-1" style={{ fontSize: "12px" }}>{h.area}・{h.drive}</p>
-            <p className="text-[#8F7B65] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>{h.lead}</p>
+            <p className="text-[#6E5C4A] mt-1" style={{ fontSize: "12px", lineHeight: 1.6 }}>{h.lead}</p>
           </div>
         </Link>
       ))}
@@ -378,10 +432,11 @@ function HotelCards({ hotels }: { hotels: HotelEntry[] }) {
 }
 
 function ArticleList({ title, links }: { title: string; links: ArticleLink[] }) {
+  // 12-12 テスト：「あわせて読む」が3回出て長い＝たたんでおく（リンクはページの中に残る）
   return (
-    <div className="p-5 bg-[#F8F5F0]">
-      <p className="text-[#3C200F] mb-3" style={{ fontSize: "16px" }}>{title}</p>
-      <ul className="space-y-2">
+    <details className="p-5 bg-[#F8F5F0]">
+      <summary className="text-[#3C200F] cursor-pointer" style={{ fontSize: "15px" }}>{title}（{links.length}本）</summary>
+      <ul className="space-y-2 mt-3">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className="text-[#B87942] hover:underline" style={{ fontSize: "14px", lineHeight: "1.7" }}>
@@ -390,6 +445,6 @@ function ArticleList({ title, links }: { title: string; links: ArticleLink[] }) 
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
