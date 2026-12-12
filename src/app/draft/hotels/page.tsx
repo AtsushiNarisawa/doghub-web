@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import Image from "next/image";
 import { PLANS, EXTRA_HOUR_FEE } from "@/types/booking";
-import { reviews } from "@/components/testimonials";
 
 // 🔴 見本（下書き）＝/hotels の作り直し案（12-12 S105・CEO「作り始めて」）。noindex・サイトマップ外・サイト内リンクなし。
 //    本番の /hotels に反映するのは 1/13 以降（転送5本の順位の見張り 12/15〜1/12 が明けてから・CEO の OK 後）。
@@ -69,6 +68,15 @@ const hotels: HotelEntry[] = [
   { name: "リトナ箱根", group: "pet-ok", area: "仙石原", drive: "車で約10分", lead: "愛犬と泊まれるホテル", slug: "hakone-retona-dog-guide", image: "/images/retona-hakone-exterior.jpg" },
   // 2026-11-25 掲載許可（販売促進マネージャー 大槻様）。12/1 グランドオープン
   { name: "THE SCENE hakone yumoto", group: "pet-ok", area: "箱根湯本", drive: "車で約30分", lead: "愛犬と同じお部屋に泊まるホテル（2026年12月1日開業）", slug: "hakone-the-scene-yumoto-dog-guide", image: "/images/thescene-hakone-yumoto-exterior-photo.jpg" },
+];
+
+// Google の口コミ（12-13 CEO「おすすめで入れて」・候補＝marketing/reports/ad_landing_photo_candidates_2026-12-13/C_review_candidates.md）。
+// 本文の一部を抜き出し、省略は「…」。お名前は出さない。様子の連絡（SNS）・シニア犬に触れる声は載せない（12-12 CEO）。
+const googleReviews = [
+  { date: "2026年3月", text: "ザプリンス箱根芦ノ湖に宿泊するのに愛犬を預けましたが、とても優しくて、気さくなご夫婦が運営されており、安心して預けることができました。" },
+  { date: "2026年4月", text: "犬を飼い始めてから20年以上、夫婦水入らず温泉にも行けずにいましたが、今回はDogHubさんの存在を知り、初めて思い切ってお預けしてみましたが、…翌日お迎えに行った瞬間に、嬉しそう〜な愛犬の顔を見て無駄な心配だった！と思い知りました。" },
+  { date: "2026年7月", text: "初めて利用させて頂きましたが、人見知りな子で環境になれるか心配でしたが、スタッフの皆様が、とても温かく迎えて頂き、安心して預ける事ができました。" },
+  { date: "2026年10月", text: "初めてのペットホテル利用で不安でしたが、とても可愛がっていただいてありがとうございました。…箱根旅行の際はまた絶対お願いしたいです。" },
 ];
 
 // あわせて読む（宿ごとの記事はカードから開くので、ここには一般の読みものだけ）
@@ -161,14 +169,11 @@ export default function HotelsDraftPage() {
           }}
         />
 
-        {/* Hero */}
-        <div className="relative">
-          <Image src="/images/img-071.jpg" alt="箱根の宿に泊まる日の愛犬の預け方" className="w-full object-cover" width={700} height={400} priority style={{ height: "clamp(180px, 30vw, 424px)" }} />
-          <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center px-4">
-            <h1 style={{ fontSize: "clamp(22px, 4.5vw, 40px)", fontWeight: 400, lineHeight: 1.4 }}>箱根の宿に泊まる日の、<br />愛犬の預け方</h1>
-            <p className="mt-3 opacity-90" style={{ fontSize: "clamp(13px, 2vw, 16px)", fontWeight: 400, lineHeight: 1.7 }}>
-              「その宿は犬と泊まれる？」の答えごとに。
-            </p>
+        {/* Hero（12-13：受付の写真＝お客様が抱くトイプードルとスタッフ。顔に文字を重ねないよう、題は写真の下に） */}
+        <div>
+          <Image src="/images/doghub-reception-poodle.jpg" alt="DogHub箱根仙石原の受付。飼い主さんに抱かれたトイプードルと、受付をするスタッフ" className="w-full object-cover" width={1200} height={760} priority sizes="100vw" style={{ height: "clamp(220px, 42vw, 460px)", objectPosition: "50% 40%" }} />
+          <div className="bg-white px-6 pt-6 pb-2 text-center">
+            <h1 className="text-[#3C200F]" style={{ fontSize: "clamp(22px, 4.5vw, 36px)", fontWeight: 400, lineHeight: 1.4 }}>箱根の宿に泊まる日の、<br />愛犬の預け方</h1>
           </div>
         </div>
 
@@ -228,6 +233,10 @@ export default function HotelsDraftPage() {
         <section className="py-12 md:py-16 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: 1.5 }}>お部屋と夜のこと</h2>
+            <figure className="mb-8">
+              <Image src="/images/img-036.jpg" alt="DogHub箱根仙石原のお部屋が並ぶ館内（木の壁）" width={1200} height={900} className="w-full h-auto rounded" sizes="(max-width: 768px) 100vw, 896px" />
+              <figcaption className="text-[#6E5C4A] mt-2" style={{ fontSize: "12px" }}>お預かりのお部屋（1頭ずつ、または同じご家族で1部屋）</figcaption>
+            </figure>
             <dl className="space-y-5 text-[#3C200F] mb-10" style={{ fontSize: "15px", lineHeight: "1.9" }}>
               <div>
                 <dt className="text-[#B87942] mb-1" style={{ fontSize: "14px" }}>お部屋</dt>
@@ -245,14 +254,14 @@ export default function HotelsDraftPage() {
 
             <h3 className="text-[#3C200F] mb-4" style={{ fontSize: "18px", fontWeight: 400 }}>ご利用いただいた方の声</h3>
             <div className="space-y-3">
-              {reviews.map((r) => (
-                <figure key={r.name} className="bg-[#F8F5F0] p-4">
+              {googleReviews.map((r) => (
+                <figure key={r.date} className="bg-[#F8F5F0] p-4">
                   <blockquote className="text-[#3C200F]" style={{ fontSize: "15px", lineHeight: 1.8 }}>「{r.text}」</blockquote>
-                  <figcaption className="text-[#6E5C4A] mt-2" style={{ fontSize: "13px" }}>{r.name}（{r.location}・{r.plan}）</figcaption>
+                  <figcaption className="text-[#6E5C4A] mt-2" style={{ fontSize: "13px" }}>Google の口コミより（{r.date}）</figcaption>
                 </figure>
               ))}
             </div>
-            <p className="text-[#6E5C4A] mt-3" style={{ fontSize: "13px" }}>Google の口コミの評価は ★4.9 です。</p>
+            <p className="text-[#6E5C4A] mt-3" style={{ fontSize: "13px" }}>Google の口コミの評価は ★4.9 です（一部を抜き出して載せています）。</p>
           </div>
         </section>
 
