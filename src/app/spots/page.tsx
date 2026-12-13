@@ -171,7 +171,7 @@ const spots: Spot[] = [
     area: "芦ノ湖",
     status: "cond",
     condition: "30kg以下。3・4階デッキはリードで歩ける",
-    note: "30kg以下の犬が乗船でき、乗り降りはキャリーかバギー、3・4階のデッキではリードで歩けます。船によっては客室に入れないため、乗る船を確かめてからどうぞ。大型の子は当店でお預かりできます。",
+    note: "30kg以下の犬が乗船でき、乗り降りはキャリーかバギー、3・4階のデッキではリードで歩けます。船によっては客室に入れないため、乗る船を確かめてからどうぞ。",
     distance: "車で約20分（箱根園港）",
     article: "/news/hakone-ashinoko-dog-guide",
     hp: "https://www.hakone-yuransen.jp/",

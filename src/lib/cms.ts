@@ -271,7 +271,7 @@ const ARTICLE_IMAGES: Record<string, ArticleImage[]> = {
     { keyword: "ゴルフ帰り", images: ["/images/img-036.jpg"] },
   ],
   "hakone-yunessun-pet-guide": [
-    { keyword: "車で約10分", images: [WM.yunessun.url] },
+    { keyword: "車で約15分", images: [WM.yunessun.url] },
     { keyword: "荷物は預かって", images: ["/images/img-029.jpg"] },
   ],
   "hakone-dog-friendly-hotels": [

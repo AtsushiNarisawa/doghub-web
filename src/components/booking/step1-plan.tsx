@@ -645,9 +645,10 @@ export function Step1Plan({ form, onChange, onNext, prefilledPlan = false, autoA
                   <p className="font-medium text-[15px]">{plan.name}</p>
                   <p className="text-[14px] text-[#6B5B4E] mt-1">{plan.description}</p>
                   <p className="text-[14px] text-[#B87942] mt-1">
-                    {/* 日帰りは「預けられる時刻の幅」と「預かる長さ」を分けて書く（「9:00〜13:00（4時間）」は午前だけに読める） */}
+                    {/* 日帰りは「ご予約できる時刻の幅」と「預かる長さ」を分けて書く（「9:00〜13:00（4時間）」は午前だけに読める）。
+                        1日は時間枠で書く＝「7〜9時の間にお預け」は 10時に着く人が使えないと読める（12-13 CEO・/sightseeing と同じ言い回し） */}
                     {plan.maxHours
-                      ? `${plan.checkinRange.start.replace(/^0/, "")}〜${plan.checkinRange.end.replace(/^0/, "")}の間にお預け・そこから${plan.maxHours}時間`
+                      ? `${plan.checkinRange.start.replace(/^0/, "")}〜${plan.checkinRange.end.replace(/^0/, "")}にご予約・そこから${plan.maxHours}時間${plan.id === "8h" ? "（9時のご予約なら 9:00〜17:00）" : ""}`
                       : `お預け ${plan.checkinRange.start}〜${plan.checkinRange.end}`}
                     {plan.checkoutInfo ? `／${plan.checkoutInfo}` : ""}
                   </p>

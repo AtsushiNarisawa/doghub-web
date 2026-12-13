@@ -121,10 +121,10 @@ export default function EightHourPage() {
                     <p>スポット（1時間）：<span className="text-[#B87942]" style={{ fontSize: "24px" }}>¥1,100</span></p>
                   </div>
                   <div className="mt-4 pt-4 border-t border-[#E5DDD8] text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "2" }}>
-                    <p>お預け：7時〜9時の間（7時より前は承っておりません）</p>
-                    <p>ご予約のお預け時刻から8時間が基本料金（例：7時にお預け→15時まで／9時にお預け→17時まで）</p>
+                    <p>ご予約の時刻：7時・8時・9時（7時より前は承っておりません）</p>
+                    <p>ご予約の時刻から8時間が基本料金（例：7時のご予約→15時まで／9時のご予約→17時まで）。ご予約の時刻より遅くお越しいただいても料金は同じです</p>
                     <p>過ぎた分は1時間ごとに¥1,100（1頭あたり）。お迎えは17時まで</p>
-                    <p className="mt-1 text-[#B87942]" style={{ fontSize: "14px" }}>例：7時にお預けで16時お迎えなら¥6,600、17時なら¥7,700</p>
+                    <p className="mt-1 text-[#B87942]" style={{ fontSize: "14px" }}>例：7時のご予約で16時お迎えなら¥6,600、17時なら¥7,700</p>
                     <p className="mt-2 text-[#8F7B65]" style={{ fontSize: "14px" }}>※料金は1頭あたり・税込です。スポット（1時間）はお電話でのご予約です。</p>
                   </div>
                 </div>

@@ -374,7 +374,7 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
   "hakone-owakudani-dog-guide": [
     { label: "大涌谷観光中のお預かり", href: "/4h", description: "半日プラン¥3,300" },
     { label: "観光の後に温泉へ", href: "/onsen", description: "仙石原・小涌谷の温泉施設" },
-    { label: "ロープウェイ＋芦ノ湖も行くなら", href: "/service", description: "1日プラン¥5,500で大涌谷→芦ノ湖コース" },
+    { label: "ロープウェイ＋芦ノ湖も行くなら", href: "/8h", description: "1日プラン¥5,500で大涌谷→芦ノ湖コース" },
     { label: "帰りに仙石原の美術館へ", href: "/museum", description: "ポーラ・ガラスの森の館内は犬NG。半日¥3,300でお預かり" },
   ],
   "hakone-dog-lunch-guide": [
