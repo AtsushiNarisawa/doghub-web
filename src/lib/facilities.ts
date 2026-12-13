@@ -9,6 +9,14 @@
 //   文と写真は DogHub でもそのまま使ってよい（12-13 CEO・箱根全山マップ由来の写真6枚も可）。犬の条件の細目は WanWalk に無い＝当店が公式で書く。
 // - photoOrigin：今の img の出どころ。facility＝施設提供／unknown＝旧サイト（Wix）から移した写真で記録なし（作り直しで外す）／none＝写真なし。
 // - memo：内向きのメモ（画面に出さない）。次に確かめることを書く。
+// ── 12-13 S106 /spots 作り直し用に足した項目（今の /spots は読まない。見本 /draft/spots が読む）──
+// - intro：紹介文。introOrigin＝wanwalk-facility（WanWalk の文で施設が確かめたもの・書き換えずに写す）／
+//   wanwalk（WanWalk の文・施設は未確認・書き換えずに写す）／doghub（当店作成＝今の note からお預かりの一言を除いて写したもの）。
+//   WanWalk の文は https://wanwalk.jp/hakone/dog-map の配信データ（12-13 取得）から。海賊船は公式と食い違うため使わない（memo）。
+// - photo：新しい写真。origin＝facility（施設提供）／dmo（箱根全山マップ由来・12-13 CEO 使用可）。consent＝同意の範囲。
+//   出どころの記録が無い写真（photoOrigin: unknown の img）は photo に入れない。
+// - careLine：「この間はお預かりできます」の一言。犬が入れないスポットと、条件が厳しく預ける人が多い所にだけ・1スポットに1つ。
+// - season：休園など時期の注意（公式の記載から）。
 // 公式での確認＝2026-12-13（marketing/reports/site_v2_research5_facility_data_2026-12-13.md と同日の公式サイトの読み取り）。
 
 export type FacilityStatus = "ok" | "cond" | "ng";
@@ -31,6 +39,11 @@ export type Facility = {
   gmaps: string;
   img?: string;
   credit?: string;
+  intro?: string;
+  introOrigin?: "wanwalk-facility" | "wanwalk" | "doghub";
+  photo?: { src: string; credit: string; origin: "facility" | "dmo"; consent: string };
+  careLine?: string;
+  season?: string;
 };
 
 export const FACILITY_AREAS: FacilityArea[] = ["仙石原", "強羅", "芦ノ湖", "大涌谷・小涌谷"];
@@ -53,6 +66,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.lalique-museum.com/",
     gmaps: "https://maps.google.com/?q=箱根ラリック美術館",
     img: "/images/img-075.jpg",
+    intro: "館内はペットのご利用をご遠慮いただいています。庭園やカフェの扱いは公式に記載がないため、気になる方は来館前に美術館へご確認ください。",
+    introOrigin: "doghub",
+    careLine: "館内をご覧になる間は、当店でお預かりできます。",
   },
   {
     name: "仙石原すすき草原",
@@ -70,6 +86,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.hakone.or.jp/",
     gmaps: "https://maps.google.com/?q=仙石原すすき草原",
     img: "/images/img-051.png",
+    intro: "秋には金色のすすきが山裾に広がる、「かながわの景勝50選」選定の自然スポット。草原を貫く一本道の遊歩道をリードを付けた愛犬とゆっくり散策でき、外輪山と湿原が調和した景色を楽しめる。24時間開放されており、四季を通じて気軽に立ち寄れる箱根を代表する野外スポット。",
+    introOrigin: "wanwalk",
+    photo: { src: "/images/spots/sengokuhara-susuki.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "箱根ガラスの森美術館",
@@ -87,6 +106,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.hakone-garasunomori.jp/",
     gmaps: "https://maps.google.com/?q=箱根ガラスの森美術館",
     img: "/images/img-054.png",
+    intro: "館内だけでなく、屋外の庭園やレストランにも犬は入れません。",
+    introOrigin: "doghub",
+    careLine: "庭園の散策も含めて一緒には回れないため、ご覧になる間は当店でお預かりできます。",
   },
   {
     name: "箱根湿生花園",
@@ -104,6 +126,11 @@ export const FACILITIES: Facility[] = [
     hp: "https://hakone-shisseikaen.com/",
     gmaps: "https://maps.google.com/?q=箱根湿生花園",
     img: "/images/img-065.png",
+    intro: "仙石原に広がる植物園。湿原植物200種を含む約1,700種の草花が四季ごとに咲き競う。愛犬は抱っこするかカートに乗せて、木道や砂利道を一緒に巡ることができる。春から夏は花々とのフォト撮影にも適した環境。",
+    introOrigin: "wanwalk",
+    photo: { src: "/images/spots/shisseikaen.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
+    careLine: "カートの貸し出しはありません。カートがない日は、園内を回る間だけ当店でお預かりできます。",
+    season: "12月1日〜翌年3月19日は冬季休園（公式）",
   },
   {
     name: "ポーラ美術館",
@@ -121,6 +148,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.polamuseum.or.jp/",
     gmaps: "https://maps.google.com/?q=ポーラ美術館",
     img: "/images/img-005.png",
+    intro: "仙石原の深い森に抱かれた、印象派から現代アートまで多彩なコレクションで知られる美術館。館内への愛犬の同伴はできないが、全長約1kmの「森の遊歩道」ではリード着用で愛犬と散策が楽しめる。ブナやヒメシャラの木立と野鳥の声に包まれた静かな時間が、愛犬にとっても心地よい散歩となる。駐車場は有料で、入館しない場合も料金がかかる。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/pola-museum-owner.jpg", credit: "写真提供：ポーラ美術館", origin: "facility", consent: "施設提供・WanWalk 向けに書面同意（08-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "金時山",
@@ -135,6 +165,8 @@ export const FACILITIES: Facility[] = [
     distance: "車で約7分（公時神社の登山口）",
     article: "/news/spring-walk-guide",
     gmaps: "https://maps.google.com/?q=金時山 公時神社登山口",
+    intro: "山頂までの登山道は、犬連れには負担が大きめです。ふもとの林道を少し歩くだけでも十分に気分が変わります。未舗装の区間があり、足が汚れやすい点はご注意を。",
+    introOrigin: "doghub",
   },
   // ── 強羅 ──
   {
@@ -153,6 +185,9 @@ export const FACILITIES: Facility[] = [
     gmaps: "https://maps.google.com/?q=ニコライ バーグマン 箱根 ガーデンズ",
     img: "/images/nicolai-bergmann-hakone-gardens.jpg",
     credit: "写真提供：ニコライ バーグマン 箱根 ガーデンズ",
+    intro: "強羅の森の斜面に広がる、デンマーク出身のフラワーアーティスト ニコライ・バーグマンの庭園。ウッドチップを敷いた小道をたどり、季節の花やボタニカル オブジェ、パビリオンをめぐる園内を、愛犬と一緒に散策できる。カフェ「NOMU hakone」ではテラス席で愛犬と過ごせ、テイクアウトをピクニック バスケットで受け取って園内の好きな場所で味わうこともできる。毎週水曜日は休園。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/nicolai-bergmann-hakone-gardens.jpg", credit: "写真提供：ニコライ バーグマン 箱根 ガーデンズ", origin: "facility", consent: "施設提供・メール同意（10-23）。DogHub での使用は 10-26 CEO 指示・12-13 CEO 決定 #19" },
   },
   {
     name: "箱根強羅公園",
@@ -170,6 +205,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.hakonenavi.jp/gorapark/",
     gmaps: "https://maps.google.com/?q=箱根強羅公園",
     img: "/images/img-025.png",
+    intro: "1914年（大正3年）開園のフランス式整形庭園。斜面に広がる緑豊かな園内を、リード着用で愛犬とともに散策できる。屋内施設と白雲洞茶苑の敷地は同伴できないが、それ以外の屋外の園路と一色堂茶廊のテラス席では愛犬を傍に置ける。箱根登山ケーブルカーの公園下駅が正門、公園上駅が西門の最寄り。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/gora-park.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "彫刻の森美術館",
@@ -187,6 +225,9 @@ export const FACILITIES: Facility[] = [
     hp: "https://www.hakone-oam.or.jp/",
     gmaps: "https://maps.google.com/?q=彫刻の森美術館",
     img: "/images/img-060.png",
+    intro: "屋外展示が中心の美術館ですが、屋外も含めて全エリアでペットは入れません。キャリーやカートに入れていても不可です（補助犬を除く）。",
+    introOrigin: "doghub",
+    careLine: "広い敷地をゆっくり回る間は、当店でお預かりできます。",
   },
   // ── 芦ノ湖 ──
   {
@@ -195,7 +236,7 @@ export const FACILITIES: Facility[] = [
     policySource: { kind: "official", url: "https://www.hakonenavi.jp/faq/", checked: "2026-12", says: "港内・船内・デッキとも全身が入るペットケージで乗船" },
     wanwalk: "text",
     photoOrigin: "none",
-    memo: "WanWalk の文は「デッキでは抱っこ」（2026-08-19 小田急箱根の修正）で公式 FAQ と食い違う＝WanWalk の文をそのまま写さない。体重の制限は公式に記載なし",
+    memo: "WanWalk の文は「デッキでは抱っこ」（2026-08-19 小田急箱根の修正）で公式 FAQ と食い違う＝WanWalk の文をそのまま写さない。体重の制限は公式に記載なし。12-13 /spots 見本：紹介文（intro）は空のまま。WanWalk の文＝「芦ノ湖の箱根町港・元箱根港・桃源台港を結ぶ観光船。愛犬はケージ等の利用で乗船でき、屋外デッキでは抱っこで湖上の景色を一緒に楽しめる。富士山と芦ノ湖を湖上から望む箱根定番の犬連れ体験。」（デッキの扱いを公式か小田急箱根に確かめてから使う）。写真 kaizokusen.jpg は WanWalk で公式サイトの写真・「異議なし」で許諾扱い＝DogHub 側の同意は未確認のため見本では使わない",
     area: "芦ノ湖",
     status: "cond",
     condition: "港・船内・デッキとも全身が入るケージに",
@@ -204,6 +245,7 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-ropeway-pirate-ship-dog-guide",
     hp: "https://www.hakonenavi.jp/hakone-kankosen/",
     gmaps: "https://maps.google.com/?q=箱根海賊船 桃源台港",
+    careLine: "ケージを抱えての乗り降りや桟橋での待ち時間が大変な日は、乗船する間だけ当店でお預かりできます。",
   },
   {
     name: "芦ノ湖遊覧船",
@@ -220,6 +262,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-ashinoko-dog-guide",
     hp: "https://www.hakone-yuransen.jp/",
     gmaps: "https://maps.google.com/?q=芦ノ湖遊覧船 箱根園港",
+    intro: "芦ノ湖を約40分で周遊する遊覧船。愛犬と乗船でき、3〜4階の屋外デッキではリードを着けて歩ける。客室を利用できるのは「大茶会」だけで（3階の茶BARは不可）、「SORAKAZE」は客室内に入ることができない。湖面から望む富士山と箱根の山並みを愛犬と共有できる、箱根ならではの体験。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/ashinoko-yuransen.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来・施設が書面同意（08-21）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "箱根園水族館",
@@ -236,6 +281,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-en-dog-guide",
     hp: "https://www.princehotels.co.jp/amuse/hakone-en/suizokukan/",
     gmaps: "https://maps.google.com/?q=箱根園水族館",
+    intro: "芦ノ湖畔に位置する森の水族館。愛犬はふたの閉まるケージやカート、バッグに入れて、館内の展示を巡ることができる。バイカルアザラシとゴマフアザラシが暮らす「アザラシ広場」だけは、動物同士の感染症とストレスを防ぐため入場できない。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/hakoneen-aquarium.jpg", credit: "写真提供：箱根園水族館", origin: "facility", consent: "施設提供・WanWalk 向けに書面同意（08-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "箱根 駒ヶ岳ロープウェー",
@@ -252,6 +300,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-en-dog-guide",
     hp: "https://www.princehotels.co.jp/amuse/hakone-en/ropeway/",
     gmaps: "https://maps.google.com/?q=箱根 駒ヶ岳ロープウェー",
+    intro: "芦ノ湖畔から約7分間の空中散歩で、駒ヶ岳山頂（標高1,356m）へ。山頂デッキ「芦ノソラ」からは富士山と芦ノ湖を望み、リードを付けて愛犬と雄大な景色の中を歩ける。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/komagatake-ropeway.jpg", credit: "写真提供：箱根 駒ヶ岳ロープウェー", origin: "facility", consent: "施設提供・WanWalk 向けに書面同意（08-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "箱根神社",
@@ -268,6 +319,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-jinja-dog-guide",
     hp: "https://hakonejinja.or.jp/",
     gmaps: "https://maps.google.com/?q=箱根神社",
+    intro: "芦ノ湖畔に佇む、箱根を代表するパワースポット。境内の参道はリード着用で愛犬と散策できる。湖面に立つ平和の鳥居は犬連れにも人気の撮影スポットで、早朝の静かな時間帯が心地よい。",
+    introOrigin: "wanwalk",
+    photo: { src: "/images/spots/hakone-jinja.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "恩賜箱根公園",
@@ -284,6 +338,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-ashinoko-dog-guide",
     hp: "https://www.pref.kanagawa.jp/docs/tu5/cnt/f6599/p19701.html",
     gmaps: "https://maps.google.com/?q=恩賜箱根公園",
+    intro: "芦ノ湖と富士山を望む風光明媚な県立公園。箱根離宮跡地に整備された園内には、四季折々の草花が楽しめる庭園や広場が広がり、リード着用で愛犬とともに散策できる。箱根関所や元箱根にも近く、箱根観光とあわせて立ち寄りやすい。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/onshi-hakone-park.jpg", credit: "写真提供：恩賜箱根公園", origin: "facility", consent: "施設提供・WanWalk 向けに書面同意（08-21）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "成川美術館",
@@ -291,7 +348,7 @@ export const FACILITIES: Facility[] = [
     policySource: { kind: "unverified", url: "https://www.narukawamuseum.co.jp/about/guide.html", checked: "", says: "公式（ご利用案内）にペットの記載なし" },
     wanwalk: "text",
     photoOrigin: "none",
-    memo: "当店の「小型犬のみ・足を床につけない」が今も有効か未確認＝施設に電話で確かめる。WanWalk の文には大きさの条件なし。写真は箱根全山マップ由来 narukawa-museum-dmo.jpg（使用可）",
+    memo: "当店の「小型犬のみ・足を床につけない」が今も有効か未確認＝施設に電話で確かめる。WanWalk の文には大きさの条件なし。写真は箱根全山マップ由来 narukawa-museum-dmo.jpg（使用可）。12-13：WanWalk の紹介文（intro）は「展示室・展望エリアまで同伴できる」で大きさの条件なし＝condition と並べて出すと受け取り方がずれうる。WanWalk 側で 12-05 に「吠えない」を削っているため introOrigin は wanwalk（施設の確認つきとしない）",
     area: "芦ノ湖",
     status: "cond",
     condition: "小型犬のみ。抱っこ・カートで足を床につけない",
@@ -300,6 +357,9 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-museum-dog-guide",
     hp: "http://www.narukawamuseum.co.jp/",
     gmaps: "https://maps.google.com/?q=成川美術館",
+    intro: "芦ノ湖と富士山を一望するガラス張り展望ラウンジが印象的な日本画美術館。日本画4,000点余りを収蔵し、愛犬は展示室・展望エリアまで同伴できる。ティーラウンジ「季節風」のみ愛犬との利用はできない。",
+    introOrigin: "wanwalk",
+    photo: { src: "/images/spots/narukawa-museum.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   // ── 大涌谷・小涌谷 ──
   {
@@ -317,6 +377,10 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-ropeway-pirate-ship-dog-guide",
     hp: "https://www.hakonenavi.jp/hakone-ropeway/",
     gmaps: "https://maps.google.com/?q=箱根ロープウェイ 桃源台駅",
+    intro: "桃源台〜早雲山を結ぶ箱根ロープウェイ。愛犬はふたの閉まるケージやキャリーに入れて同乗でき、大涌谷駅の新スポット「ちきゅうの谷」では、リードを付けて愛犬と散策できる。硫黄ガスが常時発生するエリアのため、短頭種や呼吸器の弱い愛犬には特に配慮が必要。",
+    introOrigin: "wanwalk-facility",
+    photo: { src: "/images/spots/hakone-ropeway.jpg", credit: "写真提供：箱根ロープウェイ", origin: "facility", consent: "施設提供・WanWalk 向けに書面同意（08-19）。DogHub での使用は 12-13 CEO 決定 #19" },
+    careLine: "ケージなしで身軽に乗りたい日は、乗る間だけ当店でお預かりできます。",
   },
   {
     name: "大涌谷",
@@ -333,6 +397,8 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-owakudani-dog-guide",
     hp: "https://www.hakonenavi.jp/owakudani/",
     gmaps: "https://maps.google.com/?q=大涌谷",
+    intro: "屋外はリードで散策できますが、火山ガスが出ている場所です。体の小さい子や呼吸が弱い子には負担になることがあり、ガスの濃い日は立入規制もあります。",
+    introOrigin: "doghub",
   },
   {
     name: "岡田美術館",
@@ -349,6 +415,7 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-museum-dog-guide",
     hp: "https://www.okada-museum.com/",
     gmaps: "https://maps.google.com/?q=岡田美術館",
+    careLine: "展示をじっくり見ると時間がかかる美術館なので、半日のお預かりが合います。",
   },
   {
     name: "箱根小涌園ユネッサン",
@@ -365,6 +432,7 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-yunessun-pet-guide",
     hp: "https://www.yunessun.com/",
     gmaps: "https://maps.google.com/?q=箱根小涌園ユネッサン",
+    careLine: "水着のエリアと森の湯の両方を回ると一日がかりになるので、1日（8時間）のお預かりが合います。",
   },
 ];
 
