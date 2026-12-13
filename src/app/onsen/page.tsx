@@ -149,36 +149,29 @@ export default function OnsenPage() {
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 400, lineHeight: "1.5" }}>
               箱根の日帰り温泉、犬連れで入れるところはある？
             </h2>
-            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              「犬連れで温泉」には、いくつかの楽しみ方があります。目的に合わせてお選びください（2026年12月 各施設の公式サイトで確認）。
-            </p>
-            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>1. 日帰りで、犬と一緒に同じお湯に入りたい</h3>
-            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              公式サイトで確かめた範囲では、箱根の日帰り温泉で、飼い主さんと愛犬が同じお湯に入れる所は見当たりませんでした。犬と一緒にお湯を楽しみたい方は、下の2や4をご覧ください。
-            </p>
-            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>2. 愛犬にも温泉を楽しませてあげたい</h3>
-            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              <b>湯遊び処 箱根の湯</b>（箱根湯本）に、犬専用の露天風呂があります。ご利用はお電話での予約制で、雨の日はお休みです。対象の大きさや料金は<a href="https://www.hakonenoyu.co.jp/hotspring/pet.php" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>でご確認ください。
-            </p>
-            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>3. 愛犬と出かけて、飼い主さんが温泉に入るあいだの過ごし方</h3>
-            <ul className="text-[#3C200F] mb-4 space-y-3 pl-5 list-disc" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "1.9" }}>
-              <li>
-                <b>施設の中で愛犬と過ごす</b>：湯遊び処 箱根の湯には、愛犬と一緒にくつろげるお部屋があります。<b>天成園</b>（箱根湯本）には、館内をご利用のお客様が無料で使える犬用のケージ「わんわんハウス」があります（<a href="https://www.tenseien.co.jp/facilities/" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>）。
+            <ul className="divide-y divide-[#E5DDD8] border-y border-[#E5DDD8] mb-3">
+              <li className="flex flex-col sm:flex-row sm:gap-4 py-3">
+                <span className="sm:w-56 shrink-0 text-[#8F7B65]" style={{ fontSize: "14px" }}>犬と同じお湯に入りたい（日帰り）</span>
+                <span className="text-[#3C200F]" style={{ fontSize: "16px" }}>箱根では見当たりませんでした</span>
               </li>
-              <li>
-                <b>温泉の前にDogHubに預ける</b>：お預かり中はスタッフがお世話をしますので、身軽に温泉を楽しめます。仙石原の温泉なら車で数分です。
+              <li className="flex flex-col sm:flex-row sm:gap-4 py-3">
+                <span className="sm:w-56 shrink-0 text-[#8F7B65]" style={{ fontSize: "14px" }}>愛犬も温泉に入れたい</span>
+                <span className="text-[#3C200F]" style={{ fontSize: "16px" }}>湯遊び処 箱根の湯の犬専用露天風呂（電話予約）<a href="https://www.hakonenoyu.co.jp/hotspring/pet.php" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式</a></span>
+              </li>
+              <li className="flex flex-col sm:flex-row sm:gap-4 py-3">
+                <span className="sm:w-56 shrink-0 text-[#8F7B65]" style={{ fontSize: "14px" }}>入浴中も館内で愛犬と</span>
+                <span className="text-[#3C200F]" style={{ fontSize: "16px" }}>箱根の湯のお部屋／天成園の犬用ケージ <a href="https://www.tenseien.co.jp/facilities/" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式</a></span>
+              </li>
+              <li className="flex flex-col sm:flex-row sm:gap-4 py-3">
+                <span className="sm:w-56 shrink-0 text-[#8F7B65]" style={{ fontSize: "14px" }}>入浴中は預けて身軽に</span>
+                <span className="text-[#3C200F]" style={{ fontSize: "16px" }}>DogHubへ（半日4時間 ¥3,300）</span>
+              </li>
+              <li className="flex flex-col sm:flex-row sm:gap-4 py-3">
+                <span className="sm:w-56 shrink-0 text-[#8F7B65]" style={{ fontSize: "14px" }}>泊まりで客室風呂を愛犬と</span>
+                <span className="text-[#3C200F]" style={{ fontSize: "16px" }}>宿ごとに決まりあり。予約前に宿へ</span>
               </li>
             </ul>
-            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>4. お泊まりで、お部屋のお風呂を愛犬と</h3>
-            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              犬と泊まれる宿には、お部屋に露天風呂がある所もあります。愛犬がお湯に入れるかどうかは宿ごとに決まりがありますので、ご予約の前に宿へお確かめください。
-            </p>
-            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              車の中で待たせるのも、夏は熱中症・冬は低温のリスクがあります。でも、だからといって箱根の温泉を諦めるのはもったいない。
-            </p>
-            <p className="text-[#3C200F]" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              うちのお客さまで一番多いのは「<b>犬はDogHubに預けて、飼い主さんだけ温泉を満喫する</b>」スタイル。半日4時間¥3,300で、日帰り温泉＋ランチがちょうど収まる時間配分です。
-            </p>
+            <p className="text-[#8F7B65]" style={{ fontSize: "12px" }}>2026年12月 各施設の公式サイトで確認</p>
           </div>
         </section>
 
