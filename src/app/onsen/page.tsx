@@ -86,7 +86,7 @@ const faqJsonLd = {
       "name": "箱根で犬と一緒に入れる日帰り温泉はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ほぼありません。箱根湯本の「箱根の湯」には犬専用の露天風呂と愛犬と休める個室があり、箱根湯寮の貸切風呂にもペット可プランがありますが、数は限られます。また箱根湯本の天成園には、利用者向けの犬の預かり施設（わんわんハウス）があります。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。"
+        "text": "限られます。公式サイトで確かめられたのは、箱根湯本の「湯遊び処 箱根の湯」の犬専用の露天風呂（お電話で予約・雨の日は中止）と、犬と一緒に休めるお部屋です。箱根湯本の天成園には、館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス・お世話は飼い主さん）があります（2026年12月 各施設の公式サイトで確認）。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。"
       }
     },
     {
@@ -94,7 +94,7 @@ const faqJsonLd = {
       "name": "DogHubに愛犬を預けて温泉に行く場合の料金は？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "日帰り温泉とランチなら半日プラン（4時間¥3,300）がちょうどいい時間配分です。1時間¥1,100のスポット利用も可能で、温泉だけサッと楽しむ使い方もできます。宿泊プランは¥7,700/泊。"
+        "text": "日帰り温泉＋ランチなら半日（4時間）¥3,300がちょうどいい時間配分です。温泉のあとに観光も回る日は1日（8時間）¥5,500。Web予約では半日・1日・宿泊を選べます。1時間からのスポット利用（1時間¥1,100）はお電話でのご予約です。宿泊プランは¥7,700/泊。料金は1頭あたり（税込）です。"
       }
     },
     {
@@ -160,7 +160,18 @@ export default function OnsenPage() {
               箱根の日帰り温泉、犬連れで入れるところはある？
             </h2>
             <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              正直に言うと、<b>箱根で犬と一緒に入れる温泉はほぼありません</b>。箱根湯本の「箱根の湯」（犬専用の露天風呂・愛犬と休める個室）や箱根湯寮の貸切風呂（ペット可プラン）など一部に限られ、箱根湯本の天成園には利用者向けの犬の預かり施設（わんわんハウス）があります。仙石原・強羅・小涌谷で「犬連れで気軽に日帰り温泉」は難しいのが実情です。
+              <b>箱根で犬と一緒に入れる日帰り温泉は限られます</b>。公式サイトで確かめられたのは次の2か所です（2026年12月確認）。
+            </p>
+            <ul className="text-[#3C200F] mb-4 space-y-3 pl-5 list-disc" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "1.9" }}>
+              <li>
+                <b>湯遊び処 箱根の湯</b>（箱根湯本）：犬専用の露天風呂と、犬と一緒に休めるお部屋があります。露天風呂はお電話で予約・雨の日は中止。対象の大きさや料金は<a href="https://www.hakonenoyu.co.jp/hotspring/pet.php" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>でご確認ください。
+              </li>
+              <li>
+                <b>天成園</b>（箱根湯本）：館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス）があります。お世話は飼い主さんがします（<a href="https://www.tenseien.co.jp/facilities/" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>）。
+              </li>
+            </ul>
+            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
+              仙石原・強羅・小涌谷で「犬連れで気軽に日帰り温泉」は難しいのが実情です。
             </p>
             <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
               車の中で待たせるのも、夏は熱中症・冬は低温のリスクがあります。でも、だからといって箱根の温泉を諦めるのはもったいない。
@@ -195,12 +206,12 @@ export default function OnsenPage() {
                       <p className="text-[#8F7B65]" style={{ fontSize: "14px" }}>日帰り温泉＆ランチにぴったり</p>
                     </div>
                     <div>
-                      <p className="text-[#B87942]" style={{ fontSize: "14px" }}>スポット利用（1時間〜）</p>
-                      <p style={{ fontSize: "24px" }}>¥1,100</p>
-                      <p className="text-[#8F7B65]" style={{ fontSize: "14px" }}>「温泉だけ入りたい」なら2〜3時間でOK</p>
+                      <p className="text-[#B87942]" style={{ fontSize: "14px" }}>1日お預かり（8時間）</p>
+                      <p style={{ fontSize: "24px" }}>¥5,500</p>
+                      <p className="text-[#8F7B65]" style={{ fontSize: "14px" }}>温泉のあとに美術館や観光も回る日に</p>
                     </div>
                   </div>
-                  <p className="text-[#8F7B65] mt-3" style={{ fontSize: "13px" }}>※表示料金はすべて税込です。</p>
+                  <p className="text-[#8F7B65] mt-3" style={{ fontSize: "13px", lineHeight: "1.8" }}>※料金は1頭あたり（税込）です。Web予約では半日・1日・宿泊を選べます。1時間からのスポット利用（1時間¥1,100）はお電話（0460-80-0290）でのご予約です。</p>
                 </div>
 
                 <a
@@ -279,13 +290,13 @@ export default function OnsenPage() {
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
                 <h3 className="text-[#3C200F] mb-3" style={{ fontSize: "17px", fontWeight: 500 }}>Q. 箱根で犬と一緒に入れる日帰り温泉はありますか？</h3>
                 <p className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "1.9" }}>
-                  ほぼありません。箱根湯本の「箱根の湯」には犬専用の露天風呂と愛犬と休める個室があり、箱根湯寮の貸切風呂にもペット可プランがありますが、数は限られます。また箱根湯本の天成園には、利用者向けの犬の預かり施設（わんわんハウス）があります。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。
+                  限られます。公式サイトで確かめられたのは、箱根湯本の「湯遊び処 箱根の湯」の犬専用の露天風呂（お電話で予約・雨の日は中止）と、犬と一緒に休めるお部屋です。箱根湯本の天成園には、館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス・お世話は飼い主さん）があります（2026年12月 各施設の公式サイトで確認）。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。
                 </p>
               </div>
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
                 <h3 className="text-[#3C200F] mb-3" style={{ fontSize: "17px", fontWeight: 500 }}>Q. DogHubに預けるとどのくらいの料金ですか？</h3>
                 <p className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "1.9" }}>
-                  日帰り温泉＋ランチなら半日プラン（4時間 ¥3,300）がちょうどいい時間配分です。1時間¥1,100のスポット利用（お電話でのご予約）もあるので、「温泉だけサッと」という使い方もできます。宿泊プランは¥7,700/泊。
+                  日帰り温泉＋ランチなら半日（4時間）¥3,300がちょうどいい時間配分です。温泉のあとに観光も回る日は1日（8時間）¥5,500。Web予約では半日・1日・宿泊を選べます。1時間からのスポット利用（1時間¥1,100）はお電話でのご予約です。宿泊プランは¥7,700/泊。料金は1頭あたり（税込）です。
                 </p>
               </div>
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
@@ -345,17 +356,6 @@ export default function OnsenPage() {
             <p className="mb-4" style={{ fontSize: "14px", fontWeight: 400 }}>はじめてご利用の方はご予約前に必ずこちらをご覧ください</p>
             <Link href="/guide" className="inline-flex items-center gap-2 border border-white text-white px-8 py-3 hover:bg-white hover:text-[#3C200F] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>
               ご利用ガイド・注意事項はこちら →
-            </Link>
-          </div>
-        </section>
-
-        <section className="px-6 py-6 bg-white border-t border-[#E5DDD8]">
-          <div className="max-w-7xl mx-auto text-center space-y-2">
-            <Link href="/news/hakone-summer-dog-guide" className="block text-[#B87942] hover:underline" style={{ fontSize: "15px" }}>
-              夏の箱根は避暑地｜犬連れで涼しく過ごすガイド →
-            </Link>
-            <Link href="/news/hakone-dog-heatstroke-guide" className="block text-[#B87942] hover:underline" style={{ fontSize: "15px" }}>
-              犬の熱中症対策｜夏のお出かけ前に →
             </Link>
           </div>
         </section>
