@@ -21,8 +21,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-autumn-dog-guide": {
     subtext: "ケージが苦手な子、ゴルフでコースに出る日に。完全個室で過ごしながら、スタッフがドッグランに出します。半日¥3,300、1日（8時間）¥5,500。1日は早朝7時から。",
-    href: "/service",
-    btnLabel: "お預かりプラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
   "hakone-dog-sick-during-trip": {
     subtext: "24時間スタッフ常駐・完全個室。車で4分のアニマルクリニック仙石原と提携しています（受診はクリニックの診療時間内）。宿泊1泊¥7,700、日帰りは半日¥3,300。",
@@ -31,8 +31,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-summer-dog-guide": {
     subtext: "ユネッサンや美術館など犬NGスポットの間に。完全個室と屋根付きドッグランで、暑い車内に待たせずに済みます。半日¥3,300、1日¥5,500。",
-    href: "/service",
-    btnLabel: "夏のお預かりプラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
   "hakone-dog-heatstroke-guide": {
     subtext: "空調のきいた完全個室と屋根付きドッグランで、夏の暑さから愛犬を守ります。暑い時間帯やNGスポットの間だけでも。半日¥3,300、1日¥5,500。",
@@ -66,8 +66,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-dog-trip-guide": {
     subtext: "温泉・美術館・ユネッサンなど、ペット不可スポットも安心。観光中の暑い時間だけでも、涼しい個室でお預かりします。半日¥3,300、1日¥5,500。",
-    href: "/service",
-    btnLabel: "お預かりプラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
   "spring-walk-guide": {
     subtext: "仙石原すすき草原から徒歩圏内。愛犬同伴OKのカフェでおむすび＆スープはいかがですか？（土日祝のご提供）",
@@ -121,8 +121,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-dog-spot-sengokuhara": {
     subtext: "ペットホテル・カフェ・ドッグランが仙石原の中心にあります。",
-    href: "/service",
-    btnLabel: "DogHubのサービスを見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
   "hakone-dog-hotel-cost-comparison": {
     subtext: "24時間スタッフ常駐・個室・ドッグラン併設。飼い主さんは憧れの旅館を満喫できます。",
@@ -171,13 +171,13 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-gw-spring-dog-guide": {
     subtext: "GW期間は混み合います。宿泊・半日プランともに早めのご予約がおすすめです。",
-    href: "/service",
-    btnLabel: "プラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
   "hakone-dog-day-trip": {
     subtext: "半日¥3,300。仙石原を拠点に美術館も温泉も効率よく。",
-    href: "/service",
-    btnLabel: "日帰りプラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "日帰りのお預かりを見る",
   },
   "pet-hotel-first-time-tips": {
     subtext: "完全個室で安心。まずは1時間¥1,100のスポット利用から始められます。",
@@ -276,8 +276,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-gw-traffic-route-guide": {
     subtext: "乙女峠を越えて仙石原に着いたら、犬NGの施設もあります。到着後の観光の間、個室で愛犬をお預かりします。半日¥3,300、1日¥5,500。",
-    href: "/service",
-    btnLabel: "お預かりプラン・料金を見る",
+    href: "/sightseeing",
+    btnLabel: "観光の間のお預かりを見る",
   },
 };
 
@@ -336,6 +336,7 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
     { label: "美術館に行くなら", href: "/museum", description: "ポーラ美術館まで車4分" },
     { label: "温泉に行くなら", href: "/onsen", description: "仙石原周辺の温泉13施設" },
     { label: "ペット可の宿に泊まるなら", href: "/pethotel", description: "チェックイン前・アウト後のお預かり" },
+    { label: "スポット別の犬OK・NG一覧", href: "/spots", description: "箱根の観光スポットごとに、犬と入れるかをまとめています" },
   ],
   "hakone-museum-dog-guide": [
     { label: "美術館×お預かりプラン", href: "/museum", description: "半日で美術館1館＋ランチ" },
@@ -352,15 +353,20 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
     { label: "ペット可の宿に泊まるなら", href: "/pethotel", description: "チェックイン前・チェックアウト後のお預かり" },
     { label: "はじめて預ける方へ", href: "/news/pet-hotel-first-time-tips", description: "預ける前の不安と、選ぶときの5つの視点" },
     { label: "よくある質問", href: "/faq", description: "持ち物・ワクチン・体調面のご質問" },
+    { label: "箱根の宿に泊まる日の、愛犬の預け方", href: "/hotels", description: "犬と泊まれない宿・一部のお部屋だけ泊まれる宿・泊まれる宿、それぞれの預け方" },
   ],
   "hakone-pet-not-allowed-stay-guide": [
     { label: "宿泊プランを見る", href: "/stay", description: "1泊¥7,700 24時間スタッフ常駐・完全個室" },
     { label: "旅館にお泊まりなら", href: "/ryokan", description: "ペット不可の旅館に泊まりたい時の選択肢" },
     { label: "犬と泊まれる宿をお探しなら", href: "/news/hakone-dog-friendly-hotels", description: "箱根の宿選びと、分離型という過ごし方" },
     { label: "よくある質問", href: "/faq", description: "持ち物・ワクチン・体調面のご質問" },
+    { label: "箱根の宿に泊まる日の、愛犬の預け方", href: "/hotels", description: "犬と泊まれない宿・一部のお部屋だけ泊まれる宿・泊まれる宿、それぞれの預け方" },
   ],
   "hakone-dog-friendly-hotels": [
+    // 先頭（＝記事の中ほどの案内にも出る）は /pethotel の3択のまま（06-17 決定：記事→/pethotel の3択→/stay）。
     { label: "ペット可ホテル×日中預かり", href: "/pethotel", description: "チェックイン前・チェックアウト後の観光に" },
+    // 12-13 正本 #21：「箱根 犬と泊まれる宿」は /hotels で受ける＝記事から /hotels へリンクを足す（足すだけ）
+    { label: "箱根の宿に泊まる日の、愛犬の預け方", href: "/hotels", description: "犬と泊まれない宿・一部のお部屋だけ泊まれる宿・泊まれる宿、それぞれの預け方" },
     { label: "高級旅館×お預かり", href: "/ryokan", description: "ペット不可の旅館に泊まりたい時の選択肢" },
     { label: "日帰り温泉に行くなら", href: "/onsen", description: "仙石原・強羅・湯本の温泉施設へ" },
     { label: "宿泊プランを見る", href: "/stay", description: "1泊¥7,700 24時間スタッフ常駐" },
@@ -396,6 +402,7 @@ const ARTICLE_SCENE_BRIDGES: Record<string, { label: string; href: string; descr
   "hakone-dog-hotel-cost-comparison": [
     { label: "宿泊プラン詳細", href: "/stay", description: "1泊¥7,700 個室・24時間常駐" },
     { label: "高級旅館×お預かり", href: "/ryokan", description: "憧れの旅館も犬連れで" },
+    { label: "箱根の宿に泊まる日の、愛犬の預け方", href: "/hotels", description: "犬と泊まれない宿・一部のお部屋だけ泊まれる宿・泊まれる宿、それぞれの預け方" },
   ],
   "hakone-chokoku-no-mori-dog-guide": [
     { label: "美術館×お預かりプラン", href: "/museum", description: "半日で彫刻の森＋ランチ" },
@@ -608,6 +615,28 @@ const ARTICLE_RELATED: Record<string, string[]> = {
     "hakone-dog-overnight-stay-guide",
     "hakone-dog-friendly-hotels",
     "hakone-dog-hotel-cost-comparison",
+  ],
+  // 孤立記事のつなぎ（2026-12-13 正本 SITE_STRUCTURE §5-4・調査3 §4-3）：
+  // 検索があるのに記事一覧からしか辿れなかった4本（雨の日・日帰り・具合が悪くなったら・GW春）を、近い観光記事から指定する。
+  "hakone-dog-trip-guide": [
+    "hakone-dog-day-trip",
+    "hakone-dog-rainy-day",
+    "hakone-dog-sick-during-trip",
+  ],
+  "hakone-dog-day-hot-spring-guide": [
+    "hakone-dog-rainy-day",
+    "hakone-dog-day-trip",
+    "hakone-yunessun-pet-guide",
+  ],
+  "hakone-yunessun-pet-guide": [
+    "hakone-dog-rainy-day",
+    "hakone-dog-day-hot-spring-guide",
+    "hakone-summer-dog-guide",
+  ],
+  "hakone-gw-traffic-route-guide": [
+    "hakone-gw-spring-dog-guide",
+    "hakone-dog-day-trip",
+    "hakone-dog-trip-guide",
   ],
   // THE SCENE hakone yumoto（2026-11-25）: 犬と泊まれる宿の記事・美術館・旅行ガイドへ（他の宿の記事は並べない）
   "hakone-the-scene-yumoto-dog-guide": [
@@ -891,8 +920,11 @@ export default async function NewsDetailPage({ params }: Props) {
         <section className="px-6 py-12 bg-white border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "22px", fontWeight: 400 }}>シーン別でDogHubを探す</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {/* 12-13 正本 SITE_STRUCTURE §5-3：2本柱の親（日帰り＝/sightseeing・宿泊＝/hotels）を先頭に。この欄は記事ページだけ（トップのシーン欄は別の部品＝1/13 以降） */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
               {[
+                { href: "/sightseeing", label: "箱根観光の間に預ける" },
+                { href: "/hotels", label: "箱根の宿 × 愛犬の預け方" },
                 { href: "/golf", label: "ゴルフ × 預かり" },
                 { href: "/onsen", label: "温泉 × 預かり" },
                 { href: "/museum", label: "美術館 × 預かり" },

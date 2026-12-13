@@ -180,6 +180,11 @@ export default function YumotoPage() {
                 空きを見て予約する
               </Link>
             </div>
+            {/* 12-13 正本 SITE_STRUCTURE §3・§7⑤：入口（ほかの切り口）から宿泊の親 /hotels・/stay へ本文でつなぐ */}
+            <div className="mt-6 space-y-2" style={{ fontSize: "15px", fontWeight: 400 }}>
+              <p><Link href="/stay" className="text-[#B87942] hover:underline">1泊お預かりの詳しいご案内は →</Link></p>
+              <p><Link href="/hotels" className="text-[#B87942] hover:underline">箱根の宿と愛犬の預け方の一覧は →</Link></p>
+            </div>
           </div>
         </section>
 

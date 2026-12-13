@@ -159,6 +159,11 @@ export default function RyokanPage() {
                 </div>
               ))}
             </div>
+            {/* 12-13 正本 SITE_STRUCTURE §3・§7⑤：入口（ほかの切り口）から宿泊の親 /hotels・/stay へ本文でつなぐ */}
+            <div className="mt-8 space-y-2" style={{ fontSize: "15px", fontWeight: 400 }}>
+              <p><Link href="/hotels" className="text-[#B87942] hover:underline">箱根の宿と愛犬の預け方の一覧は →</Link></p>
+              <p><Link href="/stay" className="text-[#B87942] hover:underline">1泊お預かりの詳しいご案内（夜の体制・当日の流れ）は →</Link></p>
+            </div>
           </div>
         </section>
 
@@ -225,14 +230,6 @@ export default function RyokanPage() {
           </div>
         </section>
 
-        <section className="px-6 py-6 bg-white border-t border-[#E5DDD8]">
-          <div className="max-w-7xl mx-auto text-center">
-            <Link href="/news/hakone-dog-trip-guide" className="text-[#B87942] hover:underline" style={{ fontSize: "15px" }}>
-              箱根 犬連れ旅行ガイド トップへ →
-            </Link>
-          </div>
-        </section>
-
         {/* 関連記事 */}
         <section className="px-6 py-8 bg-white">
           <div className="max-w-7xl mx-auto">
@@ -240,7 +237,7 @@ export default function RyokanPage() {
               <p className="text-[#3C200F] font-medium mb-2" style={{ fontSize: "16px" }}>あわせて読みたい</p>
               <div className="space-y-2">
                 <Link href="/news/hakone-dog-friendly-hotels" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
-                  → 箱根で犬と泊まれる宿｜ペット可の宿リスト
+                  → 箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も
                 </Link>
                 <Link href="/news/hakone-dog-hotel-cost-comparison" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 犬と別々に泊まったほうがお得？

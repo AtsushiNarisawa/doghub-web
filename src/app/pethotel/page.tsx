@@ -107,6 +107,10 @@ export default function PetHotelPage() {
                 <span className="text-[#3C200F] inline-flex items-center gap-1 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "14px" }}>宿泊プランを見る <span className="transition-transform group-hover:translate-x-1">→</span></span>
               </Link>
             </div>
+            {/* 12-13 正本 SITE_STRUCTURE §3・§7⑤：入口（ほかの切り口）から宿泊の親 /hotels へ本文でつなぐ */}
+            <p className="mt-8 text-center" style={{ fontSize: "15px", fontWeight: 400 }}>
+              <Link href="/hotels" className="text-[#B87942] hover:underline">箱根の宿と愛犬の預け方の一覧は →</Link>
+            </p>
           </div>
         </section>
 
@@ -330,7 +334,7 @@ export default function PetHotelPage() {
                   → 箱根で犬のホテルを探している方へ｜預かり・宿泊・選び方のポイント
                 </Link>
                 <Link href="/news/hakone-dog-friendly-hotels" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
-                  → 箱根で犬と泊まれる宿が見つからない時に｜現実と選択肢
+                  → 箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も
                 </Link>
                 <Link href="/news/hakone-dog-trip-guide" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 箱根 犬連れ旅行ガイド｜地元スタッフおすすめの1泊2日プラン

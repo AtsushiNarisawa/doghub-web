@@ -352,7 +352,7 @@ export default function StayPage() {
               </Link>
               <Link href="/news/hakone-dog-friendly-hotels" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
                 <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>ペット可の宿</p>
-                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根のペット可旅館・ホテル</h3>
+                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も</h3>
                 <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>犬と泊まれる箱根の宿を紹介します</p>
               </Link>
             </div>
@@ -374,14 +374,6 @@ export default function StayPage() {
           </div>
         </section>
 
-        <section className="px-6 py-6 bg-white border-t border-[#E5DDD8]">
-          <div className="max-w-7xl mx-auto text-center">
-            <Link href="/news/hakone-dog-trip-guide" className="text-[#B87942] hover:underline" style={{ fontSize: "15px" }}>
-              箱根 犬連れ旅行ガイド トップへ →
-            </Link>
-          </div>
-        </section>
-
         {/* 関連記事 */}
         <section className="px-6 py-8 bg-white">
           <div className="max-w-7xl mx-auto">
@@ -389,7 +381,7 @@ export default function StayPage() {
               <p className="text-[#3C200F] font-medium mb-2" style={{ fontSize: "16px" }}>あわせて読みたい</p>
               <div className="space-y-2">
                 <Link href="/news/hakone-dog-friendly-hotels" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
-                  → 箱根で犬と泊まれる宿｜ペット可の宿リスト＆ペット不可の宿を楽しむ方法
+                  → 箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も
                 </Link>
                 <Link href="/news/hakone-dog-hotel-cost-comparison" className="block text-[#B87942] hover:underline" style={{ fontSize: "14px" }}>
                   → 犬と別々に泊まったほうがお得？｜箱根旅行の宿泊費を比べてみた
