@@ -65,16 +65,6 @@ const onsens = [
     distance: "車で約20分",
     area: "芦ノ湖",
   },
-  {
-    name: "陽だまり 一の湯",
-    distance: "車で約25分",
-    area: "塔之沢",
-  },
-  {
-    name: "塔ノ沢 一の湯本館",
-    distance: "車で約25分",
-    area: "塔之沢",
-  },
 ];
 
 const faqJsonLd = {
@@ -102,7 +92,7 @@ const faqJsonLd = {
       "name": "DogHubから近い日帰り温泉はどこですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "仙石原エリアなら車1〜5分で、ススキの原 一の湯・川涌の湯 マウントビュー箱根・仙石原品の木一の湯・箱根仙石原プリンスホテル。小涌谷の元湯 森の湯やユネッサンは車15分、塔之沢の一の湯（本館・陽だまり）は車25分です。"
+        "text": "仙石原エリアなら車1〜5分で、ススキの原 一の湯・川涌の湯 マウントビュー箱根・仙石原品の木一の湯・箱根仙石原プリンスホテル。小涌谷の元湯 森の湯やユネッサンは車15分、芦ノ湖の龍宮殿本館は車20分です。"
       }
     },
     {
@@ -305,7 +295,7 @@ export default function OnsenPage() {
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
                 <h3 className="text-[#3C200F] mb-3" style={{ fontSize: "17px", fontWeight: 500 }}>Q. DogHubから近い日帰り温泉はどこですか？</h3>
                 <p className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "1.9" }}>
-                  仙石原エリアなら車1〜5分で、ススキの原 一の湯・川涌の湯 マウントビュー箱根・仙石原品の木一の湯・箱根仙石原プリンスホテル。小涌谷の元湯 森の湯やユネッサンは車15分、塔之沢の一の湯（本館・陽だまり）は車25分です。ページ下部の施設リストをご覧ください。
+                  仙石原エリアなら車1〜5分で、ススキの原 一の湯・川涌の湯 マウントビュー箱根・仙石原品の木一の湯・箱根仙石原プリンスホテル。小涌谷の元湯 森の湯やユネッサンは車15分、芦ノ湖の龍宮殿本館は車20分です。ページ下部の施設リストをご覧ください。
                 </p>
               </div>
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
