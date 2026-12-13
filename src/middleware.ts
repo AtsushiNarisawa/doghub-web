@@ -108,6 +108,7 @@ export function middleware(req: NextRequest) {
     "/draft/hotels": "/hotels",
     // 12-13 S105 日帰りの親の見本＝本番の /sightseeing に反映済み
     "/draft/daycare": "/sightseeing",
+    "/draft/spots": "/spots",
     "/draft/kinnotake-sengokuhara": "/news/hakone-kinnotake-sengokuhara-dog-guide",
     "/draft/mountview-hakone": "/news/hakone-mountview-dog-guide",
   };

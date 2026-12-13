@@ -40,6 +40,7 @@ export type Facility = {
   img?: string;
   credit?: string;
   intro?: string;
+  introHold?: string; // 確かめるまで画面に出さない紹介文
   introOrigin?: "wanwalk-facility" | "wanwalk" | "doghub";
   photo?: { src: string; credit: string; origin: "facility" | "dmo"; consent: string };
   careLine?: string;
@@ -357,7 +358,8 @@ export const FACILITIES: Facility[] = [
     article: "/news/hakone-museum-dog-guide",
     hp: "http://www.narukawamuseum.co.jp/",
     gmaps: "https://maps.google.com/?q=成川美術館",
-    intro: "芦ノ湖と富士山を一望するガラス張り展望ラウンジが印象的な日本画美術館。日本画4,000点余りを収蔵し、愛犬は展示室・展望エリアまで同伴できる。ティーラウンジ「季節風」のみ愛犬との利用はできない。",
+    // 紹介文は施設に確かめるまで画面に出さない（WanWalk の文に大きさの条件が無く、当店の条件「小型犬のみ」と並ぶと受け取り方がずれる・12-13）
+    introHold: "芦ノ湖と富士山を一望するガラス張り展望ラウンジが印象的な日本画美術館。日本画4,000点余りを収蔵し、愛犬は展示室・展望エリアまで同伴できる。ティーラウンジ「季節風」のみ愛犬との利用はできない。",
     introOrigin: "wanwalk",
     photo: { src: "/images/spots/narukawa-museum.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
