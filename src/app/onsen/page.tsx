@@ -76,7 +76,7 @@ const faqJsonLd = {
       "name": "箱根で犬と一緒に入れる日帰り温泉はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "限られます。公式サイトで確かめられたのは、箱根湯本の「湯遊び処 箱根の湯」の犬専用の露天風呂（お電話で予約・雨の日は中止）と、犬と一緒に休めるお部屋です。箱根湯本の天成園には、館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス・お世話は飼い主さん）があります（2026年12月 各施設の公式サイトで確認）。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。"
+        "text": "目的によって変わります。日帰りで飼い主さんと愛犬が同じお湯に入れる所は、公式サイトで確かめた範囲では見当たりませんでした。愛犬にも温泉を楽しませたい方には、箱根湯本の「湯遊び処 箱根の湯」に犬専用の露天風呂があります（お電話で予約・雨の日はお休み）。飼い主さんが温泉に入るあいだは、箱根の湯の愛犬とくつろげるお部屋や、天成園の犬用ケージ「わんわんハウス」（館内のお客様は無料）を使う方法と、温泉の前にDogHubに預ける方法があります。お泊まりでお部屋のお風呂を愛犬と楽しみたい方は、宿ごとに決まりがあるため、ご予約の前に宿へお確かめください（2026年12月 各施設の公式サイトで確認）。"
       }
     },
     {
@@ -150,18 +150,28 @@ export default function OnsenPage() {
               箱根の日帰り温泉、犬連れで入れるところはある？
             </h2>
             <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              <b>箱根で犬と一緒に入れる日帰り温泉は限られます</b>。公式サイトで確かめられたのは次の2か所です（2026年12月確認）。
+              「犬連れで温泉」には、いくつかの楽しみ方があります。目的に合わせてお選びください（2026年12月 各施設の公式サイトで確認）。
             </p>
+            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>1. 日帰りで、犬と一緒に同じお湯に入りたい</h3>
+            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
+              公式サイトで確かめた範囲では、箱根の日帰り温泉で、飼い主さんと愛犬が同じお湯に入れる所は見当たりませんでした。犬と一緒にお湯を楽しみたい方は、下の2や4をご覧ください。
+            </p>
+            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>2. 愛犬にも温泉を楽しませてあげたい</h3>
+            <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
+              <b>湯遊び処 箱根の湯</b>（箱根湯本）に、犬専用の露天風呂があります。ご利用はお電話での予約制で、雨の日はお休みです。対象の大きさや料金は<a href="https://www.hakonenoyu.co.jp/hotspring/pet.php" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>でご確認ください。
+            </p>
+            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>3. 愛犬と出かけて、飼い主さんが温泉に入るあいだの過ごし方</h3>
             <ul className="text-[#3C200F] mb-4 space-y-3 pl-5 list-disc" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "1.9" }}>
               <li>
-                <b>湯遊び処 箱根の湯</b>（箱根湯本）：犬専用の露天風呂と、犬と一緒に休めるお部屋があります。露天風呂はお電話で予約・雨の日は中止。対象の大きさや料金は<a href="https://www.hakonenoyu.co.jp/hotspring/pet.php" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>でご確認ください。
+                <b>施設の中で愛犬と過ごす</b>：湯遊び処 箱根の湯には、愛犬と一緒にくつろげるお部屋があります。<b>天成園</b>（箱根湯本）には、館内をご利用のお客様が無料で使える犬用のケージ「わんわんハウス」があります（<a href="https://www.tenseien.co.jp/facilities/" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>）。
               </li>
               <li>
-                <b>天成園</b>（箱根湯本）：館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス）があります。お世話は飼い主さんがします（<a href="https://www.tenseien.co.jp/facilities/" target="_blank" rel="noopener noreferrer" className="text-[#B87942] underline">公式サイト</a>）。
+                <b>温泉の前にDogHubに預ける</b>：お預かり中はスタッフがお世話をしますので、身軽に温泉を楽しめます。仙石原の温泉なら車で数分です。
               </li>
             </ul>
+            <h3 className="text-[#3C200F] mt-6 mb-2" style={{ fontSize: "17px", fontWeight: 500, lineHeight: "1.6" }}>4. お泊まりで、お部屋のお風呂を愛犬と</h3>
             <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
-              仙石原・強羅・小涌谷で「犬連れで気軽に日帰り温泉」は難しいのが実情です。
+              犬と泊まれる宿には、お部屋に露天風呂がある所もあります。愛犬がお湯に入れるかどうかは宿ごとに決まりがありますので、ご予約の前に宿へお確かめください。
             </p>
             <p className="text-[#3C200F] mb-4" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "2" }}>
               車の中で待たせるのも、夏は熱中症・冬は低温のリスクがあります。でも、だからといって箱根の温泉を諦めるのはもったいない。
@@ -283,7 +293,7 @@ export default function OnsenPage() {
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
                 <h3 className="text-[#3C200F] mb-3" style={{ fontSize: "17px", fontWeight: 500 }}>Q. 箱根で犬と一緒に入れる日帰り温泉はありますか？</h3>
                 <p className="text-[#3C200F]" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "1.9" }}>
-                  限られます。公式サイトで確かめられたのは、箱根湯本の「湯遊び処 箱根の湯」の犬専用の露天風呂（お電話で予約・雨の日は中止）と、犬と一緒に休めるお部屋です。箱根湯本の天成園には、館内を利用するお客様が無料で使える犬用のケージ（わんわんハウス・お世話は飼い主さん）があります（2026年12月 各施設の公式サイトで確認）。仙石原・強羅・小涌谷の温泉を気軽に楽しみたい方には、愛犬をDogHubに預けて温泉を楽しむスタイルが現実的です。
+                  目的によって変わります。日帰りで飼い主さんと愛犬が同じお湯に入れる所は、公式サイトで確かめた範囲では見当たりませんでした。愛犬にも温泉を楽しませたい方には、箱根湯本の「湯遊び処 箱根の湯」に犬専用の露天風呂があります（お電話で予約・雨の日はお休み）。飼い主さんが温泉に入るあいだは、箱根の湯の愛犬とくつろげるお部屋や、天成園の犬用ケージ「わんわんハウス」（館内のお客様は無料）を使う方法と、温泉の前にDogHubに預ける方法があります。お泊まりでお部屋のお風呂を愛犬と楽しみたい方は、宿ごとに決まりがあるため、ご予約の前に宿へお確かめください（2026年12月 各施設の公式サイトで確認）。
                 </p>
               </div>
               <div className="border border-[#E5DDD8] p-6 rounded-sm">
