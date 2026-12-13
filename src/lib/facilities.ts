@@ -43,6 +43,7 @@ export type Facility = {
   introHold?: string; // 確かめるまで画面に出さない紹介文
   introOrigin?: "wanwalk-facility" | "wanwalk" | "doghub";
   photo?: { src: string; credit: string; origin: "facility" | "dmo"; consent: string };
+  photoHold?: { src: string; credit: string; origin: "facility" | "dmo"; consent: string }; // 画面に出さない写真
   careLine?: string;
   season?: string;
 };
@@ -208,7 +209,8 @@ export const FACILITIES: Facility[] = [
     img: "/images/img-025.png",
     intro: "1914年（大正3年）開園のフランス式整形庭園。斜面に広がる緑豊かな園内を、リード着用で愛犬とともに散策できる。屋内施設と白雲洞茶苑の敷地は同伴できないが、それ以外の屋外の園路と一色堂茶廊のテラス席では愛犬を傍に置ける。箱根登山ケーブルカーの公園下駅が正門、公園上駅が西門の最寄り。",
     introOrigin: "wanwalk-facility",
-    photo: { src: "/images/spots/gora-park.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
+    // 写真は画面に出さない＝画像の中に「箱根強羅公園」の文字が焼き込まれた横長の帯（680×300）で、写真として使えない（12-13 目視）。別の写真が手に入ったら photo に戻す
+    photoHold: { src: "/images/spots/gora-park.jpg", credit: "写真：箱根全山（箱根町観光協会）", origin: "dmo", consent: "箱根全山マップ由来（DMO の口頭の包括了解 06-18）。DogHub での使用は 12-13 CEO 決定 #19" },
   },
   {
     name: "彫刻の森美術館",
@@ -254,7 +256,7 @@ export const FACILITIES: Facility[] = [
     policySource: { kind: "official", url: "https://www.hakone-yuransen.jp/pet/index.html", checked: "2026-12", says: "体重30kg以下。乗り降りは頭や顔が隠れるキャリーかバギー。3・4階デッキはリードで歩ける。SORAKAZE は客室に入れない" },
     wanwalk: "text",
     photoOrigin: "none",
-    memo: "WanWalk に施設確認済みの文（修正なし 08-21）。写真 ashinoko-yuransen-dmo.jpg は施設が書面同意",
+    memo: "写真は箱根遊船（富士急グループ）の双胴船 SORAKAZE（白い船体・12-13 に公式サイトの船の紹介と照らして確認）＝小田急の箱根海賊船ではない。WanWalk に施設確認済みの文（修正なし 08-21）。写真 ashinoko-yuransen-dmo.jpg は施設が書面同意",
     area: "芦ノ湖",
     status: "cond",
     condition: "30kg以下。3・4階デッキはリードで歩ける",
