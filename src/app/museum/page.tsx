@@ -6,6 +6,7 @@ import { QuickNav } from "@/components/quick-nav";
 import { Footer } from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import Image from "next/image";
+import { facilityById, type Facility } from "@/lib/facilities";
 
 export const metadata: Metadata = {
   openGraph: {
@@ -19,56 +20,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/museum" },
 };
 
-const museums = [
-  {
-    name: "箱根ラリック美術館",
-    distance: "車で約2分",
-    area: "仙石原",
-    note: "",
-  },
-  {
-    name: "箱根ガラスの森美術館",
-    distance: "車で約3分",
-    area: "仙石原",
-    note: "",
-  },
-  {
-    name: "ポーラ美術館",
-    distance: "車で約4分",
-    area: "仙石原",
-    note: "",
-  },
-  {
-    name: "箱根美術館",
-    distance: "車で約10分",
-    area: "強羅",
-    note: "",
-  },
-  {
-    name: "彫刻の森美術館",
-    distance: "車で約13分",
-    area: "強羅",
-    note: "",
-  },
-  {
-    name: "岡田美術館",
-    distance: "車で約15分",
-    area: "小涌谷",
-    note: "",
-  },
-  {
-    name: "成川美術館",
-    distance: "車で約20分",
-    area: "元箱根",
-    note: "小型犬は抱っこ・カート等で同伴可",
-  },
-  {
-    name: "箱根関所・箱根関所資料館",
-    distance: "車で約20分",
-    area: "箱根町",
-    note: "",
-  },
+// 🔴 美術館の可否・条件・所要時間は台帳 src/lib/facilities.ts から読む（正本 SITE_STRUCTURE §6）。ここに事実を直書きしない。
+const MUSEUM_IDS = [
+  "lalique-museum",
+  "garasunomori",
+  "pola-museum",
+  "hakone-museum-of-art",
+  "chokoku-no-mori",
+  "okada-museum",
+  "narukawa-museum",
+  "hakone-sekisho",
 ];
+const museums: Facility[] = MUSEUM_IDS.map((id) => {
+  const f = facilityById(id);
+  if (!f) throw new Error(`facilities.ts に ${id} がありません`);
+  return f;
+});
+const STATUS_LABEL: Record<Facility["status"], string> = { ok: "◯ 一緒に入れる", cond: "△ 条件つき", ng: "✕ 入れない" };
 
 export default function MuseumPage() {
   return (
@@ -161,7 +129,7 @@ export default function MuseumPage() {
                   <h3 className="text-[#3C200F] mb-1" style={{ fontSize: "16px", fontWeight: 400 }}>{m.name}</h3>
                   <p className="text-[#B87942]" style={{ fontSize: "14px", fontWeight: 400 }}>{m.distance}</p>
                   <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>{m.area}エリア</p>
-                  {m.note && <p className={`mt-2 ${m.note.includes("休館") ? "text-[#8F7B65]" : "text-[#2A7B4F]"}`} style={{ fontSize: "13px", fontWeight: 400 }}>{m.note}</p>}
+                  <p className="mt-2 text-[#3C200F]" style={{ fontSize: "13px", fontWeight: 400 }}>{STATUS_LABEL[m.status]}：{m.condition}</p>
                 </div>
               ))}
             </div>
