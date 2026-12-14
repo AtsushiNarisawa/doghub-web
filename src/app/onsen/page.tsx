@@ -9,13 +9,13 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   openGraph: {
-    title: "箱根の日帰り温泉×犬連れ｜愛犬はDogHubに預けて温泉を満喫｜仙石原",
-    description: "箱根の日帰り温泉を犬連れで楽しみたい方へ。犬OKの温泉は限定的ですが、愛犬をDogHub箱根仙石原に預ければ自由に温泉を満喫できます。半日4時間¥3,300。仙石原・強羅・箱根湯本エリアの温泉施設へ好アクセス。",
+    title: "箱根の日帰り温泉×犬連れ｜愛犬用の露天風呂・足湯と仙石原の温泉",
+    description: "箱根湯本には小型犬専用の露天風呂や犬用のお部屋がある日帰り温泉、宮ノ下には小型犬なら抱いて入れる足湯カフェがあります。仙石原の近くの日帰り温泉9か所も、車での時間つきでまとめました。",
     url: "https://dog-hub.shop/onsen",
     type: "website",
   },
-  title: "箱根の日帰り温泉×犬連れ｜愛犬はDogHubに預けて温泉を満喫｜仙石原",
-  description: "箱根の日帰り温泉を犬連れで楽しみたい方へ。犬OKの温泉は限定的ですが、愛犬をDogHub箱根仙石原に預ければ自由に温泉を満喫できます。半日4時間¥3,300。仙石原・強羅・箱根湯本エリアの温泉施設へ好アクセス。",
+  title: "箱根の日帰り温泉×犬連れ｜愛犬用の露天風呂・足湯と仙石原の温泉",
+  description: "箱根湯本には小型犬専用の露天風呂や犬用のお部屋がある日帰り温泉、宮ノ下には小型犬なら抱いて入れる足湯カフェがあります。仙石原の近くの日帰り温泉9か所も、車での時間つきでまとめました。",
   alternates: { canonical: "/onsen" },
 };
 
@@ -129,7 +129,7 @@ export default function OnsenPage() {
               箱根の日帰り温泉×犬連れ
             </h1>
             <p className="mt-3 opacity-90" style={{ fontSize: "clamp(13px, 2vw, 16px)", fontWeight: 400, lineHeight: 1.7 }}>
-              愛犬と行ける箱根の日帰り温泉と、仙石原の近くの日帰り温泉をまとめました。
+              箱根湯本と宮ノ下には、愛犬と過ごせる日帰り温泉と足湯があります。仙石原の近くの日帰り温泉も、車での時間つきでまとめました。
             </p>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function OnsenPage() {
         {/* 1. 愛犬と行ける日帰り温泉 */}
         <section className="py-12 px-6 bg-[#F7F5F0]">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-[#3C200F] mb-3" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: "1.5" }}>愛犬と一緒に行ける箱根の日帰り温泉</h2>
+            <h2 className="text-[#3C200F] mb-3" style={{ fontSize: "clamp(22px, 3vw, 26px)", fontWeight: 400, lineHeight: "1.5" }}>愛犬と過ごせる日帰り温泉と足湯（箱根湯本・宮ノ下）</h2>
             <p className="text-[#3C200F] mb-8" style={{ fontSize: "16px", fontWeight: 400, lineHeight: "1.9" }}>愛犬も温泉に入れる所、温泉のあいだ愛犬と過ごせる所、愛犬と足湯を楽しめる所があります。</p>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-white border border-[#E5DDD8] p-6">
