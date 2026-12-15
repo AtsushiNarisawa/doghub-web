@@ -11,6 +11,7 @@ import { ArticleFloatingBar } from "@/components/article-floating-bar";
 import { ArticleViewTracker } from "@/components/article-view-tracker";
 import { InstagramFollowFull } from "@/components/instagram-follow";
 import Image from "next/image";
+import { SCENES } from "@/lib/scenes";
 
 // 記事スラッグ別CTA設定
 const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: string }> = {
@@ -919,26 +920,18 @@ export default async function NewsDetailPage({ params }: Props) {
         {/* Scene pages */}
         <section className="px-6 py-12 bg-white border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "22px", fontWeight: 400 }}>シーン別でDogHubを探す</h2>
-            {/* 12-13 正本 SITE_STRUCTURE §5-3：2本柱の親（日帰り＝/sightseeing・宿泊＝/hotels）を先頭に。この欄は記事ページだけ（トップのシーン欄は別の部品＝1/13 以降） */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-              {[
-                { href: "/sightseeing", label: "箱根観光の間に預ける" },
-                { href: "/hotels", label: "箱根の宿 × 愛犬の預け方" },
-                { href: "/golf", label: "ゴルフ × 預かり" },
-                { href: "/onsen", label: "温泉 × 預かり" },
-                { href: "/museum", label: "美術館 × 預かり" },
-                { href: "/yunessun", label: "ユネッサン × 預かり" },
-                { href: "/ryokan", label: "高級旅館 × 預かり" },
-                { href: "/pethotel", label: "ペット可ホテル × 預かり" },
-                { href: "/spots", label: "箱根の観光スポット" },
-                { href: "/service", label: "料金・サービス" },
-              ].map((item) => (
+            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "22px", fontWeight: 400 }}>予定のある日に、愛犬を預ける</h2>
+            {/* 12-15 S107 CEO：並びは src/lib/scenes.ts の1か所で持つ（メニュー・トップのシーン欄と同じ）。料金は下に1本 */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {SCENES.map((item) => (
                 <Link key={item.href} href={item.href} className="block border border-[#E5DDD8] px-4 py-3 text-center text-[#3C200F] hover:border-[#B87942] hover:text-[#B87942] transition-colors" style={{ fontSize: "13px", fontWeight: 400 }}>
                   {item.label}
                 </Link>
               ))}
             </div>
+            <p className="mt-5" style={{ fontSize: "14px" }}>
+              <Link href="/service" className="text-[#3C200F] underline hover:text-[#B87942]">料金とサービスを見る →</Link>
+            </p>
           </div>
         </section>
 
