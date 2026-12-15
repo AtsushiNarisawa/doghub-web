@@ -6,42 +6,49 @@ import Image from "next/image";
 import { SCENES } from "@/lib/scenes";
 
 // Hotel & Cafe 系メニュー
-// 12-15 S107 CEO：4つの目的で並べる（①犬と行ける所を探す ②予定のある日に預ける ③はじめて・料金 ④お店のこと）。
-// ②の中身は src/lib/scenes.ts の1か所で持つ（トップ・記事末のシーン欄と同じ並び）。正本 SITE_STRUCTURE §7 トップ行
+// 12-15 S107 CEO：来た人が見たい順（プランと料金→安心→自分の場合→カフェ・場所→観光の情報）。
+// 根拠＝サイトの中から見られた数（9/1〜12/14：予約・カフェ・料金・はじめて・アクセスの順）。正本 SITE_STRUCTURE §7 トップ行
+// 「ご利用シーン」の中身は src/lib/scenes.ts の1か所で持つ（トップ・記事末のシーン欄と同じ並び）
 const hotelNavItems: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: "HOME", href: "/" },
   {
-    label: "犬と行ける所を探す",
-    href: "/spots",
+    label: "プラン・料金",
+    href: "/service",
     children: [
-      { label: "おすすめスポット", href: "/spots" },
-      { label: "読みもの", href: "/news" },
-    ],
-  },
-  {
-    label: "予定のある日に預ける",
-    href: "/#scenes",
-    children: SCENES.map((s) => ({ label: s.label, href: s.href })),
-  },
-  {
-    label: "はじめて・料金",
-    href: "/guide",
-    children: [
-      { label: "はじめてガイド", href: "/guide" },
       { label: "料金とサービス", href: "/service" },
       { label: "半日お預かり（4時間）", href: "/4h" },
       { label: "1日お預かり（8時間）", href: "/8h" },
       { label: "宿泊プラン", href: "/stay" },
+    ],
+  },
+  {
+    label: "はじめての方へ",
+    href: "/guide",
+    children: [
+      { label: "はじめてガイド", href: "/guide" },
       { label: "よくある質問", href: "/faq" },
     ],
   },
   {
-    label: "お店のこと",
-    href: "/access",
+    label: "ご利用シーン",
+    href: "/#scenes",
+    children: SCENES.map((s) => ({ label: s.label, href: s.href })),
+  },
+  {
+    label: "カフェ",
+    href: "/cafe",
     children: [
       { label: "カフェ・グッズ販売", href: "/cafe" },
       { label: "ドッグラン", href: "/dogrun" },
-      { label: "店舗情報・アクセス", href: "/access" },
+    ],
+  },
+  { label: "アクセス", href: "/access" },
+  {
+    label: "犬連れスポット",
+    href: "/spots",
+    children: [
+      { label: "おすすめスポット", href: "/spots" },
+      { label: "読みもの", href: "/news" },
     ],
   },
 ];
@@ -60,8 +67,9 @@ export function Header() {
             <Image src="/images/img-046.png" alt="DogHub箱根仙石原" className="h-[60px] w-auto" width={600} height={400} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5">
-            {hotelNavItems.map((item) =>
+          <nav className="hidden lg:flex items-center gap-4">
+            {/* PC はロゴが HOME を兼ねる＝HOME を出さない（幅が足りずロゴが潰れるため・12-15） */}
+            {hotelNavItems.filter((item) => item.href !== "/").map((item) =>
               item.children ? (
                 <div
                   key={item.href}

@@ -920,7 +920,7 @@ export default async function NewsDetailPage({ params }: Props) {
         {/* Scene pages */}
         <section className="px-6 py-12 bg-white border-t border-[#E5DDD8]">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "22px", fontWeight: 400 }}>予定のある日に、愛犬を預ける</h2>
+            <h2 className="text-[#3C200F] mb-6" style={{ fontSize: "22px", fontWeight: 400 }}>ご利用シーン</h2>
             {/* 12-15 S107 CEO：並びは src/lib/scenes.ts の1か所で持つ（メニュー・トップのシーン欄と同じ）。料金は下に1本 */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {SCENES.map((item) => (

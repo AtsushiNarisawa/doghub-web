@@ -9,7 +9,7 @@ export function SceneGrid() {
     <section id="scenes" className="py-12 lg:py-16 px-6 bg-[#F7F5F0] border-t border-border scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-text text-center mb-2" style={{ fontSize: "clamp(22px, 4vw, 28px)", fontWeight: 400 }}>
-          予定のある日に、愛犬を預ける
+          ご利用シーン
         </h2>
         <p className="text-center text-[#8F7B65] mb-8" style={{ fontSize: "14px", lineHeight: 1.8 }}>
           犬と入れない場所こそ、DogHubの出番。<br className="sm:hidden" />
