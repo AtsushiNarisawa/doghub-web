@@ -236,27 +236,15 @@ export default function StayPage() {
           </div>
         </section>
 
-        {/* 泊まる宿のタイプから選ぶ（意図を所有ページへ誘導） */}
-        <section className="py-16 px-6 bg-white border-t border-[#E5DDD8]">
+        {/* 12-15 S107 CEO：宿の話は /hotels 1本へ（/ryokan・/pethotel は1月に /hotels へ転送・受け皿から記事へ人を出さない＝正本 §5-1） */}
+        <section className="py-12 px-6 bg-white border-t border-[#E5DDD8]">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-[#3C200F] mb-3" style={{ fontSize: "26px", fontWeight: 400 }}>泊まる宿のタイプから選ぶ</h2>
-            <p className="text-[#8F7B65] mb-8" style={{ fontSize: "15px", fontWeight: 400, lineHeight: "1.8" }}>
-              どんな宿に泊まるかで、愛犬の預け方も変わります。目的に合わせてご覧ください。
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Link href="/ryokan" data-cta-id="stay_typenav_ryokan" className="block border border-[#E5DDD8] p-6 hover:bg-[#F7F7F7] transition-colors group">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "14px", fontWeight: 400 }}>ペット不可の高級旅館に泊まる</p>
-                <h3 className="text-[#3C200F] mb-2" style={{ fontSize: "20px", fontWeight: 400 }}>高級旅館 × お預かり</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", fontWeight: 400 }}>憧れの高級旅館に泊まる日の、愛犬の過ごし方とDogHub周辺の宿をご案内します。</p>
-                <span className="text-[#3C200F] mt-3 inline-flex items-center gap-1 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "14px" }}>詳しくはこちら <span className="transition-transform group-hover:translate-x-1">→</span></span>
-              </Link>
-              <Link href="/pethotel" data-cta-id="stay_typenav_pethotel" className="block border border-[#E5DDD8] p-6 hover:bg-[#F7F7F7] transition-colors group">
-                <p className="text-[#B87942] mb-1" style={{ fontSize: "14px", fontWeight: 400 }}>ペット可の宿に泊まる × 日中だけ預ける</p>
-                <h3 className="text-[#3C200F] mb-2" style={{ fontSize: "20px", fontWeight: 400 }}>ペット可ホテル × 日中預かり</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "14px", fontWeight: 400 }}>愛犬と泊まれる宿でも、チェックイン前後や観光の数時間だけ預けたい時に。</p>
-                <span className="text-[#3C200F] mt-3 inline-flex items-center gap-1 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "14px" }}>詳しくはこちら <span className="transition-transform group-hover:translate-x-1">→</span></span>
-              </Link>
-            </div>
+            <Link href="/hotels" data-cta-id="stay_to_hotels" className="block border border-[#E5DDD8] p-6 hover:bg-[#F7F7F7] transition-colors group">
+              <p className="text-[#B87942] mb-1" style={{ fontSize: "14px", fontWeight: 400 }}>犬と泊まれない宿・一部のお部屋だけ泊まれる宿・泊まれる宿</p>
+              <h2 className="text-[#3C200F] mb-2" style={{ fontSize: "20px", fontWeight: 400 }}>箱根の宿と愛犬の預け方</h2>
+              <p className="text-[#8F7B65]" style={{ fontSize: "14px", fontWeight: 400 }}>泊まる宿のタイプによって、愛犬の預け方が変わります。宿ごとの情報はこちらにまとめています。</p>
+              <span className="text-[#3C200F] mt-3 inline-flex items-center gap-1 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "14px" }}>宿と預け方を見る <span className="transition-transform group-hover:translate-x-1">→</span></span>
+            </Link>
           </div>
         </section>
 
@@ -331,30 +319,6 @@ export default function StayPage() {
                   </div>
                 </details>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Related articles */}
-        <section className="py-16 px-6 bg-[#F7F7F7]">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-[#3C200F] mb-8" style={{ fontSize: "26px", fontWeight: 400 }}>箱根の犬連れ旅行に役立つ記事</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Link href="/news/hakone-dog-trip-guide" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
-                <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>犬連れ旅行ガイド</p>
-                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根 犬連れ旅行ガイド</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>犬と一緒に行ける箱根のスポットや注意点をまとめました</p>
-              </Link>
-              <Link href="/news/hakone-dog-hotel-guide" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
-                <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>ペットホテル選び</p>
-                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根で犬のホテルを探している方へ</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>預かり・宿泊の違いと、選び方のポイントをまとめました</p>
-              </Link>
-              <Link href="/news/hakone-dog-friendly-hotels" className="block bg-white border border-[#E5DDD8] p-6 hover:shadow-md transition-shadow group">
-                <p className="text-[#B87942] mb-2" style={{ fontSize: "13px", fontWeight: 400 }}>ペット可の宿</p>
-                <h3 className="text-[#3C200F] mb-2 group-hover:text-[#B87942] transition-colors" style={{ fontSize: "16px", fontWeight: 400 }}>箱根で犬と泊まれる宿｜犬を預けて泊まる、という選び方も</h3>
-                <p className="text-[#8F7B65]" style={{ fontSize: "13px", fontWeight: 400 }}>犬と泊まれる箱根の宿を紹介します</p>
-              </Link>
             </div>
           </div>
         </section>
