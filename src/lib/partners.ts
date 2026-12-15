@@ -81,6 +81,12 @@ export const PARTNERS: Record<string, Partner> = {
     destination: "きたの風茶寮",
     referralSource: "宿泊先・ゴルフ場で知った",
   },
+  // 2026-12-14 面談（小森様）。結婚式（箱根の森高原教会）の参列の方もここで受ける
+  "greenplaza-hakone": {
+    slug: "greenplaza-hakone",
+    destination: "ホテルグリーンプラザ箱根",
+    referralSource: "宿泊先・ゴルフ場で知った",
+  },
 };
 
 /** 専用ページを開いたタブで、どの提携先から来たかを覚えておく sessionStorage のキー */
