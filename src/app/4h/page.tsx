@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import Image from "next/image";
 import { InstagramFollowLight } from "@/components/instagram-follow";
+import { EmergencyCare } from "@/components/emergency-care";
 
 export const metadata: Metadata = {
   openGraph: {
@@ -128,7 +129,7 @@ export default function FourHourPage() {
                     <p>お預け：9時〜13時の間</p>
                     <p>ご予約のお預け時刻から4時間が基本料金（例：11時にお預け→15時まで）</p>
                     <p>過ぎた分は1時間ごとに¥1,100（1頭あたり）。お迎えは17時まで</p>
-                    <p className="mt-2 text-[#8F7B65]" style={{ fontSize: "14px" }}>※料金は1頭あたり・税込です。スポット（1時間）はお電話でのご予約です。</p>
+                    <p className="mt-2 text-[#8F7B65]" style={{ fontSize: "14px" }}>※料金は1頭あたり・税込です（2頭なら¥6,600）。スポット（1時間）はお電話でのご予約です。</p>
                   </div>
                 </div>
 
@@ -210,6 +211,9 @@ export default function FourHourPage() {
             </div>
           </div>
         </section>
+
+        {/* 12-15 S107 §7⑤：急病時の体制（/stay と同じ部品・診療時間内の但し書きは部品の中） */}
+        <EmergencyCare bg="gray" />
 
         {/* Other plans */}
         <section className="py-16 px-6 bg-white border-t border-[#E5DDD8]">

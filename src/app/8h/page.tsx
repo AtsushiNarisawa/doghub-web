@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import Image from "next/image";
 import { InstagramFollowLight } from "@/components/instagram-follow";
+import { EmergencyCare } from "@/components/emergency-care";
 
 export const metadata: Metadata = {
   openGraph: {
@@ -125,7 +126,7 @@ export default function EightHourPage() {
                     <p>ご予約の時刻から8時間が基本料金（例：7時のご予約→15時まで／9時のご予約→17時まで）。ご予約の時刻より遅くお越しいただいても料金は同じです</p>
                     <p>過ぎた分は1時間ごとに¥1,100（1頭あたり）。お迎えは17時まで</p>
                     <p className="mt-1 text-[#B87942]" style={{ fontSize: "14px" }}>例：7時のご予約で16時お迎えなら¥6,600、17時なら¥7,700</p>
-                    <p className="mt-2 text-[#8F7B65]" style={{ fontSize: "14px" }}>※料金は1頭あたり・税込です。スポット（1時間）はお電話でのご予約です。</p>
+                    <p className="mt-2 text-[#8F7B65]" style={{ fontSize: "14px" }}>※料金は1頭あたり・税込です（2頭なら¥11,000）。スポット（1時間）はお電話でのご予約です。</p>
                   </div>
                 </div>
 
@@ -180,6 +181,9 @@ export default function EightHourPage() {
             </div>
           </div>
         </section>
+
+        {/* 12-15 S107 §7⑤：急病時の体制（/stay と同じ部品・診療時間内の但し書きは部品の中） */}
+        <EmergencyCare bg="white" />
 
         {/* Other plans */}
         <section className="py-16 px-6 bg-[#F7F7F7] border-t border-[#E5DDD8]">
