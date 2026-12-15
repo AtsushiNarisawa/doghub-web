@@ -274,7 +274,7 @@ export function PartnerGuidePage({ guide }: { guide: PartnerGuide }) {
             <div className="divide-y divide-[#E5DDD8] border-y border-[#E5DDD8]">
               {(() => {
                 const stayRow = { name: "ご宿泊のお預かり", time: "お預け 14:00〜17:00／お迎え 翌9:00〜11:00", price: `${yen(stay.basePrice)}／1泊` };
-                const dayRow = { name: "1日のお預かり（8時間）", time: "お預け 7:00〜9:00", price: yen(day.basePrice) };
+                const dayRow = { name: "1日のお預かり（8時間）", time: "ご予約 7時・8時・9時（その時刻から8時間）", price: yen(day.basePrice) };
                 const halfRow = { name: "半日のお預かり（4時間）", time: "お預け 9:00〜13:00", price: yen(half.basePrice) };
                 // 愛犬と泊まれる宿は、使うのが半日・1日なので先に出す
                 return guide.kind === "daytrip" ? [halfRow, dayRow, stayRow] : [stayRow, dayRow, halfRow];

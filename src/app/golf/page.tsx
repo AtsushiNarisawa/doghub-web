@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: "ラウンドが長引いてお迎えが遅れそうです。",
-    a: `お預けから8時間を過ぎる場合は、1時間${yen(EXTRA_HOUR_FEE)}（ワンちゃん1頭あたり）で延長できます。お迎えは17:00までにお願いしております。`,
+    a: `ご予約の時刻（7時・8時・9時）から8時間を過ぎる場合は、1時間${yen(EXTRA_HOUR_FEE)}（ワンちゃん1頭あたり）で延長できます。お迎えは17:00までにお願いしております。`,
   },
   {
     q: "前の日から箱根に泊まってゴルフをします。",
@@ -159,7 +159,7 @@ export default function GolfPage() {
             <div className="grid md:grid-cols-2 gap-8 items-start">
               <div>
                 <p className="text-[#3C200F] mb-6" style={{ fontSize: "16px", lineHeight: "2" }}>
-                  朝、ゴルフ場へ向かう途中にDogHubへ。お預けから8時間なので、ラウンドと昼食を終えてからゆっくりお迎えに来ていただけます。
+                  朝、ゴルフ場へ向かう途中にDogHubへ。ご予約の時刻から8時間なので、ラウンドと昼食を終えてからゆっくりお迎えに来ていただけます。
                 </p>
                 <div className="bg-white p-6">
                   <p className="text-[#3C200F] mb-3" style={{ fontSize: "16px" }}>1日の流れ（例）</p>

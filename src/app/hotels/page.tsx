@@ -306,7 +306,7 @@ export default function HotelsPage() {
             <div className="bg-white mb-8">
               {[
                 { name: "宿泊", price: `${yen(stay.basePrice)}/泊`, time: `お預け ${stay.checkinRange.start}〜${stay.checkinRange.end}／お迎え 翌9:00〜11:00` },
-                { name: "1日（8時間）", price: yen(day.basePrice), time: `お預けの受付 ${day.checkinRange.start}〜${day.checkinRange.end}（お預けから8時間）` },
+                { name: "1日（8時間）", price: yen(day.basePrice), time: "ご予約 7時・8時・9時（その時刻から8時間）" },
                 { name: "半日（4時間）", price: yen(half.basePrice), time: `お預けの受付 ${half.checkinRange.start}〜${half.checkinRange.end}（お預けから4時間）` },
               ].map((r) => (
                 <div key={r.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-4 border-b border-[#E5DDD8] last:border-b-0">
