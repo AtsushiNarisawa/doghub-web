@@ -37,8 +37,8 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
   },
   "hakone-dog-heatstroke-guide": {
     subtext: "空調のきいた完全個室と屋根付きドッグランで、夏の暑さから愛犬を守ります。暑い時間帯やNGスポットの間だけでも。半日¥3,300、1日¥5,500。",
-    href: "/service",
-    btnLabel: "夏のお預かりプラン・料金を見る",
+    href: "/4h",
+    btnLabel: "半日お預かりのプラン・料金を見る",
   },
   "hakone-retona-dog-guide": {
     subtext: "早朝7時からお預かり。大箱根CCまで約5分、リトナ箱根さんからDogHubまで約10分です。1日¥5,500。",
@@ -181,9 +181,14 @@ const ARTICLE_CTA: Record<string, { subtext: string; href: string; btnLabel: str
     btnLabel: "日帰りのお預かりを見る",
   },
   "pet-hotel-first-time-tips": {
-    subtext: "完全個室で安心。まずは1時間¥1,100のスポット利用から始められます。",
-    href: "/service",
-    btnLabel: "スポット利用・料金を見る",
+    subtext: "完全個室で安心。夜の体制・お部屋・急病のときのこと・持ち物を、初めての方向けにまとめています。",
+    href: "/guide",
+    btnLabel: "初めての方へのご案内を見る",
+  },
+  "hakone-ekiden-dog-guide": {
+    subtext: "観戦の日は朝からお預けいただけます。1日（8時間）¥5,500、7時・8時・9時のご予約から。1月2日・3日もお預かりします。",
+    href: "/8h",
+    btnLabel: "1日お預かりのプラン・料金を見る",
   },
   "hakone-sengokuhara-prince-dog-guide": {
     subtext: "ホテルまで車で約5分。宿泊プラン¥7,700。翌日のお迎えを遅らせる場合は1時間¥1,100（ワンちゃん1頭あたり）です。",
